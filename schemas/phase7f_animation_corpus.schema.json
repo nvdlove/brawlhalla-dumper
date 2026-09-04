@@ -1,0 +1,19 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "type":"object",
+  "additionalProperties":true,
+  "required":["schema_version","kind","status","read_only","epoch_local_addresses_included","build","scan","summary","registries","rejection_summary","evidence_boundary"],
+  "properties":{
+    "schema_version":{"const":"1"},
+    "kind":{"const":"phase7f_loaded_animation_corpus"},
+    "status":{"const":"pass"},
+    "read_only":{"const":true},
+    "epoch_local_addresses_included":{"const":false},
+    "build":{"type":"object","required":["air_sha256"],"properties":{"air_sha256":{"type":"string","pattern":"^[0-9a-fA-F]{64}$"}}},
+    "scan":{"type":"object","required":["stage1_bytes_scanned","stage1_truncated","stage2_bytes_scanned","stage2_truncated"],"properties":{"stage1_bytes_scanned":{"type":"integer","minimum":1},"stage1_truncated":{"type":"boolean"},"stage2_bytes_scanned":{"type":"integer","minimum":1},"stage2_truncated":{"const":false}}},
+    "summary":{"type":"object","required":["discovered_registry_instances","duplicate_registry_instances","global_unique_sequence_names","max_registry_sequence_count","rejected_registry_instances","total_sequence_records","unique_registry_count"],"properties":{"discovered_registry_instances":{"type":"integer","minimum":1},"duplicate_registry_instances":{"type":"integer","minimum":0},"global_unique_sequence_names":{"type":"integer","minimum":1},"max_registry_sequence_count":{"type":"integer","minimum":1},"rejected_registry_instances":{"type":"integer","minimum":0},"total_sequence_records":{"type":"integer","minimum":1},"unique_registry_count":{"type":"integer","minimum":1}}},
+    "registries":{"type":"array","minItems":1,"items":{"type":"object","required":["asset_name","file_name","key","sequence_count","unique_name_count","sequences"],"properties":{"asset_name":{"type":"string","minLength":1},"file_name":{"type":"string","minLength":1},"key":{"type":"string","minLength":1},"sequence_count":{"type":"integer","minimum":1},"unique_name_count":{"type":"integer","minimum":1},"sequences":{"type":"array","minItems":1,"items":{"type":"object","required":["index","sequence_id","name","source_start_frame","total_frames","loop_start_frame","recover_frame","free_frame","auxiliary_frame_marker"],"properties":{"index":{"type":"integer","minimum":0},"sequence_id":{"type":"integer","minimum":0},"name":{"type":"string","minLength":1},"source_start_frame":{"type":"integer","minimum":0},"total_frames":{"type":"integer","minimum":1},"loop_start_frame":{"type":"integer","minimum":0},"recover_frame":{"type":"integer","minimum":0},"free_frame":{"type":"integer","minimum":0},"auxiliary_frame_marker":{"type":"integer","minimum":0}}}}}}},
+    "rejection_summary":{"type":"array"},
+    "evidence_boundary":{"type":"string","minLength":1}
+  }
+}

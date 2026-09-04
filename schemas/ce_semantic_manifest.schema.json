@@ -1,0 +1,406 @@
+{
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "title": "Brawlhalla read-only Cheat Engine semantic manifest",
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+        "schema_version",
+        "kind",
+        "access_mode",
+        "air_sha256",
+        "gameplay_abc_sha256",
+        "entity_layout_profile",
+        "sources",
+        "build_gate",
+        "semantic_types",
+        "root_recovery",
+        "healing",
+        "symbols",
+        "epoch_evidence"
+    ],
+    "properties": {
+        "schema_version": {
+            "const": "1"
+        },
+        "kind": {
+            "const": "brawlhalla_ce_semantic_manifest"
+        },
+        "access_mode": {
+            "const": "read_only"
+        },
+        "air_sha256": {
+            "type": "string",
+            "pattern": "^[0-9A-Fa-f]{64}$"
+        },
+        "sources": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+                "snapshot",
+                "class_catalog"
+            ],
+            "properties": {
+                "snapshot": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "class_catalog": {
+                    "type": "string",
+                    "minLength": 1
+                }
+            }
+        },
+        "build_gate": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+                "process_name",
+                "air_sha256_required",
+                "unknown_build_policy",
+                "stale_pointer_policy"
+            ],
+            "properties": {
+                "process_name": {
+                    "const": "Brawlhalla.exe"
+                },
+                "air_sha256_required": {
+                    "const": true
+                },
+                "unknown_build_policy": {
+                    "const": "fail_closed"
+                },
+                "stale_pointer_policy": {
+                    "const": "invalidate_and_rebind"
+                }
+            }
+        },
+        "semantic_types": {
+            "type": "array",
+            "minItems": 10,
+            "maxItems": 64,
+            "items": {
+                "$ref": "#/$defs/semantic_type"
+            }
+        },
+        "root_recovery": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+                "strategy",
+                "game_type_qname",
+                "camera_qname",
+                "entity_qname",
+                "roster_offset",
+                "local_entity_offset",
+                "camera_game_backref_offset",
+                "entity_game_backref_offset"
+            ],
+            "properties": {
+                "strategy": {
+                    "const": "semantic_traits_to_vtable_to_scriptobject"
+                },
+                "game_type_qname": {
+                    "type": "string",
+                    "enum": [
+                        "_-76G",
+                        "_-P1t"
+                    ]
+                },
+                "camera_qname": {
+                    "type": "string",
+                    "enum": [
+                        "_-W1X",
+                        "_-H66"
+                    ]
+                },
+                "entity_qname": {
+                    "type": "string",
+                    "enum": [
+                        "_-C1c",
+                        "_-T13"
+                    ]
+                },
+                "roster_offset": {
+                    "const": "0x580"
+                },
+                "local_entity_offset": {
+                    "const": "0x600"
+                },
+                "camera_game_backref_offset": {
+                    "const": "0x80"
+                },
+                "entity_game_backref_offset": {
+                    "const": "0x518"
+                }
+            }
+        },
+        "healing": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+                "soft_refresh",
+                "root_rebind",
+                "hard_fail"
+            ],
+            "properties": {
+                "soft_refresh": {
+                    "$ref": "#/$defs/string_list"
+                },
+                "root_rebind": {
+                    "$ref": "#/$defs/string_list"
+                },
+                "hard_fail": {
+                    "$ref": "#/$defs/string_list"
+                }
+            }
+        },
+        "symbols": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 256,
+            "items": {
+                "$ref": "#/$defs/symbol"
+            }
+        },
+        "epoch_evidence": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+                "process_epoch",
+                "root_addresses",
+                "type_traits",
+                "local_entity",
+                "local_gameplay",
+                "local_projection",
+                "local_combat",
+                "note",
+                "local_movement_state",
+                "local_status",
+                "match_life_settings"
+            ],
+            "properties": {
+                "process_epoch": {
+                    "type": [
+                        "object",
+                        "null"
+                    ]
+                },
+                "root_addresses": {
+                    "type": [
+                        "object",
+                        "null"
+                    ]
+                },
+                "type_traits": {
+                    "type": "array",
+                    "minItems": 10,
+                    "items": {
+                        "$ref": "#/$defs/epoch_type"
+                    }
+                },
+                "local_entity": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "local_gameplay": {
+                    "type": [
+                        "object",
+                        "null"
+                    ]
+                },
+                "local_projection": {
+                    "type": [
+                        "object",
+                        "null"
+                    ]
+                },
+                "local_combat": {
+                    "type": [
+                        "object",
+                        "null"
+                    ]
+                },
+                "note": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "local_movement_state": {
+                    "type": [
+                        "object",
+                        "null"
+                    ]
+                },
+                "local_status": {
+                    "type": [
+                        "object",
+                        "null"
+                    ]
+                },
+                "match_life_settings": {
+                    "type": [
+                        "object",
+                        "null"
+                    ]
+                }
+            }
+        },
+        "gameplay_abc_sha256": {
+            "type": "string",
+            "enum": [
+                "ee6e68d4facef7f36bfbeb98a3759c9dfe4ddba09b83ef9feebcd925c341ce7e",
+                "ada232fbc14bbb5c9e8bdc2fc656ba1dc60d24f362429e2aade9d82ce2c2d0e6"
+            ]
+        },
+        "entity_layout_profile": {
+            "type": "string",
+            "enum": [
+                "legacy_ee6e68",
+                "scrambled_ada232"
+            ]
+        }
+    },
+    "$defs": {
+        "string_list": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 64,
+            "items": {
+                "type": "string",
+                "minLength": 1
+            }
+        },
+        "semantic_type": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+                "qname",
+                "instance_size",
+                "resolve_by"
+            ],
+            "properties": {
+                "qname": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "instance_size": {
+                    "type": "string",
+                    "pattern": "^0x[0-9A-Fa-f]+$"
+                },
+                "resolve_by": {
+                    "const": "validated_runtime_qname"
+                }
+            }
+        },
+        "epoch_type": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+                "qname",
+                "instance_size",
+                "epoch_traits_address"
+            ],
+            "properties": {
+                "qname": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "instance_size": {
+                    "type": "string",
+                    "pattern": "^0x[0-9A-Fa-f]+$"
+                },
+                "epoch_traits_address": {
+                    "type": "string",
+                    "pattern": "^0x[0-9A-Fa-f]{16}$"
+                }
+            }
+        },
+        "step": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+                "op",
+                "value"
+            ],
+            "properties": {
+                "op": {
+                    "type": "string",
+                    "enum": [
+                        "field",
+                        "field_typed",
+                        "field_typed_optional",
+                        "position_register",
+                        "vector_field",
+                        "formula"
+                    ]
+                },
+                "value": {
+                    "type": "string",
+                    "minLength": 1
+                }
+            }
+        },
+        "symbol": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+                "id",
+                "group",
+                "value_type",
+                "access",
+                "root",
+                "steps",
+                "validation",
+                "live_proof"
+            ],
+            "properties": {
+                "id": {
+                    "type": "string",
+                    "pattern": "^[a-z0-9_.]+$"
+                },
+                "group": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "value_type": {
+                    "type": "string",
+                    "enum": [
+                        "pointer",
+                        "u32",
+                        "bool32",
+                        "f64",
+                        "f64_derived",
+                        "f64_optional",
+                        "u32_optional",
+                        "i32_optional",
+                        "bool_optional",
+                        "string_optional"
+                    ]
+                },
+                "access": {
+                    "const": "read_only"
+                },
+                "root": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "steps": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 16,
+                    "items": {
+                        "$ref": "#/$defs/step"
+                    }
+                },
+                "validation": {
+                    "$ref": "#/$defs/string_list"
+                },
+                "live_proof": {
+                    "type": "string",
+                    "minLength": 1
+                }
+            }
+        }
+    }
+}

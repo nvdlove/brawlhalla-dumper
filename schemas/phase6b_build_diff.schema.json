@@ -1,0 +1,19 @@
+{
+  "$schema":"http://json-schema.org/draft-07/schema#",
+  "title":"Phase 6B Build Diff",
+  "type":"object",
+  "required":["schema_version","kind","status","old_build","new_build","same_gameplay_abc","summary","changes"],
+  "properties":{
+    "schema_version":{"const":"1"},
+    "kind":{"const":"phase6b_build_diff"},
+    "status":{"const":"pass"},
+    "same_gameplay_abc":{"type":"boolean"},
+    "summary":{"type":"object","required":["class_changes","field_changes","semantic_changes","total_changes"],"properties":{
+      "class_changes":{"type":"integer","minimum":0},"field_changes":{"type":"integer","minimum":0},"semantic_changes":{"type":"integer","minimum":0},"total_changes":{"type":"integer","minimum":0}
+    }},
+    "changes":{"type":"object","required":["class_changes","field_changes","semantic_changes"],"properties":{
+      "class_changes":{"type":"array"},"field_changes":{"type":"array"},"semantic_changes":{"type":"array"}
+    }}
+  },
+  "additionalProperties":true
+}

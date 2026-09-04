@@ -1,0 +1,23 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "runtime_anchor_profile",
+  "type": "object",
+  "required": [
+    "status",
+    "independent_routes_passed",
+    "required_independent_routes",
+    "historical_candidates_promoted",
+    "reason"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "status": {
+      "type": "string",
+      "enum": ["exact_known_build", "compatible_candidate", "unknown_build", "mismatched_build"]
+    },
+    "independent_routes_passed": { "type": "integer", "minimum": 0 },
+    "required_independent_routes": { "type": "integer", "minimum": 1 },
+    "historical_candidates_promoted": { "type": "boolean" },
+    "reason": { "type": "string" }
+  }
+}

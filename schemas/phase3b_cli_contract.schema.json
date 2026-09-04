@@ -1,0 +1,120 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "phase3b_cli_contract",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "intent",
+    "exit_codes",
+    "commands"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1"
+    },
+    "intent": {
+      "type": "string"
+    },
+    "exit_codes": {
+      "type": "object",
+      "patternProperties": {
+        "^[0-9]+$": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "commands": {
+      "type": "array",
+      "minItems": 9,
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "purpose",
+          "required_process_state",
+          "inputs",
+          "read_only_apis",
+          "outputs",
+          "exit_codes",
+          "timeout_seconds",
+          "max_bytes_read",
+          "validation_gates",
+          "behavior_when_not_running",
+          "behavior_when_no_active_match",
+          "behavior_on_stale_pointer",
+          "behavior_on_build_mismatch"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "purpose": {
+            "type": "string"
+          },
+          "required_process_state": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "inputs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "read_only_apis": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "outputs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "exit_codes": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "timeout_seconds": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "max_bytes_read": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "validation_gates": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "behavior_when_not_running": {
+            "type": "string"
+          },
+          "behavior_when_no_active_match": {
+            "type": "string"
+          },
+          "behavior_on_stale_pointer": {
+            "type": "string"
+          },
+          "behavior_on_build_mismatch": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

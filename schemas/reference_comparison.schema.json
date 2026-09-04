@@ -1,0 +1,166 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ReferenceComparison",
+  "type": "object",
+  "required": ["player_layout", "tamarin", "message_txt", "stable_reference"],
+  "properties": {
+    "player_layout": {
+      "type": "object",
+      "required": ["structural_matches"],
+      "properties": {
+        "structural_matches": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "dump_class", "reference_class", "pool_counts_match", "instance_size_match",
+              "memory_layout_shape", "declaration_order", "semantic_anchors", "identity_assessment"
+            ],
+            "properties": {
+              "dump_class": {"type": "string", "minLength": 1},
+              "reference_class": {"type": "string", "minLength": 1},
+              "pool_counts_match": {"type": "boolean"},
+              "instance_size_match": {"type": "boolean"},
+              "memory_layout_shape": {"$ref": "#/$defs/metric"},
+              "declaration_order": {"$ref": "#/$defs/metric"},
+              "semantic_anchors": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": ["role", "status"],
+                  "properties": {
+                    "role": {"type": "string"},
+                    "status": {"enum": ["match", "mismatch", "missing_from_reference", "missing_from_dump", "unresolved"]}
+                  }
+                }
+              },
+              "identity_assessment": {"enum": ["confirmed_static_identity", "strong_candidate", "probable_candidate", "ambiguous", "rejected"]}
+            }
+          }
+        },
+        "unpaired_reference_classes": {"type": "array", "items": {"type": "string"}},
+        "unpaired_dump_classes": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "tamarin": {
+      "type": "object",
+      "required": ["constants_parsed", "constants_categorized", "constants_unknown"],
+      "properties": {
+        "constants_parsed": {"type": "integer", "minimum": 0},
+        "constants_categorized": {"type": "integer", "minimum": 0},
+        "constants_unknown": {"type": "integer", "minimum": 0},
+        "constants": {"type": "array", "items": {"type": "object"}},
+        "warnings": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "message_txt": {
+      "type": "object",
+      "required": ["records_parsed"],
+      "properties": {
+        "source": {"type": "string"},
+        "records_parsed": {"type": "integer", "minimum": 0},
+        "sections_parsed": {"type": "array", "items": {"type": "string"}},
+        "entries": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["symbol", "hex_offset", "section", "category", "status"],
+            "properties": {
+              "symbol": {"type": "string"},
+              "hex_offset": {"type": "string", "pattern": "^0x[0-9A-Fa-f]+$"},
+              "section": {"type": "string"},
+              "category": {"enum": ["object_field_offset", "pointer_chain_step"]},
+              "status": {"enum": ["match", "mismatch", "stale_candidate", "ambiguous", "missing_from_dump", "reference_only"]}
+            }
+          }
+        },
+        "pointer_chains": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["section", "steps", "status"],
+            "properties": {
+              "section": {"type": "string"},
+              "root": {"type": "string"},
+              "steps": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": ["offset"],
+                  "properties": {"offset": {"type": "string", "pattern": "^0x[0-9A-Fa-f]+$"}}
+                }
+              },
+              "status": {"enum": ["reference_only"]}
+            }
+          }
+        }
+      }
+    },
+    "stable_reference": {
+      "type": "object",
+      "required": ["source", "source_kind", "records"],
+      "properties": {
+        "source": {"type": "string"},
+        "source_kind": {"enum": ["user_provided_stable_reference"]},
+        "scope": {"type": "string"},
+        "records": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["raw_label", "normalized_role", "value", "hex", "claimed_status", "result", "confidence"],
+            "properties": {
+              "raw_label": {"type": "string", "minLength": 1},
+              "normalized_role": {"type": "string"},
+              "value": {"type": "integer", "minimum": 0},
+              "hex": {"type": "string", "pattern": "^0x[0-9A-Fa-f]+$"},
+              "claimed_status": {"type": "string"},
+              "result": {"enum": ["static_match", "semantic_alias_candidate", "static_mismatch", "reference_only", "unresolved"]},
+              "confidence": {"enum": ["high", "medium", "low", "none"]},
+              "offset_candidates": {"type": "array", "items": {"type": "object"}},
+              "semantic_candidates": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": ["class", "field", "field_type", "match_kind"],
+                  "properties": {
+                    "class": {"type": "string"},
+                    "field": {"type": "string"},
+                    "field_type": {"type": "string"},
+                    "match_kind": {"enum": ["exact_name", "alias", "type_only", "offset_only"]}
+                  }
+                }
+              },
+              "notes": {"type": "array", "items": {"type": "string"}}
+            }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "metric": {
+      "type": "object",
+      "required": ["comparison_order", "matched", "total"],
+      "properties": {
+        "comparison_order": {"type": "string"},
+        "matched": {"type": "integer", "minimum": 0},
+        "total": {"type": "integer", "minimum": 0},
+        "differences": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["slot_index", "dump_kind", "dump_offset", "reference_kind", "reference_offset"],
+            "properties": {
+              "slot_index": {"type": "integer", "minimum": 0},
+              "dump_kind": {"type": "string"},
+              "dump_offset": {"type": "string", "pattern": "^0x[0-9A-Fa-f]+$"},
+              "reference_kind": {"type": "string"},
+              "reference_offset": {"type": "string", "pattern": "^0x[0-9A-Fa-f]+$"}
+            }
+          }
+        }
+      }
+    }
+  },
+  "additionalProperties": false
+}

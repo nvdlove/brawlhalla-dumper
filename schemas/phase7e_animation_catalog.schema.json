@@ -1,0 +1,13 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "type":"object","additionalProperties":true,
+  "required":["schema_version","kind","status","read_only","epoch_local_addresses_included","build","registry","sequences","role_bindings","role_summary"],
+  "properties":{
+    "schema_version":{"const":"1"},"kind":{"const":"phase7e_animation_catalog"},"status":{"const":"pass"},"read_only":{"const":true},"epoch_local_addresses_included":{"const":false},
+    "build":{"type":"object","required":["air_sha256"],"properties":{"air_sha256":{"type":"string","pattern":"^[0-9a-fA-F]{64}$"}}},
+    "registry":{"type":"object","required":["sequence_count","unique_name_count","asset_name","file_name"],"properties":{"sequence_count":{"const":156},"unique_name_count":{"const":156},"asset_name":{"type":"string","minLength":1},"file_name":{"type":"string","minLength":1}}},
+    "sequences":{"type":"array","minItems":156,"maxItems":156,"items":{"type":"object","required":["index","sequence_id","name","total_frames","loop_start_frame","recover_frame","free_frame"],"properties":{"index":{"type":"integer","minimum":0},"sequence_id":{"type":"integer","minimum":0},"name":{"type":"string","minLength":1},"total_frames":{"type":"integer","minimum":1},"loop_start_frame":{"type":"integer","minimum":0},"recover_frame":{"type":"integer","minimum":0},"free_frame":{"type":"integer","minimum":0}}}},
+    "role_bindings":{"type":"array","minItems":55,"maxItems":55},
+    "role_summary":{"type":"object","required":["role_count","dedicated_role_count","fallback_role_count","null_role_count"],"properties":{"role_count":{"const":55},"dedicated_role_count":{"const":41},"fallback_role_count":{"const":11},"null_role_count":{"const":2}}}
+  }
+}

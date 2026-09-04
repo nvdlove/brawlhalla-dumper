@@ -1,0 +1,39 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Phase 3C runtime/static class metadata comparison",
+  "description": "Metadata-to-metadata verification only: runtime QNames resolved through the metadata graph are compared against the static AS3/ABC model. No instance field values are compared.",
+  "type": "object",
+  "required": [
+    "schema_version", "runtime_class_count", "static_class_count",
+    "matched_qnames", "comparisons", "note"
+  ],
+  "properties": {
+    "schema_version": { "type": "string" },
+    "runtime_class_count": { "type": "integer", "minimum": 0 },
+    "static_class_count": { "type": "integer", "minimum": 0 },
+    "matched_qnames": { "type": "integer", "minimum": 0 },
+    "comparisons": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["qname", "runtime_resolved", "static_present", "status"],
+        "properties": {
+          "qname": { "type": "string" },
+          "runtime_resolved": { "type": "boolean" },
+          "static_present": { "type": "boolean" },
+          "status": {
+            "type": "string",
+            "enum": [
+              "qname_match", "super_match", "interface_match", "trait_count_match",
+              "layout_match", "partial_metadata_match", "runtime_metadata_insufficient",
+              "mismatch", "runtime_only"
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "note": { "type": "string" }
+  },
+  "additionalProperties": false
+}

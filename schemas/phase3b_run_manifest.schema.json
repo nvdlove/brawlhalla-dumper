@@ -1,0 +1,85 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "phase3b_run_manifest",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "tool_version",
+    "git_commit",
+    "live_source_commit",
+    "created_at_utc",
+    "selected_pid",
+    "process_start_time",
+    "inputs",
+    "outputs",
+    "commands",
+    "read_budgets",
+    "warnings"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "type": "string", "const": "1" },
+    "tool_version": { "type": "string" },
+    "git_commit": { "type": "string" },
+    "live_source_commit": { "type": "string" },
+    "created_at_utc": { "type": "string" },
+    "selected_pid": { "type": "integer", "minimum": 0 },
+    "process_start_time": { "type": "string" },
+    "inputs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["logical_name", "path", "sha256"],
+        "additionalProperties": false,
+        "properties": {
+          "logical_name": { "type": "string" },
+          "path": { "type": "string" },
+          "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+        }
+      }
+    },
+    "outputs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["path", "sha256"],
+        "additionalProperties": false,
+        "properties": {
+          "path": { "type": "string" },
+          "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+        }
+      }
+    },
+    "commands": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "command", "exit_code", "started_at_utc", "finished_at_utc",
+          "stdout", "stderr", "bytes_read", "budget_bytes"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "command": { "type": "string" },
+          "exit_code": { "type": "integer" },
+          "started_at_utc": { "type": "string" },
+          "finished_at_utc": { "type": "string" },
+          "stdout": { "type": "string" },
+          "stderr": { "type": "string" },
+          "bytes_read": { "type": "integer", "minimum": 0 },
+          "budget_bytes": { "type": "integer", "minimum": 0 }
+        }
+      }
+    },
+    "read_budgets": {
+      "type": "object",
+      "required": ["fingerprint", "validate_air_anchors"],
+      "additionalProperties": false,
+      "properties": {
+        "fingerprint": { "type": "integer", "minimum": 0 },
+        "validate_air_anchors": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "warnings": { "type": "array", "items": { "type": "string" } }
+  }
+}

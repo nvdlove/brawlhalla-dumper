@@ -1,0 +1,56 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Phase 7A Exhaustive Power Identity Catalog",
+  "type": "object",
+  "required": ["schema_version","kind","status","read_only","epoch_local_addresses_included","build","source","counts","records","bytes_read"],
+  "properties": {
+    "schema_version": {"const":"1"},
+    "kind": {"const":"phase7a_power_identity_catalog"},
+    "status": {"const":"pass"},
+    "read_only": {"const":true},
+    "epoch_local_addresses_included": {"const":false},
+    "build": {
+      "type":"object",
+      "required":["air_sha256","source_fingerprint"],
+      "properties": {
+        "air_sha256":{"type":"string","pattern":"^[0-9a-fA-F]{64}$"},
+        "source_fingerprint":{}
+      }
+    },
+    "source": {
+      "type":"object",
+      "required":["authenticated_instance_scan","power_id_offset","power_name_string_offset","power_type_instance_size"],
+      "properties": {
+        "power_id_offset":{"const":"0x2C"},
+        "power_name_string_offset":{"const":"0x340"},
+        "power_type_instance_size":{"const":"0x5B8"}
+      }
+    },
+    "counts": {
+      "type":"object",
+      "required":["source_power_instances","validated_power_instances","rejected_power_instances","identified_power_records","empty_or_null_names"],
+      "properties": {
+        "source_power_instances":{"type":"integer","minimum":1},
+        "validated_power_instances":{"type":"integer","minimum":1},
+        "rejected_power_instances":{"type":"integer","minimum":0},
+        "identified_power_records":{"type":"integer","minimum":1},
+        "empty_or_null_names":{"type":"integer","minimum":0}
+      }
+    },
+    "records": {
+      "type":"array",
+      "minItems":1,
+      "items": {
+        "type":"object",
+        "required":["power_id","name"],
+        "properties": {
+          "power_id":{"type":"integer","minimum":1},
+          "name":{"type":"string","minLength":1}
+        },
+        "additionalProperties":false
+      }
+    },
+    "bytes_read":{"type":"integer","minimum":1}
+  },
+  "additionalProperties":true
+}

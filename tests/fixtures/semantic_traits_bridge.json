@@ -1,0 +1,19 @@
+{
+  "schema_version": "1",
+  "abc_sha256": "ee6e68d4facef7f36bfbeb98a3759c9dfe4ddba09b83ef9feebcd925c341ce7e",
+  "runtime_class_count": 815,
+  "gameplay_pool_address": "0x000004A183A9D280",
+  "mappings": [
+    {
+      "semantic_name": "Entity",
+      "runtime_qname": "_-C1c",
+      "status": "confirmed_for_build",
+      "traits_address": "0x000004A183EB4A88",
+      "base_traits_address": "0x000004A1833D9A88",
+      "pool_address": "0x000004A183A9D280",
+      "instance_size": 1592,
+      "instance_size_hex": "0x638",
+      "runtime_status": "validated"
+    }
+  ]
+}

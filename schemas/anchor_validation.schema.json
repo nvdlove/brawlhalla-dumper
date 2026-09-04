@@ -1,0 +1,205 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "anchor_validation",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "fingerprint_sha256",
+    "process_epoch",
+    "air",
+    "mode",
+    "samples",
+    "anchors",
+    "routes",
+    "profile_assessment",
+    "read_budget",
+    "stability",
+    "warnings"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "type": "string", "const": "1" },
+    "fingerprint_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "process_epoch": {
+      "type": "object",
+      "required": ["pid", "start_time", "requested_access"],
+      "additionalProperties": false,
+      "properties": {
+        "pid": { "type": "integer", "minimum": 0 },
+        "start_time": { "type": "string" },
+        "requested_access": { "type": "string", "pattern": "^0x[0-9A-Fa-f]+$" }
+      }
+    },
+    "air": {
+      "type": "object",
+      "required": ["module_name", "module_base", "module_size", "sha256"],
+      "additionalProperties": false,
+      "properties": {
+        "module_name": { "type": "string" },
+        "module_base": { "type": "string", "pattern": "^0x[0-9A-Fa-f]{16}$" },
+        "module_size": { "type": "integer", "minimum": 0 },
+        "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+      }
+    },
+    "mode": { "type": "string", "enum": ["strict", "historical_candidate_probe"] },
+    "samples": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "index", "captured", "read_failures",
+          "p", "t", "h", "c", "s",
+          "p_vtable", "t_vtable", "s_ok", "s_vtable_plausible", "s_checks",
+          "abc_env", "abc_env_ok", "active_pool", "active_pool_ok",
+          "route_a", "route_b", "route_c"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "index": { "type": "integer", "minimum": 0 },
+          "captured": { "type": "boolean" },
+          "read_failures": { "type": "array", "items": { "type": "string" } },
+          "p": { "$ref": "#/definitions/hexOrNull" },
+          "t": { "$ref": "#/definitions/hexOrNull" },
+          "h": { "$ref": "#/definitions/hexOrNull" },
+          "c": { "$ref": "#/definitions/hexOrNull" },
+          "s": { "$ref": "#/definitions/hexOrNull" },
+          "p_vtable": { "$ref": "#/definitions/vtable" },
+          "t_vtable": { "$ref": "#/definitions/vtable" },
+          "s_ok": { "type": "boolean" },
+          "s_vtable_plausible": { "type": "boolean" },
+          "s_checks": { "type": "array", "items": { "$ref": "#/definitions/check" } },
+          "abc_env": { "$ref": "#/definitions/hexOrNull" },
+          "abc_env_ok": { "type": "boolean" },
+          "active_pool": { "$ref": "#/definitions/hexOrNull" },
+          "active_pool_ok": { "type": "boolean" },
+          "route_a": { "$ref": "#/definitions/route" },
+          "route_b": { "$ref": "#/definitions/route" },
+          "route_c": { "$ref": "#/definitions/route" }
+        }
+      }
+    },
+    "anchors": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "qualified_symbol", "role", "rva", "slot_address", "observed_pointer", "status", "checks", "notes"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "qualified_symbol": { "type": "string" },
+          "role": { "type": "string", "enum": ["primary", "legacy_diagnostic_only", "supporting"] },
+          "rva": { "type": "string", "pattern": "^0x[0-9A-Fa-f]+$" },
+          "slot_address": { "type": "string", "pattern": "^0x[0-9A-Fa-f]{16}$" },
+          "observed_pointer": { "$ref": "#/definitions/hexOrNull" },
+          "status": { "type": "string", "enum": ["pass", "fail", "null", "unknown"] },
+          "checks": { "type": "array", "items": { "$ref": "#/definitions/check" } },
+          "notes": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+    "routes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "status", "stable_across_samples"],
+        "additionalProperties": false,
+        "properties": {
+          "name": { "type": "string" },
+          "status": { "type": "string", "enum": ["pass", "fail", "unknown"] },
+          "stable_across_samples": { "type": "boolean" }
+        }
+      }
+    },
+    "profile_assessment": {
+      "type": "object",
+      "required": [
+        "status", "independent_routes_passed", "required_independent_routes",
+        "historical_candidates_promoted", "reason"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": ["exact_known_build", "compatible_candidate", "unknown_build", "mismatched_build"]
+        },
+        "independent_routes_passed": { "type": "integer", "minimum": 0 },
+        "required_independent_routes": { "type": "integer", "minimum": 1 },
+        "historical_candidates_promoted": { "type": "boolean" },
+        "reason": { "type": "string" }
+      }
+    },
+    "read_budget": {
+      "type": "object",
+      "required": ["limit_bytes", "actual_bytes_read"],
+      "additionalProperties": false,
+      "properties": {
+        "limit_bytes": { "type": "integer", "minimum": 0 },
+        "actual_bytes_read": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "stability": {
+      "type": "object",
+      "required": [
+        "samples_attempted", "samples_captured",
+        "route_a_stable", "route_b_stable", "route_c_stable",
+        "p_vtable_stable", "t_vtable_stable", "supporting_stable", "s_stable"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "samples_attempted": { "type": "integer", "minimum": 0 },
+        "samples_captured": { "type": "integer", "minimum": 0 },
+        "route_a_stable": { "type": "boolean" },
+        "route_b_stable": { "type": "boolean" },
+        "route_c_stable": { "type": "boolean" },
+        "p_vtable_stable": { "type": "boolean" },
+        "t_vtable_stable": { "type": "boolean" },
+        "supporting_stable": { "type": "boolean" },
+        "s_stable": { "type": "boolean" }
+      }
+    },
+    "warnings": { "type": "array", "items": { "type": "string" } }
+  },
+  "definitions": {
+    "hexOrNull": {
+      "oneOf": [
+        { "type": "string", "pattern": "^0x[0-9A-Fa-f]{16}$" },
+        { "type": "null" }
+      ]
+    },
+    "check": {
+      "type": "object",
+      "required": ["name", "pass", "detail"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string" },
+        "pass": { "type": "boolean" },
+        "detail": { "type": "string" }
+      }
+    },
+    "route": {
+      "type": "object",
+      "required": ["name", "status", "checks", "observed", "expected"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string" },
+        "status": { "type": "string", "enum": ["pass", "fail", "unknown"] },
+        "checks": { "type": "array", "items": { "$ref": "#/definitions/check" } },
+        "observed": { "$ref": "#/definitions/hexOrNull" },
+        "expected": { "$ref": "#/definitions/hexOrNull" }
+      }
+    },
+    "vtable": {
+      "type": "object",
+      "required": ["vtable", "plausible", "historical_vtable_match", "vtable_rva_observed", "checks"],
+      "additionalProperties": false,
+      "properties": {
+        "vtable": { "$ref": "#/definitions/hexOrNull" },
+        "plausible": { "type": "boolean" },
+        "historical_vtable_match": { "type": "boolean" },
+        "vtable_rva_observed": { "$ref": "#/definitions/hexOrNull" },
+        "checks": { "type": "array", "items": { "$ref": "#/definitions/check" } }
+      }
+    }
+  }
+}

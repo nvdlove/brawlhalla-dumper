@@ -1,0 +1,733 @@
+{
+  "schema_version": "1",
+  "kind": "brawlhalla_ce_semantic_manifest",
+  "access_mode": "read_only",
+  "air_sha256": "714be535cf0abb294041d354d9d8a57de4f47a414cbeb7a3105ee9798d9669e4",
+  "gameplay_abc_sha256": "ee6e68d4facef7f36bfbeb98a3759c9dfe4ddba09b83ef9feebcd925c341ce7e",
+  "entity_layout_profile": "legacy_ee6e68",
+  "sources": {
+    "class_catalog": "output\\live\\phase3c2\\runtime_classes_pool646_structural.json",
+    "snapshot": "output\\live\\phase4a\\combat_snapshot_current.json"
+  },
+  "build_gate": {
+    "air_sha256_required": true,
+    "process_name": "Brawlhalla.exe",
+    "stale_pointer_policy": "invalidate_and_rebind",
+    "unknown_build_policy": "fail_closed"
+  },
+  "semantic_types": [
+    {
+      "instance_size": "0x638",
+      "qname": "_-C1c",
+      "resolve_by": "validated_runtime_qname"
+    },
+    {
+      "instance_size": "0x6F0",
+      "qname": "_-76G",
+      "resolve_by": "validated_runtime_qname"
+    },
+    {
+      "instance_size": "0xD8",
+      "qname": "_-W1X",
+      "resolve_by": "validated_runtime_qname"
+    },
+    {
+      "instance_size": "0x150",
+      "qname": "_-F5q",
+      "resolve_by": "validated_runtime_qname"
+    },
+    {
+      "instance_size": "0x178",
+      "qname": "_-P17",
+      "resolve_by": "validated_runtime_qname"
+    },
+    {
+      "instance_size": "0x5B8",
+      "qname": "PowerType",
+      "resolve_by": "validated_runtime_qname"
+    },
+    {
+      "instance_size": "0x68",
+      "qname": "_-s2m",
+      "resolve_by": "validated_runtime_qname"
+    },
+    {
+      "instance_size": "0x280",
+      "qname": "ItemType",
+      "resolve_by": "validated_runtime_qname"
+    },
+    {
+      "instance_size": "0x130",
+      "qname": "GameStats",
+      "resolve_by": "validated_runtime_qname"
+    },
+    {
+      "instance_size": "0x68",
+      "qname": "_-71N",
+      "resolve_by": "validated_runtime_qname"
+    },
+    {
+      "instance_size": "0x178",
+      "qname": "ScoringType",
+      "resolve_by": "validated_runtime_qname"
+    }
+  ],
+  "root_recovery": {
+    "camera_game_backref_offset": "0x80",
+    "camera_qname": "_-W1X",
+    "entity_game_backref_offset": "0x518",
+    "entity_qname": "_-C1c",
+    "game_type_qname": "_-76G",
+    "local_entity_offset": "0x600",
+    "roster_offset": "0x580",
+    "strategy": "semantic_traits_to_vtable_to_scriptobject"
+  },
+  "healing": {
+    "hard_fail": [
+      "AIR SHA-256 mismatch",
+      "ambiguous semantic type",
+      "root identity mismatch",
+      "typed combat subobject Traits mismatch"
+    ],
+    "root_rebind": [
+      "rediscover current Traits by validated runtime QName",
+      "rediscover AVM VTables from Traits",
+      "rediscover concrete GameType/CameraController ScriptObjects",
+      "rebuild roster and local Entity"
+    ],
+    "soft_refresh": [
+      "revalidate root ScriptObject native vptr",
+      "revalidate AVM VTable->Traits binding",
+      "revalidate roster vector cookie and Entity membership",
+      "re-read local Entity and dynamic subobjects"
+    ]
+  },
+  "symbols": [
+    {
+      "access": "read_only",
+      "group": "Local Player",
+      "id": "local.entity_ptr",
+      "live_proof": "confirmed_live",
+      "root": "GameType",
+      "steps": [
+        {
+          "op": "field",
+          "value": "0x600"
+        }
+      ],
+      "validation": [
+        "exact Entity ScriptObject identity",
+        "member of validated GameType+0x580 roster"
+      ],
+      "value_type": "pointer"
+    },
+    {
+      "access": "read_only",
+      "group": "Local Player",
+      "id": "local.entity_id",
+      "live_proof": "confirmed_live",
+      "root": "LocalEntity",
+      "steps": [
+        {
+          "op": "field",
+          "value": "0x264"
+        }
+      ],
+      "validation": [
+        "Entity QName _-C1c",
+        "current field _-z25"
+      ],
+      "value_type": "u32"
+    },
+    {
+      "access": "read_only",
+      "group": "Local Player",
+      "id": "local.team_id",
+      "live_proof": "confirmed_live",
+      "root": "LocalEntity",
+      "steps": [
+        {
+          "op": "field",
+          "value": "0x1C4"
+        }
+      ],
+      "validation": [
+        "Entity QName _-C1c",
+        "current field _-G1h"
+      ],
+      "value_type": "u32"
+    },
+    {
+      "access": "read_only",
+      "group": "Local Player",
+      "id": "local.damage",
+      "live_proof": "confirmed_live",
+      "root": "LocalEntity",
+      "steps": [
+        {
+          "op": "field",
+          "value": "0x5D8"
+        }
+      ],
+      "validation": [
+        "finite",
+        "0 <= value <= 10000",
+        "current field _-U4c:Number"
+      ],
+      "value_type": "f64"
+    },
+    {
+      "access": "read_only",
+      "group": "Local Player",
+      "id": "local.world_x",
+      "live_proof": "confirmed_live",
+      "root": "LocalEntity",
+      "steps": [
+        {
+          "op": "field",
+          "value": "0x3E0"
+        },
+        {
+          "op": "position_register",
+          "value": "Entity+0x208"
+        },
+        {
+          "op": "vector_field",
+          "value": "0x20"
+        }
+      ],
+      "validation": [
+        "position store exact ScriptObject",
+        "Vector.<Number> length 32",
+        "smash cookie valid",
+        "finite"
+      ],
+      "value_type": "f64_derived"
+    },
+    {
+      "access": "read_only",
+      "group": "Local Player",
+      "id": "local.world_y",
+      "live_proof": "confirmed_live",
+      "root": "LocalEntity",
+      "steps": [
+        {
+          "op": "field",
+          "value": "0x3E0"
+        },
+        {
+          "op": "position_register",
+          "value": "Entity+0x80"
+        },
+        {
+          "op": "vector_field",
+          "value": "0x20"
+        }
+      ],
+      "validation": [
+        "position store exact ScriptObject",
+        "Vector.<Number> length 32",
+        "smash cookie valid",
+        "finite"
+      ],
+      "value_type": "f64_derived"
+    },
+    {
+      "access": "read_only",
+      "group": "Combat",
+      "id": "local.item_id",
+      "live_proof": "confirmed_live",
+      "root": "LocalEntity",
+      "steps": [
+        {
+          "op": "field_typed",
+          "value": "0x4C8:_-F5q"
+        },
+        {
+          "op": "field_typed",
+          "value": "0xD0:_-s2m"
+        },
+        {
+          "op": "field_typed",
+          "value": "0x48:ItemType"
+        },
+        {
+          "op": "field",
+          "value": "0xD8"
+        }
+      ],
+      "validation": [
+        "exact _-F5q Traits",
+        "exact _-s2m Traits",
+        "exact ItemType Traits",
+        "1 <= ItemID <= 4095"
+      ],
+      "value_type": "u32"
+    },
+    {
+      "access": "read_only",
+      "group": "Combat",
+      "id": "local.is_weapon",
+      "live_proof": "confirmed_live",
+      "root": "LocalEntity",
+      "steps": [
+        {
+          "op": "field_typed",
+          "value": "0x4C8:_-F5q"
+        },
+        {
+          "op": "field_typed",
+          "value": "0xD0:_-s2m"
+        },
+        {
+          "op": "field_typed",
+          "value": "0x48:ItemType"
+        },
+        {
+          "op": "field",
+          "value": "0x24"
+        }
+      ],
+      "validation": [
+        "exact ItemType Traits",
+        "value in {0,1}"
+      ],
+      "value_type": "bool32"
+    },
+    {
+      "access": "read_only",
+      "group": "Combat",
+      "id": "local.power_id",
+      "live_proof": "current_build_semantic_chain_confirmed; live_nonnull_pending",
+      "root": "LocalEntity",
+      "steps": [
+        {
+          "op": "field_typed",
+          "value": "0x4C8:_-F5q"
+        },
+        {
+          "op": "field_typed_optional",
+          "value": "0xE8:_-P17"
+        },
+        {
+          "op": "field_typed",
+          "value": "0xE8:PowerType"
+        },
+        {
+          "op": "field",
+          "value": "0x2C"
+        }
+      ],
+      "validation": [
+        "null means idle",
+        "exact _-P17 Traits when non-null",
+        "exact PowerType Traits",
+        "PowerID != 0"
+      ],
+      "value_type": "u32_optional"
+    },
+    {
+      "access": "read_only",
+      "group": "Projection",
+      "id": "local.screen_x",
+      "live_proof": "confirmed_live",
+      "root": "LocalEntity",
+      "steps": [
+        {
+          "op": "formula",
+          "value": "(world_x-current_bounds.x)*scale+shake.x"
+        }
+      ],
+      "validation": [
+        "Phase 3F camera validated",
+        "finite"
+      ],
+      "value_type": "f64_derived"
+    },
+    {
+      "access": "read_only",
+      "group": "Projection",
+      "id": "local.screen_y",
+      "live_proof": "confirmed_live",
+      "root": "LocalEntity",
+      "steps": [
+        {
+          "op": "formula",
+          "value": "(world_y-current_bounds.y)*scale+shake.y"
+        }
+      ],
+      "validation": [
+        "Phase 3F camera validated",
+        "finite"
+      ],
+      "value_type": "f64_derived"
+    },
+    {
+      "access": "read_only",
+      "group": "Status",
+      "id": "local.entity_state_id",
+      "live_proof": "confirmed_live_transition_for_pinned_build",
+      "root": "LocalEntity",
+      "steps": [
+        {
+          "op": "field",
+          "value": "0x260"
+        }
+      ],
+      "validation": [
+        "fixture Phase 4F semantic chain"
+      ],
+      "value_type": "u32"
+    },
+    {
+      "access": "read_only",
+      "group": "Status",
+      "id": "local.stunned",
+      "live_proof": "confirmed_live_true_and_false_for_pinned_build",
+      "root": "LocalEntity",
+      "steps": [
+        {
+          "op": "field",
+          "value": "0x154"
+        },
+        {
+          "op": "formula",
+          "value": "decode_h3w_bool"
+        }
+      ],
+      "validation": [
+        "fixture Phase 4F semantic chain"
+      ],
+      "value_type": "bool32"
+    },
+    {
+      "access": "read_only",
+      "group": "Status",
+      "id": "local.deaths",
+      "live_proof": "confirmed_live",
+      "root": "LocalEntity",
+      "steps": [
+        {
+          "op": "field_typed",
+          "value": "0x448:GameStats"
+        },
+        {
+          "op": "field",
+          "value": "0x8C"
+        }
+      ],
+      "validation": [
+        "fixture Phase 4F semantic chain"
+      ],
+      "value_type": "u32"
+    },
+    {
+      "access": "read_only",
+      "group": "Match",
+      "id": "match.configured_starting_lives",
+      "live_proof": "live_zero_training_value_confirmed",
+      "root": "GameType",
+      "steps": [
+        {
+          "op": "field_typed",
+          "value": "0x540:_-71N"
+        },
+        {
+          "op": "field",
+          "value": "0x28"
+        }
+      ],
+      "validation": [
+        "fixture Phase 4F semantic chain"
+      ],
+      "value_type": "u32"
+    },
+    {
+      "access": "read_only",
+      "group": "Status",
+      "id": "local.lives_remaining",
+      "live_proof": "live_training_null_confirmed",
+      "root": "LocalEntity",
+      "steps": [
+        {
+          "op": "formula",
+          "value": "starting_lives-deaths if valid"
+        }
+      ],
+      "validation": [
+        "fixture Phase 4F semantic chain"
+      ],
+      "value_type": "u32_optional"
+    }
+  ],
+  "epoch_evidence": {
+    "local_combat": {
+      "active_power": null,
+      "active_power_state": "idle",
+      "checks": [
+        {
+          "detail": "0x000004A183834BE0",
+          "name": "phase4a_entity_power_handler_pointer_sane",
+          "passed": true
+        },
+        {
+          "detail": "0x000004A183834BE0 size=0x150",
+          "name": "phase4a_power_handler_span_readable",
+          "passed": true
+        },
+        {
+          "detail": "observed=0x00007FFB50963BE0 expected=0x00007FFB50963BE0",
+          "name": "phase4a_power_handler_native_scriptobject_vptr_exact",
+          "passed": true
+        },
+        {
+          "detail": "0x000004A18443C6D0",
+          "name": "phase4a_power_handler_avm_vtable_readable",
+          "passed": true
+        },
+        {
+          "detail": "qname=_-F5q observed=0x000004A1839EC0B0 expected=0x000004A1839EC0B0",
+          "name": "phase4a_power_handler_traits_exact",
+          "passed": true
+        }
+      ],
+      "entity_address": "0x000004A185D2B850",
+      "handler_address": "0x000004A183834BE0",
+      "held_item": {
+        "checks": [
+          {
+            "detail": "0x000004A1AD2CDD90 size=0x68",
+            "name": "phase4a_held_item_span_readable",
+            "passed": true
+          },
+          {
+            "detail": "observed=0x00007FFB50963BE0 expected=0x00007FFB50963BE0",
+            "name": "phase4a_held_item_native_scriptobject_vptr_exact",
+            "passed": true
+          },
+          {
+            "detail": "0x000004A18527B420",
+            "name": "phase4a_held_item_avm_vtable_readable",
+            "passed": true
+          },
+          {
+            "detail": "qname=_-s2m observed=0x000004A183F4CA88 expected=0x000004A183F4CA88",
+            "name": "phase4a_held_item_traits_exact",
+            "passed": true
+          },
+          {
+            "detail": "0x000004A186AC4D70",
+            "name": "phase4a_held_item_type_pointer_sane",
+            "passed": true
+          },
+          {
+            "detail": "0x000004A186AC4D70 size=0x280",
+            "name": "phase4a_item_type_span_readable",
+            "passed": true
+          },
+          {
+            "detail": "observed=0x00007FFB50963BE0 expected=0x00007FFB50963BE0",
+            "name": "phase4a_item_type_native_scriptobject_vptr_exact",
+            "passed": true
+          },
+          {
+            "detail": "0x000004A1838C10D0",
+            "name": "phase4a_item_type_avm_vtable_readable",
+            "passed": true
+          },
+          {
+            "detail": "qname=ItemType observed=0x000004A183ED30B0 expected=0x000004A183ED30B0",
+            "name": "phase4a_item_type_traits_exact",
+            "passed": true
+          },
+          {
+            "detail": "103",
+            "name": "phase4a_item_id_current_build",
+            "passed": true
+          },
+          {
+            "detail": "1",
+            "name": "phase4a_item_weapon_boolean_exact",
+            "passed": true
+          }
+        ],
+        "is_weapon": true,
+        "item_id": 103,
+        "item_name_string_address": "0x000004A1867EE1F0",
+        "item_type_address": "0x000004A186AC4D70",
+        "object_address": "0x000004A1AD2CDD90",
+        "status": "validated_current_build_held_item"
+      },
+      "held_item_state": "held_item",
+      "status": "validated_current_build_combat_state"
+    },
+    "local_entity": "0x000004A185D2B850",
+    "local_gameplay": {
+      "checks": [
+        {
+          "detail": "0x000004A185D2B850..+0x638",
+          "name": "phase3e_entity_span_readable",
+          "passed": true
+        },
+        {
+          "detail": "observed=0x00007FFB50963BE0 expected=0x00007FFB50963BE0",
+          "name": "phase3e_entity_native_scriptobject_vptr_exact",
+          "passed": true
+        },
+        {
+          "detail": "1",
+          "name": "phase3e_entity_id_current_build",
+          "passed": true
+        },
+        {
+          "detail": "1",
+          "name": "phase3e_team_id_current_build_readable",
+          "passed": true
+        },
+        {
+          "detail": "0.000000",
+          "name": "phase3e_damage_finite_sane",
+          "passed": true
+        },
+        {
+          "detail": "x=4 y=5 bound=32",
+          "name": "phase3e_position_register_indices_bounded",
+          "passed": true
+        },
+        {
+          "detail": "0x000004A18863BB28",
+          "name": "phase3e_position_store_readable",
+          "passed": true
+        },
+        {
+          "detail": "observed=0x00007FFB50963BE0 expected=0x00007FFB50963BE0",
+          "name": "phase3e_position_store_native_scriptobject_vptr_exact",
+          "passed": true
+        },
+        {
+          "detail": "0x000004A18A627280",
+          "name": "phase3e_number_vector_readable",
+          "passed": true
+        },
+        {
+          "detail": "observed=0x00007FFB509857B0 expected=0x00007FFB509857B0",
+          "name": "phase3e_number_vector_native_vptr_exact_current_build",
+          "passed": true
+        },
+        {
+          "detail": "32",
+          "name": "phase3e_number_vector_length_exact",
+          "passed": true
+        },
+        {
+          "detail": "0x0000032759151880",
+          "name": "phase3e_number_vector_backing_readable",
+          "passed": true
+        },
+        {
+          "detail": "cookie=0x2DAC71CA secret=0x2DAC71EA len=32",
+          "name": "phase3e_number_vector_smash_cookie_matches_length",
+          "passed": true
+        },
+        {
+          "detail": "x=977.343623 y=1848.990000",
+          "name": "phase3e_position_xy_finite",
+          "passed": true
+        }
+      ],
+      "damage": 0.0,
+      "entity_id": 1,
+      "object_address": "0x000004A185D2B850",
+      "position": {
+        "backing_address": "0x0000032759151880",
+        "number_vector_address": "0x000004A18A627280",
+        "store_address": "0x000004A18863BB28",
+        "x": 977.3436225925795,
+        "x_register": 4,
+        "y": 1848.99,
+        "y_register": 5
+      },
+      "status": "validated_current_build_gameplay_fields",
+      "team_id": 1
+    },
+    "local_projection": {
+      "entity_id": 1,
+      "in_viewport": true,
+      "object_address": "0x000004A185D2B850",
+      "screen_x": 590.8666767427742,
+      "screen_y": 349.88571428571885,
+      "world_x": 977.3436225925795,
+      "world_y": 1848.99
+    },
+    "note": "All addresses in epoch_evidence are diagnostic only and must never be reused across process epochs.",
+    "process_epoch": {
+      "pid": 48332,
+      "start_time": "2026-08-21T13:48:58Z"
+    },
+    "root_addresses": {
+      "camera": "0x000004A183948358",
+      "entity_vtable": "0x000004A1844C2030",
+      "game": "0x000004A184714850"
+    },
+    "type_traits": [
+      {
+        "epoch_traits_address": "0x000004A183EB4A88",
+        "instance_size": "0x638",
+        "qname": "_-C1c"
+      },
+      {
+        "epoch_traits_address": "0x000004A183EC73F8",
+        "instance_size": "0x6F0",
+        "qname": "_-76G"
+      },
+      {
+        "epoch_traits_address": "0x000004A183885858",
+        "instance_size": "0xD8",
+        "qname": "_-W1X"
+      },
+      {
+        "epoch_traits_address": "0x000004A1839EC0B0",
+        "instance_size": "0x150",
+        "qname": "_-F5q"
+      },
+      {
+        "epoch_traits_address": "0x000004A183433858",
+        "instance_size": "0x178",
+        "qname": "_-P17"
+      },
+      {
+        "epoch_traits_address": "0x000004A183F19DD0",
+        "instance_size": "0x5B8",
+        "qname": "PowerType"
+      },
+      {
+        "epoch_traits_address": "0x000004A183F4CA88",
+        "instance_size": "0x68",
+        "qname": "_-s2m"
+      },
+      {
+        "epoch_traits_address": "0x000004A183ED30B0",
+        "instance_size": "0x280",
+        "qname": "ItemType"
+      },
+      {
+        "epoch_traits_address": "0x000004A183F08510",
+        "instance_size": "0x130",
+        "qname": "GameStats"
+      },
+      {
+        "epoch_traits_address": "0x000004A183F083F8",
+        "instance_size": "0x68",
+        "qname": "_-71N"
+      },
+      {
+        "epoch_traits_address": "0x000004A183F56BA0",
+        "instance_size": "0x178",
+        "qname": "ScoringType"
+      }
+    ],
+    "local_movement_state": null,
+    "local_status": null,
+    "match_life_settings": null
+  }
+}

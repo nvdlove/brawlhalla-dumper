@@ -1,0 +1,59 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Phase 3C runtime repin profile",
+  "description": "Build-scoped observed offsets for the Route-A PlayerToplevel->PlayerAvmCore repin. Historical constants are never mutated; this is an observed-profile overlay keyed to the exact AIR SHA-256.",
+  "type": "object",
+  "required": ["schema_version", "air_sha256", "process_epoch", "repins", "warnings"],
+  "properties": {
+    "schema_version": { "type": "string", "const": "1" },
+    "air_sha256": { "type": "string", "pattern": "^[0-9a-fA-F]{64}$" },
+    "process_epoch": {
+      "type": "object",
+      "required": ["pid", "start_time"],
+      "properties": {
+        "pid": { "type": "integer", "minimum": 0 },
+        "start_time": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "repins": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "structure", "semantic_role", "historical_offset", "observed_offsets",
+          "stable_offsets", "selected_offset", "status", "samples",
+          "samples_with_matches", "checks", "notes"
+        ],
+        "properties": {
+          "structure": { "type": "string", "const": "playertoplevel" },
+          "semantic_role": { "type": "string", "const": "avmcore_backref" },
+          "historical_offset": { "type": "string", "pattern": "^0x[0-9a-fA-F]+$" },
+          "observed_offsets": { "type": "array", "items": { "type": "string", "pattern": "^0x[0-9a-fA-F]+$" } },
+          "stable_offsets": { "type": "array", "items": { "type": "string", "pattern": "^0x[0-9a-fA-F]+$" } },
+          "selected_offset": { "type": ["string", "null"], "pattern": "^0x[0-9a-fA-F]+$" },
+          "status": { "type": "string", "enum": ["confirmed_for_build", "strong_candidate", "ambiguous", "unresolved", "rejected"] },
+          "samples": { "type": "integer", "minimum": 1 },
+          "samples_with_matches": { "type": "integer", "minimum": 0 },
+          "checks": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["name", "passed", "detail"],
+              "properties": {
+                "name": { "type": "string" },
+                "passed": { "type": "boolean" },
+                "detail": { "type": "string" }
+              },
+              "additionalProperties": false
+            }
+          },
+          "notes": { "type": "array", "items": { "type": "string" } }
+        },
+        "additionalProperties": false
+      }
+    },
+    "warnings": { "type": "array", "items": { "type": "string" } }
+  },
+  "additionalProperties": false
+}

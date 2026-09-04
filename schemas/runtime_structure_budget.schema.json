@@ -1,0 +1,120 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Phase 3C structure pin-sufficiency budget",
+  "description": "Per-structure audit of how many usable nonzero anchors exist and whether the metadata walker can be justified from usable anchors plus empirical relationships.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "source",
+    "source_sha256",
+    "structures",
+    "class_walk_feasible",
+    "class_walk_blockers",
+    "verdict",
+    "warnings"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1"
+    },
+    "source": {
+      "type": "string"
+    },
+    "source_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-fA-F]{64}$"
+    },
+    "structures": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "structure",
+          "required_for",
+          "usable_nonzero_anchors",
+          "candidate_anchors",
+          "pin_required",
+          "conflicting_anchors",
+          "minimum_relationships_needed",
+          "status",
+          "reason"
+        ],
+        "properties": {
+          "structure": {
+            "type": "string",
+            "minLength": 1
+          },
+          "required_for": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "usable_nonzero_anchors": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "candidate_anchors": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "pin_required": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "conflicting_anchors": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "minimum_relationships_needed": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "sufficient",
+              "partially_sufficient",
+              "insufficient",
+              "candidate"
+            ]
+          },
+          "reason": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "class_walk_feasible": {
+      "type": "boolean"
+    },
+    "class_walk_blockers": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "verdict": {
+      "type": "string"
+    },
+    "warnings": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "additionalProperties": false
+}

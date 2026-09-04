@@ -1,0 +1,16 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "type":"object","additionalProperties":false,
+  "required":["schema_version","kind","status","read_only","epoch_local_addresses_included","build","registry","summary","nodes","role_resolution_edges","power_to_animation_edges","observed_transition_edges","evidence_boundary"],
+  "properties":{
+    "schema_version":{"const":"1"},"kind":{"const":"phase7e_animation_graph"},"status":{"const":"pass"},"read_only":{"const":true},"epoch_local_addresses_included":{"const":false},
+    "build":{"type":"object","required":["air_sha256"]},
+    "registry":{"type":"object","required":["asset_name","file_name","sequence_count"],"properties":{"sequence_count":{"const":156}}},
+    "summary":{"type":"object","required":["node_count","role_resolution_edge_count","power_to_animation_edge_count","observed_transition_edge_count","power_driven_node_count","family_counts"],"properties":{"node_count":{"const":156},"role_resolution_edge_count":{"const":53},"power_to_animation_edge_count":{"const":130},"observed_transition_edge_count":{"const":2},"power_driven_node_count":{"const":59},"family_counts":{"type":"object","properties":{"attack":{"const":69},"dash":{"const":12},"dodge":{"const":19},"fall":{"const":6},"hit_react":{"const":5},"jump":{"const":10},"other":{"const":3},"ready":{"const":4},"run":{"const":12},"taunt":{"const":4},"throw":{"const":4},"wall":{"const":8}},"required":["attack","dash","dodge","fall","hit_react","jump","other","ready","run","taunt","throw","wall"]}}},
+    "nodes":{"type":"array","minItems":156,"maxItems":156,"items":{"type":"object","required":["name","sequence_id","family","total_frames","loop_start_frame","recover_frame","free_frame"]}},
+    "role_resolution_edges":{"type":"array","minItems":53,"maxItems":53},
+    "power_to_animation_edges":{"type":"array","minItems":130,"maxItems":130},
+    "observed_transition_edges":{"type":"array","minItems":2,"maxItems":2,"items":{"type":"object","required":["from","to","kind","provenance","source_frame","target_frame"],"properties":{"kind":{"const":"observed_live"}}}},
+    "evidence_boundary":{"type":"string","minLength":1}
+  }
+}

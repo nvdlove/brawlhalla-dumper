@@ -1,0 +1,8 @@
+{
+  "$schema":"http://json-schema.org/draft-07/schema#",
+  "title":"Phase 6E Power Query",
+  "type":"object",
+  "required":["schema_version","kind","term","matched","results"],
+  "properties":{"schema_version":{"const":"1"},"kind":{"const":"phase6e_power_query"},"term":{"type":"string","minLength":1},"matched":{"type":"integer","minimum":0},"results":{"type":"array"}},
+  "additionalProperties":true
+}

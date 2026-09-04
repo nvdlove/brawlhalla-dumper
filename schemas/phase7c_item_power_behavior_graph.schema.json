@@ -1,0 +1,11 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "type":"object",
+  "required":["schema_version","kind","status","read_only","epoch_local_addresses_included","counts","edges"],
+  "properties":{
+    "schema_version":{"const":"1"},"kind":{"const":"phase7c_item_power_behavior_graph"},"status":{"const":"pass"},
+    "read_only":{"const":true},"epoch_local_addresses_included":{"const":false},
+    "counts":{"type":"object","required":["items","edges","resolved","unresolved"],"properties":{"items":{"type":"integer","minimum":1},"edges":{"type":"integer","minimum":0},"resolved":{"type":"integer","minimum":0},"unresolved":{"type":"integer","minimum":0}}},
+    "edges":{"type":"array","items":{"type":"object","required":["item_id","item","event","power_name","power_id","resolved"],"properties":{"item_id":{"type":"integer","minimum":1},"item":{"type":"string","minLength":1},"event":{"enum":["on_collision_power","on_triggered_power","on_explode_power","on_caught_power"]},"power_name":{"type":"string","minLength":1},"power_id":{"type":"integer","minimum":1},"resolved":{"const":true}}}}
+  }
+}

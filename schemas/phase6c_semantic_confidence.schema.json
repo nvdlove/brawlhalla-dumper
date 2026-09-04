@@ -1,0 +1,19 @@
+{
+  "$schema":"http://json-schema.org/draft-07/schema#",
+  "title":"Phase 6C Semantic Confidence",
+  "type":"object",
+  "required":["schema_version","kind","status","build","summary","semantics"],
+  "properties":{
+    "schema_version":{"const":"1"},
+    "kind":{"const":"phase6c_semantic_confidence"},
+    "status":{"const":"pass"},
+    "summary":{"type":"object","required":["semantic_count","confidence_counts"],"properties":{"semantic_count":{"type":"integer","minimum":0},"confidence_counts":{"type":"object"}}},
+    "semantics":{"type":"array","items":{"type":"object","required":["semantic_name","runtime_qname","confidence","evidence"],"properties":{
+      "semantic_name":{"type":"string","minLength":1},
+      "runtime_qname":{"type":"string"},
+      "confidence":{"enum":["CONFIRMED","CONFIRMED_CURRENT_BUILD","STRUCTURALLY_MATCHED","PROVISIONAL","UNRESOLVED","STALE"]},
+      "evidence":{"type":"array","items":{"type":"object","required":["kind","passed"],"properties":{"kind":{"type":"string","minLength":1},"passed":{"type":"boolean"}}}}
+    }}}
+  },
+  "additionalProperties":true
+}

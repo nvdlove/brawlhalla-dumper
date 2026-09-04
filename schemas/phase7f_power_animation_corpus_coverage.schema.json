@@ -1,0 +1,13 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "type":"object","additionalProperties":false,
+  "required":["schema_version","kind","status","read_only","epoch_local_addresses_included","build","sources","summary","records","evidence_boundary"],
+  "properties":{
+    "schema_version":{"const":"1"},"kind":{"const":"phase7f_power_animation_corpus_coverage"},"status":{"const":"pass"},"read_only":{"const":true},"epoch_local_addresses_included":{"const":false},
+    "build":{"type":"object","required":["air_sha256"],"properties":{"air_sha256":{"type":"string","pattern":"^[0-9a-fA-F]{64}$"}}},
+    "sources":{"type":"object","required":["animation_corpus","power_animation_links"]},
+    "summary":{"type":"object","required":["authenticated_power_types","powers_with_cast_anim","unique_cast_anim_names","covered_unique_cast_anim_names","uncovered_unique_cast_anim_names","covered_powers_with_cast_anim","uncovered_powers_with_cast_anim","single_registry_cast_anim_names","multi_registry_cast_anim_names","max_registry_multiplicity","registries_referenced_by_power_cast_anims"],"properties":{"authenticated_power_types":{"const":3709},"powers_with_cast_anim":{"const":1357},"unique_cast_anim_names":{"const":1056},"covered_unique_cast_anim_names":{"const":1056},"uncovered_unique_cast_anim_names":{"const":0},"covered_powers_with_cast_anim":{"const":1357},"uncovered_powers_with_cast_anim":{"const":0},"single_registry_cast_anim_names":{"type":"integer","minimum":0},"multi_registry_cast_anim_names":{"type":"integer","minimum":0},"max_registry_multiplicity":{"type":"integer","minimum":1},"registries_referenced_by_power_cast_anims":{"type":"integer","minimum":1}}},
+    "records":{"type":"array","minItems":1056,"maxItems":1056,"items":{"type":"object","required":["cast_anim","power_count","power_ids","registry_count","registry_keys"],"properties":{"cast_anim":{"type":"string","minLength":1},"power_count":{"type":"integer","minimum":1},"power_ids":{"type":"array","minItems":1,"items":{"type":"integer","minimum":1}},"registry_count":{"type":"integer","minimum":1},"registry_keys":{"type":"array","minItems":1,"items":{"type":"string","minLength":1}}}}},
+    "evidence_boundary":{"type":"string","minLength":1}
+  }
+}

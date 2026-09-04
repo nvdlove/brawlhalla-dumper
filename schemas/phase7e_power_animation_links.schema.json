@@ -1,0 +1,12 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "type":"object","additionalProperties":true,
+  "required":["schema_version","kind","status","read_only","epoch_local_addresses_included","build","population","powers","cast_animation_summary"],
+  "properties":{
+    "schema_version":{"const":"1"},"kind":{"const":"phase7e_power_animation_links"},"status":{"const":"pass"},"read_only":{"const":true},"epoch_local_addresses_included":{"const":false},
+    "build":{"type":"object","required":["air_sha256"],"properties":{"air_sha256":{"type":"string","pattern":"^[0-9a-fA-F]{64}$"}}},
+    "population":{"type":"object","required":["authenticated_power_types","revalidated_power_types","unique_power_ids","unique_power_names","with_animation_asset","with_cast_anim","without_cast_anim","unique_cast_anim_count","unique_cast_anims_in_current_registry","power_cast_edges_in_current_registry"],"properties":{"authenticated_power_types":{"const":3709},"revalidated_power_types":{"const":3709},"unique_power_ids":{"const":3709},"unique_power_names":{"const":3709},"with_animation_asset":{"const":3709},"with_cast_anim":{"const":1357},"without_cast_anim":{"const":2352},"unique_cast_anim_count":{"const":1056},"unique_cast_anims_in_current_registry":{"const":59},"power_cast_edges_in_current_registry":{"const":130}}},
+    "powers":{"type":"array","minItems":3709,"maxItems":3709,"items":{"type":"object","required":["power_id","power_name","cast_anim","cast_anim_in_current_registry"],"properties":{"power_id":{"type":"integer","minimum":1},"power_name":{"type":"string","minLength":1},"cast_anim":{"type":["string","null"]},"cast_anim_in_current_registry":{"type":"boolean"}}}},
+    "cast_animation_summary":{"type":"array","minItems":1056,"maxItems":1056}
+  }
+}

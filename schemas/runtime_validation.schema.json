@@ -1,0 +1,195 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "runtime_validation",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "candidate",
+    "verdict",
+    "epoch",
+    "warnings"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1"
+    },
+    "candidate": {
+      "$ref": "#/definitions/candidate"
+    },
+    "verdict": {
+      "type": "string",
+      "enum": [
+        "accepted",
+        "rejected",
+        "requires_retry"
+      ]
+    },
+    "epoch": {
+      "type": "object",
+      "required": [
+        "process_epoch",
+        "module_epoch",
+        "match_epoch",
+        "snapshot_sequence"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "process_epoch": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "module_epoch": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "match_epoch": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "snapshot_sequence": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "warnings": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "definitions": {
+    "candidate": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "runtime_candidate",
+      "type": "object",
+      "required": [
+        "name",
+        "address",
+        "category",
+        "sources",
+        "status",
+        "confidence",
+        "checks",
+        "epoch",
+        "notes"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "address": {
+          "type": "string",
+          "pattern": "^0x[0-9A-Fa-f]+$"
+        },
+        "category": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "static_as3",
+              "direct_abc",
+              "historical_tamarin",
+              "stable_user_reference",
+              "message_reference",
+              "runtime_read",
+              "cross_object_relationship",
+              "temporal_observation"
+            ]
+          }
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "confirmed_for_snapshot",
+            "high_confidence",
+            "candidate",
+            "stale",
+            "rejected",
+            "unreadable"
+          ]
+        },
+        "confidence": {
+          "type": "string",
+          "enum": [
+            "high",
+            "medium",
+            "low"
+          ]
+        },
+        "checks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "check",
+              "result",
+              "evidence"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "check": {
+                "type": "string",
+                "minLength": 1
+              },
+              "result": {
+                "type": "string",
+                "enum": [
+                  "pass",
+                  "fail",
+                  "unknown"
+                ]
+              },
+              "evidence": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "epoch": {
+          "type": "object",
+          "required": [
+            "process_epoch",
+            "module_epoch",
+            "match_epoch",
+            "snapshot_sequence"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "process_epoch": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "module_epoch": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "match_epoch": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "snapshot_sequence": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        },
+        "notes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

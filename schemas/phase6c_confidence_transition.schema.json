@@ -1,0 +1,21 @@
+{
+  "$schema":"http://json-schema.org/draft-07/schema#",
+  "title":"Phase 6C Confidence Transition",
+  "type":"object",
+  "required":["schema_version","kind","status","old_build","new_build","gameplay_abc_changed","summary","transitions"],
+  "properties":{
+    "schema_version":{"const":"1"},
+    "kind":{"const":"phase6c_confidence_transition"},
+    "status":{"const":"pass"},
+    "gameplay_abc_changed":{"type":"boolean"},
+    "summary":{"type":"object","required":["semantic_count"],"properties":{"semantic_count":{"type":"integer","minimum":0}}},
+    "transitions":{"type":"array","items":{"type":"object","required":["semantic_name","old_confidence","new_confidence","old_is_stale","transition"],"properties":{
+      "semantic_name":{"type":"string","minLength":1},
+      "old_confidence":{"enum":["CONFIRMED","CONFIRMED_CURRENT_BUILD","STRUCTURALLY_MATCHED","PROVISIONAL","UNRESOLVED","STALE"]},
+      "new_confidence":{"enum":["CONFIRMED","CONFIRMED_CURRENT_BUILD","STRUCTURALLY_MATCHED","PROVISIONAL","UNRESOLVED","STALE"]},
+      "old_is_stale":{"type":"boolean"},
+      "transition":{"enum":["cross_build_confirmed_stable","build_changed_semantic_changed_revalidation_required","stable_same_build","changed_same_build","removed_or_unresolved","new_semantic_requires_validation"]}
+    }}}
+  },
+  "additionalProperties":true
+}

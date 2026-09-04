@@ -1,0 +1,178 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "kind",
+    "status",
+    "read_only",
+    "epoch_local_addresses_included",
+    "old_gameplay_abc_sha256",
+    "new_gameplay_abc_sha256",
+    "power_identity",
+    "power_animation_links",
+    "animation_corpus",
+    "coverage",
+    "conclusion"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1"
+    },
+    "kind": {
+      "const": "phase7ef_post_scramble_compatibility"
+    },
+    "status": {
+      "const": "pass"
+    },
+    "read_only": {
+      "const": true
+    },
+    "epoch_local_addresses_included": {
+      "const": false
+    },
+    "old_gameplay_abc_sha256": {
+      "const": "ee6e68d4facef7f36bfbeb98a3759c9dfe4ddba09b83ef9feebcd925c341ce7e"
+    },
+    "new_gameplay_abc_sha256": {
+      "const": "ada232fbc14bbb5c9e8bdc2fc656ba1dc60d24f362429e2aade9d82ce2c2d0e6"
+    },
+    "power_identity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "old_count",
+        "new_count",
+        "differences"
+      ],
+      "properties": {
+        "old_count": {
+          "const": 3709
+        },
+        "new_count": {
+          "const": 3709
+        },
+        "differences": {
+          "const": 0
+        }
+      }
+    },
+    "power_animation_links": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "old_count",
+        "new_count",
+        "stable_field_differences",
+        "powers_with_cast_anim",
+        "unique_cast_anim_names"
+      ],
+      "properties": {
+        "old_count": {
+          "const": 3709
+        },
+        "new_count": {
+          "const": 3709
+        },
+        "stable_field_differences": {
+          "const": 0
+        },
+        "powers_with_cast_anim": {
+          "const": 1357
+        },
+        "unique_cast_anim_names": {
+          "const": 1056
+        }
+      }
+    },
+    "animation_corpus": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "old_registry_count",
+        "new_registry_count",
+        "shared_registry_keys",
+        "shared_stable_content_exact",
+        "shared_full_exact_including_sequence_id",
+        "sequence_id_only_differences",
+        "old_only_registry_keys",
+        "new_only_registry_keys",
+        "old_unique_sequence_names",
+        "new_unique_sequence_names"
+      ],
+      "properties": {
+        "old_registry_count": {
+          "const": 1091
+        },
+        "new_registry_count": {
+          "const": 1072
+        },
+        "shared_registry_keys": {
+          "const": 1057
+        },
+        "shared_stable_content_exact": {
+          "const": 1057
+        },
+        "shared_full_exact_including_sequence_id": {
+          "const": 1010
+        },
+        "sequence_id_only_differences": {
+          "const": 47
+        },
+        "old_only_registry_keys": {
+          "type": "array",
+          "minItems": 34,
+          "maxItems": 34,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "new_only_registry_keys": {
+          "type": "array",
+          "minItems": 15,
+          "maxItems": 15,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "old_unique_sequence_names": {
+          "const": 4076
+        },
+        "new_unique_sequence_names": {
+          "const": 4076
+        }
+      }
+    },
+    "coverage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "covered_unique_cast_anim_names",
+        "uncovered_unique_cast_anim_names",
+        "covered_powers_with_cast_anim",
+        "uncovered_powers_with_cast_anim"
+      ],
+      "properties": {
+        "covered_unique_cast_anim_names": {
+          "const": 1056
+        },
+        "uncovered_unique_cast_anim_names": {
+          "const": 0
+        },
+        "covered_powers_with_cast_anim": {
+          "const": 1357
+        },
+        "uncovered_powers_with_cast_anim": {
+          "const": 0
+        }
+      }
+    },
+    "conclusion": {
+      "type": "string",
+      "minLength": 1
+    }
+  }
+}

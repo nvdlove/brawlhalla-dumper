@@ -1,0 +1,12 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "type":"object",
+  "additionalProperties":true,
+  "required":["schema_version","kind","status","read_only","epoch_local_addresses_included","duration_ms","interval_ms","sample_count","active_power_sample_count","invalid_sample_count","samples","state_mask_semantics"],
+  "properties":{
+    "schema_version":{"const":"1"},"kind":{"const":"phase7d_animation_transition_capture"},"status":{"enum":["pass","partial"]},"read_only":{"const":true},"epoch_local_addresses_included":{"const":false},
+    "duration_ms":{"type":"integer","minimum":1,"maximum":30000},"interval_ms":{"type":"integer","minimum":1,"maximum":1000},"sample_count":{"type":"integer","minimum":1},"active_power_sample_count":{"type":"integer","minimum":0},"invalid_sample_count":{"type":"integer","minimum":0},
+    "samples":{"type":"array","minItems":1,"items":{"type":"object","required":["wall_ms"],"properties":{"wall_ms":{"type":"integer","minimum":0},"invalid":{"type":"boolean"},"animation":{"type":"object"},"power":{}}}},
+    "state_mask_semantics":{"type":"object"}
+  }
+}

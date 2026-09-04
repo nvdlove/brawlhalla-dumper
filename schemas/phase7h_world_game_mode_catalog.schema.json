@@ -1,0 +1,173 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "kind",
+    "status",
+    "read_only",
+    "epoch_local_addresses_included",
+    "gameplay_abc_sha256",
+    "sources",
+    "summary",
+    "packaging_repairs",
+    "unresolved_scoring_refs",
+    "unresolved_level_set_refs",
+    "world_tag_totals",
+    "level_types",
+    "game_modes",
+    "scoring_types",
+    "level_sets",
+    "levels",
+    "evidence_boundary"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1"
+    },
+    "status": {
+      "const": "pass"
+    },
+    "read_only": {
+      "const": true
+    },
+    "epoch_local_addresses_included": {
+      "const": false
+    },
+    "gameplay_abc_sha256": {
+      "const": "ada232fbc14bbb5c9e8bdc2fc656ba1dc60d24f362429e2aade9d82ce2c2d0e6"
+    },
+    "kind": {
+      "const": "phase7h_world_game_mode_catalog"
+    },
+    "sources": {
+      "type": "object"
+    },
+    "summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "level_type_definitions",
+        "game_mode_definitions",
+        "scoring_type_definitions",
+        "level_set_definitions",
+        "packaged_level_descs",
+        "strict_level_descs",
+        "normalized_packaging_repairs",
+        "game_mode_scoring_refs_unresolved",
+        "game_mode_level_set_refs_unresolved",
+        "unique_world_node_tags",
+        "total_world_nodes"
+      ],
+      "properties": {
+        "level_type_definitions": {
+          "const": 163
+        },
+        "game_mode_definitions": {
+          "const": 167
+        },
+        "scoring_type_definitions": {
+          "const": 25
+        },
+        "level_set_definitions": {
+          "const": 90
+        },
+        "packaged_level_descs": {
+          "const": 120
+        },
+        "strict_level_descs": {
+          "const": 119
+        },
+        "normalized_packaging_repairs": {
+          "const": 1
+        },
+        "game_mode_scoring_refs_unresolved": {
+          "const": 0
+        },
+        "game_mode_level_set_refs_unresolved": {
+          "const": 0
+        },
+        "unique_world_node_tags": {
+          "const": 54
+        },
+        "total_world_nodes": {
+          "const": 24877
+        }
+      }
+    },
+    "packaging_repairs": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 1
+    },
+    "unresolved_scoring_refs": {
+      "type": "array",
+      "maxItems": 0
+    },
+    "unresolved_level_set_refs": {
+      "type": "array",
+      "maxItems": 0
+    },
+    "world_tag_totals": {
+      "type": "object",
+      "minProperties": 54
+    },
+    "level_types": {
+      "type": "array",
+      "minItems": 163,
+      "maxItems": 163
+    },
+    "game_modes": {
+      "type": "array",
+      "minItems": 167,
+      "maxItems": 167
+    },
+    "scoring_types": {
+      "type": "array",
+      "minItems": 25,
+      "maxItems": 25
+    },
+    "level_sets": {
+      "type": "array",
+      "minItems": 90,
+      "maxItems": 90
+    },
+    "levels": {
+      "type": "array",
+      "minItems": 120,
+      "maxItems": 120,
+      "items": {
+        "type": "object",
+        "required": [
+          "record_index",
+          "level_name",
+          "packaging_repair_applied",
+          "camera_bounds",
+          "spawn_bot_bounds",
+          "semantic_counts",
+          "tree"
+        ],
+        "properties": {
+          "level_name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "camera_bounds": {
+            "type": "object"
+          },
+          "spawn_bot_bounds": {
+            "type": "object"
+          },
+          "tree": {
+            "type": "object"
+          }
+        }
+      }
+    },
+    "evidence_boundary": {
+      "type": "string",
+      "minLength": 1
+    }
+  }
+}

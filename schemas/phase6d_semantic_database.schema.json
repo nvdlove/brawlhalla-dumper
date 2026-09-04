@@ -1,0 +1,25 @@
+{
+  "$schema":"http://json-schema.org/draft-07/schema#",
+  "title":"Phase 6D Canonical Semantic Database",
+  "type":"object",
+  "required":["schema_version","kind","status","read_only","epoch_local_addresses_included","build","summary","classes","semantic_types","symbols","sources"],
+  "properties":{
+    "schema_version":{"const":"1"},
+    "kind":{"const":"phase6d_canonical_semantic_database"},
+    "status":{"const":"pass"},
+    "read_only":{"const":true},
+    "epoch_local_addresses_included":{"const":false},
+    "summary":{"type":"object","required":["classes","fields","semantic_types","symbols"],"properties":{
+      "classes":{"type":"integer","minimum":1},"fields":{"type":"integer","minimum":1},"semantic_types":{"type":"integer","minimum":1},"symbols":{"type":"integer","minimum":0}
+    }},
+    "classes":{"type":"array","minItems":1},
+    "semantic_types":{"type":"array","minItems":1,"items":{"type":"object","required":["semantic_name","runtime_qname","confidence","evidence"],"properties":{
+      "semantic_name":{"type":"string","minLength":1},"runtime_qname":{"type":"string","minLength":1},"confidence":{"enum":["CONFIRMED","CONFIRMED_CURRENT_BUILD","STRUCTURALLY_MATCHED","PROVISIONAL","UNRESOLVED","STALE"]},"evidence":{"type":"array"}
+    }}},
+    "symbols":{"type":"array","items":{"type":"object","required":["id","group","access","value_type"],"properties":{
+      "id":{"type":"string","minLength":1},"group":{"type":"string","minLength":1},"access":{"const":"read_only"},"value_type":{"type":"string","minLength":1}
+    }}},
+    "manifest":{"type":["object","null"]}
+  },
+  "additionalProperties":true
+}

@@ -1,0 +1,264 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Phase 3C.2 PoolObject m_loadedTraits layout probe",
+  "description": "Bounded probe of the current-build PoolObject m_loadedTraits registry (historical artifact field name: named_traits) as a MultinameTraitsHashtable. The current AIR layout wraps Quad storage behind table+0x08; the backing object's first Quad begins at +0x10 with 0x20-byte stride. Historical direct-layout candidates remain diagnostic fallback evidence. Status is confirmed_for_build | strong_candidate | ambiguous | unresolved.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "air_sha256",
+    "process_epoch",
+    "named_traits_field_offset",
+    "samples",
+    "aggregate",
+    "warnings"
+  ],
+  "properties": {
+    "schema_version": { "type": "string", "const": "1" },
+    "air_sha256": { "type": "string", "pattern": "^[0-9a-fA-F]{64}$" },
+    "process_epoch": {
+      "type": "object",
+      "required": ["pid", "start_time"],
+      "properties": {
+        "pid": { "type": "integer", "minimum": 0 },
+        "start_time": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "named_traits_field_offset": { "type": "string" },
+    "samples": {
+      "type": "array",
+      "items": { "$ref": "#/definitions/sample" }
+    },
+    "aggregate": {
+      "type": "object",
+      "required": [
+        "samples",
+        "layout_offsets_stable_across_samples",
+        "selected_m_quads_offset",
+        "selected_size_offset",
+        "selected_num_quads_offset",
+        "quad_stride",
+        "cross_registry_layout_agreement",
+        "status",
+        "bytes_read",
+        "budget_bytes"
+      ],
+      "properties": {
+        "samples": { "type": "integer", "minimum": 0 },
+        "layout_offsets_stable_across_samples": { "type": "boolean" },
+        "selected_m_quads_offset": { "type": ["string", "null"], "pattern": "^0x[0-9a-fA-F]+$" },
+        "selected_size_offset": { "type": ["string", "null"], "pattern": "^0x[0-9a-fA-F]+$" },
+        "selected_num_quads_offset": { "type": ["string", "null"], "pattern": "^0x[0-9a-fA-F]+$" },
+        "quad_stride": { "type": "string" },
+        "cross_registry_layout_agreement": { "type": "boolean" },
+        "status": {
+          "type": "string",
+          "enum": ["confirmed_for_build", "strong_candidate", "ambiguous", "unresolved"]
+        },
+        "bytes_read": { "type": "integer", "minimum": 0 },
+        "budget_bytes": { "type": "integer", "minimum": 0 }
+      },
+      "additionalProperties": false
+    },
+    "warnings": { "type": "array", "items": { "type": "string" } }
+  },
+  "additionalProperties": false,
+  "definitions": {
+    "check": {
+      "type": "object",
+      "required": ["name", "passed", "detail"],
+      "properties": {
+        "name": { "type": "string" },
+        "passed": { "type": "boolean" },
+        "detail": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "layout_candidate": {
+      "type": "object",
+      "required": [
+        "m_quads_offset",
+        "size_offset",
+        "num_quads_offset",
+        "m_quads",
+        "size",
+        "num_quads",
+        "accepted",
+        "score",
+        "rejection_reasons",
+        "checks"
+      ],
+      "properties": {
+        "m_quads_offset": { "type": "string", "pattern": "^0x[0-9a-fA-F]+$" },
+        "size_offset": { "type": "string", "pattern": "^0x[0-9a-fA-F]+$" },
+        "num_quads_offset": { "type": "string", "pattern": "^0x[0-9a-fA-F]+$" },
+        "m_quads": { "type": "string", "pattern": "^0x[0-9a-fA-F]+$" },
+        "size": { "type": "integer", "minimum": 0 },
+        "num_quads": { "type": "integer", "minimum": 0 },
+        "accepted": { "type": "boolean" },
+        "score": { "type": "integer", "minimum": 0 },
+        "rejection_reasons": { "type": "array", "items": { "type": "string" } },
+        "checks": { "type": "array", "items": { "$ref": "#/definitions/check" } }
+      },
+      "additionalProperties": false
+    },
+    "header": {
+      "type": "object",
+      "required": ["full_qword_at_0x10", "qword_view", "u32_view"],
+      "properties": {
+        "full_qword_at_0x10": { "type": "string", "pattern": "^0x[0-9a-fA-F]+$" },
+        "qword_view": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["offset", "qword"],
+            "properties": {
+              "offset": { "type": "string" },
+              "qword": { "type": "string", "pattern": "^0x[0-9a-fA-F]+$" }
+            },
+            "additionalProperties": false
+          }
+        },
+        "u32_view": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["offset", "low32", "high32"],
+            "properties": {
+              "offset": { "type": "string" },
+              "low32": { "type": "integer", "minimum": 0 },
+              "high32": { "type": "integer", "minimum": 0 }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "table": {
+      "type": "object",
+      "required": [
+        "m_quads",
+        "size",
+        "num_quads",
+        "m_quads_offset",
+        "size_offset",
+        "num_quads_offset",
+        "quad_stride",
+        "status",
+        "checks"
+      ],
+      "properties": {
+        "m_quads": { "type": "string", "pattern": "^0x[0-9a-fA-F]+$" },
+        "size": { "type": "integer", "minimum": 0 },
+        "num_quads": { "type": "integer", "minimum": 0 },
+        "m_quads_offset": { "type": "string", "pattern": "^0x[0-9a-fA-F]+$" },
+        "size_offset": { "type": "string", "pattern": "^0x[0-9a-fA-F]+$" },
+        "num_quads_offset": { "type": "string", "pattern": "^0x[0-9a-fA-F]+$" },
+        "quad_stride": { "type": "string" },
+        "status": { "type": "string", "enum": ["candidate", "strong_candidate"] },
+        "checks": { "type": "array", "items": { "$ref": "#/definitions/check" } }
+      },
+      "additionalProperties": false
+    },
+    "sample": {
+      "type": "object",
+      "required": [
+        "index",
+        "q",
+        "pool_validated",
+        "named_traits",
+        "old_generic_model",
+        "named_traits_header",
+        "candidate_layouts",
+        "selected_layout",
+        "table",
+        "quad_sample",
+        "stats",
+        "registry_objects"
+      ],
+      "properties": {
+        "index": { "type": "integer", "minimum": 0 },
+        "q": { "type": "string", "pattern": "^0x[0-9a-fA-F]+$" },
+        "pool_validated": { "type": "boolean" },
+        "named_traits": { "type": ["string", "null"], "pattern": "^0x[0-9a-fA-F]+$" },
+        "old_generic_model": {
+          "type": "object",
+          "required": ["attempted"],
+          "properties": {
+            "attempted": { "type": "boolean" },
+            "entries_buffer": { "type": ["string", "null"] },
+            "size": { "type": ["integer", "null"], "minimum": 0 },
+            "capacity": { "type": ["integer", "null"], "minimum": 0 },
+            "rejected": { "type": ["boolean", "null"] },
+            "reasons": { "type": "array", "items": { "type": "string" } }
+          },
+          "additionalProperties": false
+        },
+        "named_traits_header": {
+          "anyOf": [ { "$ref": "#/definitions/header" }, { "type": "null" } ]
+        },
+        "candidate_layouts": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/layout_candidate" }
+        },
+        "selected_layout": {
+          "anyOf": [ { "$ref": "#/definitions/layout_candidate" }, { "type": "null" } ]
+        },
+        "table": {
+          "anyOf": [ { "$ref": "#/definitions/table" }, { "type": "null" } ]
+        },
+        "quad_sample": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["index", "status"],
+            "properties": {
+              "index": { "type": "integer", "minimum": 0 },
+              "status": { "type": "string", "enum": ["empty", "resolved", "name_invalid"] },
+              "name": { "type": "string" },
+              "name_address": { "type": ["string", "null"], "pattern": "^0x[0-9a-fA-F]+$" },
+              "namespace_address": { "type": ["string", "null"], "pattern": "^0x[0-9a-fA-F]+$" },
+              "traits_address": { "type": ["string", "null"], "pattern": "^0x[0-9a-fA-F]+$" },
+              "traits_readable": { "type": ["boolean", "null"] }
+            },
+            "additionalProperties": false
+          }
+        },
+        "stats": {
+          "type": "object",
+          "required": ["occupied", "empty", "invalid", "size", "occupied_equals_size"],
+          "properties": {
+            "occupied": { "type": "integer", "minimum": 0 },
+            "empty": { "type": "integer", "minimum": 0 },
+            "invalid": { "type": "integer", "minimum": 0 },
+            "size": { "type": "integer", "minimum": 0 },
+            "occupied_equals_size": { "type": "boolean" }
+          },
+          "additionalProperties": false
+        },
+        "registry_objects": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["field", "offset", "address", "best_layout", "candidate_count"],
+            "properties": {
+              "field": { "type": "string" },
+              "offset": { "type": "string", "pattern": "^0x[0-9a-fA-F]+$" },
+              "address": { "type": ["string", "null"], "pattern": "^0x[0-9a-fA-F]+$" },
+              "best_layout": {
+                "anyOf": [
+                  { "$ref": "#/definitions/layout_candidate" },
+                  { "type": "null" }
+                ]
+              },
+              "candidate_count": { "type": "integer", "minimum": 0 }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

@@ -1,0 +1,633 @@
+{
+  "air_sha256": "714be535cf0abb294041d354d9d8a57de4f47a414cbeb7a3105ee9798d9669e4",
+  "bytes_read": 185,
+  "delay_ms": 250,
+  "final_sample": {
+    "captured_at_utc": "2026-08-22T04:38:21Z",
+    "sample_index": 0,
+    "snapshot": {
+      "camera": {
+        "checks": [
+          {
+            "detail": "0x000004A183948358",
+            "name": "canonical_x64_user",
+            "passed": true
+          },
+          {
+            "detail": "0x000004A183948358",
+            "name": "pointer_aligned",
+            "passed": true
+          },
+          {
+            "detail": "0x000004A183948358..+8",
+            "name": "object_readable",
+            "passed": true
+          },
+          {
+            "detail": "0x00007FFB50963BE0",
+            "name": "vtable_non_null",
+            "passed": true
+          },
+          {
+            "detail": "0x00007FFB50963BE0",
+            "name": "vtable_canonical",
+            "passed": true
+          },
+          {
+            "detail": "0x00007FFB50963BE0..+8",
+            "name": "vtable_page_readable",
+            "passed": true
+          },
+          {
+            "detail": "0x00007FFB50963BE0 in [0x00007FFB4FC20000, +0x13F1000)",
+            "name": "vtable_in_module",
+            "passed": true
+          },
+          {
+            "detail": "0x00007FFB4FD39980",
+            "name": "native_vptr_first_virtual_in_air",
+            "passed": true
+          },
+          {
+            "detail": "0x00007FFB4FD39980",
+            "name": "native_vptr_first_virtual_executable",
+            "passed": true
+          },
+          {
+            "detail": "observed=0x00007FFB50963BE0 expected=0x00007FFB50963BE0",
+            "name": "scriptobject_native_cpp_vptr_exact_current_build",
+            "passed": true
+          },
+          {
+            "detail": "0x000004A183948368 -> 0x000004A1844955E0",
+            "name": "scriptobject_avm_vtable_match",
+            "passed": true
+          },
+          {
+            "detail": "0x000004A183BD3D60",
+            "name": "scriptobject_delegate_sane",
+            "passed": true
+          },
+          {
+            "detail": "0x000004A183885858",
+            "name": "scriptobject_traits_match",
+            "passed": true
+          },
+          {
+            "detail": "0x000004A183948358..+0xD8",
+            "name": "instance_span_readable",
+            "passed": true
+          }
+        ],
+        "object_address": "0x000004A183948358",
+        "status": "validated",
+        "vtable_address": "0x000004A1844955E0"
+      },
+      "camera_game_link": {
+        "detail": "observed=0x000004A184714850 expected=0x000004A184714850",
+        "name": "camera_game_backref_exact",
+        "passed": true
+      },
+      "controlled_entity": {
+        "checks": [],
+        "field_offset": "0x600",
+        "object_address": null,
+        "status": "absent",
+        "validated_roster_member": false
+      },
+      "entity_vtable_binding": {
+        "detail": "observed=0x000004A183EB4A88 expected=0x000004A183EB4A88",
+        "name": "entity_vtable_traits_exact",
+        "passed": true
+      },
+      "game": {
+        "checks": [
+          {
+            "detail": "0x000004A184714850",
+            "name": "canonical_x64_user",
+            "passed": true
+          },
+          {
+            "detail": "0x000004A184714850",
+            "name": "pointer_aligned",
+            "passed": true
+          },
+          {
+            "detail": "0x000004A184714850..+8",
+            "name": "object_readable",
+            "passed": true
+          },
+          {
+            "detail": "0x00007FFB50963BE0",
+            "name": "vtable_non_null",
+            "passed": true
+          },
+          {
+            "detail": "0x00007FFB50963BE0",
+            "name": "vtable_canonical",
+            "passed": true
+          },
+          {
+            "detail": "0x00007FFB50963BE0..+8",
+            "name": "vtable_page_readable",
+            "passed": true
+          },
+          {
+            "detail": "0x00007FFB50963BE0 in [0x00007FFB4FC20000, +0x13F1000)",
+            "name": "vtable_in_module",
+            "passed": true
+          },
+          {
+            "detail": "0x00007FFB4FD39980",
+            "name": "native_vptr_first_virtual_in_air",
+            "passed": true
+          },
+          {
+            "detail": "0x00007FFB4FD39980",
+            "name": "native_vptr_first_virtual_executable",
+            "passed": true
+          },
+          {
+            "detail": "observed=0x00007FFB50963BE0 expected=0x00007FFB50963BE0",
+            "name": "scriptobject_native_cpp_vptr_exact_current_build",
+            "passed": true
+          },
+          {
+            "detail": "0x000004A184714860 -> 0x000004A1845D1030",
+            "name": "scriptobject_avm_vtable_match",
+            "passed": true
+          },
+          {
+            "detail": "0x000004A1844E6A90",
+            "name": "scriptobject_delegate_sane",
+            "passed": true
+          },
+          {
+            "detail": "0x000004A183EC73F8",
+            "name": "scriptobject_traits_match",
+            "passed": true
+          },
+          {
+            "detail": "0x000004A184714850..+0x6F0",
+            "name": "instance_span_readable",
+            "passed": true
+          }
+        ],
+        "object_address": "0x000004A184714850",
+        "status": "validated",
+        "vtable_address": "0x000004A1845D1030"
+      },
+      "game_state_flags": 8,
+      "game_state_flags_hex": "0x00000008",
+      "local_controlled_entity": null,
+      "roster": {
+        "checks": [
+          {
+            "detail": "0x000004A184B6CEF8..+0x48",
+            "name": "object_vector_header_readable",
+            "passed": true
+          },
+          {
+            "detail": "observed=0x00007FFB50985CF0 expected=0x00007FFB50985CF0",
+            "name": "object_vector_native_vptr_exact_current_build",
+            "passed": true
+          },
+          {
+            "detail": "value=1",
+            "name": "object_vector_debug_created",
+            "passed": true
+          },
+          {
+            "detail": "0",
+            "name": "object_vector_length_sane",
+            "passed": true
+          },
+          {
+            "detail": "0x00000298A2AF7310",
+            "name": "object_vector_data_nonzero",
+            "passed": true
+          },
+          {
+            "detail": "0x00000298A2AF7310..+0x10",
+            "name": "object_vector_backing_span_readable",
+            "passed": true
+          },
+          {
+            "detail": "observed=0x00007FFB509642C8 expected=0x00007FFB509642C8",
+            "name": "object_vector_backing_native_vptr_exact_current_build",
+            "passed": true
+          },
+          {
+            "detail": "cookie=0x2DAC71EA secret=0x2DAC71EA len=0",
+            "name": "object_vector_smash_cookie_matches_length",
+            "passed": true
+          }
+        ],
+        "data_address": "0x00000298A2AF7310",
+        "entries": [],
+        "length": 0,
+        "status": "validated_empty",
+        "vector_address": "0x000004A184B6CEF8"
+      },
+      "roster_entity_count": 0,
+      "roster_field_offset": "0x580",
+      "status": "validated_roots_and_roster",
+      "phase3e_status": "not_active",
+      "entities": [],
+      "local_controlled_roster_index": null,
+      "camera_view": null,
+      "phase3f_status": "not_active",
+      "screen_projections": [],
+      "local_controlled_projection": null,
+      "phase4a_status": "not_requested",
+      "combat_entities": [],
+      "local_controlled_combat": null,
+      "phase4o_status": "not_active",
+      "phase4e_status": "not_active",
+      "state_entities": [],
+      "local_controlled_state": null,
+      "phase4f_status": "not_requested",
+      "match_life_settings": null,
+      "status_entities": [],
+      "local_controlled_status": null,
+      "action_entities": [],
+      "local_controlled_action": null,
+      "phase4i_status": "not_active",
+      "phase4j_status": "not_active",
+      "recovery_entities": [],
+      "local_controlled_recovery": null,
+      "phase4p_status": "not_active",
+      "local_controlled_input": null
+    }
+  },
+  "process_epoch": {
+    "pid": 48332,
+    "start_time": "2026-08-21T13:48:58Z"
+  },
+  "reached_active_local_controlled_entity": false,
+  "requested_repeat": 1,
+  "root_addresses": {
+    "camera": "0x000004A183948358",
+    "entity_vtable": "0x000004A1844C2030",
+    "game": "0x000004A184714850"
+  },
+  "samples": [
+    {
+      "captured_at_utc": "2026-08-22T04:38:21Z",
+      "sample_index": 0,
+      "snapshot": {
+        "camera": {
+          "checks": [
+            {
+              "detail": "0x000004A183948358",
+              "name": "canonical_x64_user",
+              "passed": true
+            },
+            {
+              "detail": "0x000004A183948358",
+              "name": "pointer_aligned",
+              "passed": true
+            },
+            {
+              "detail": "0x000004A183948358..+8",
+              "name": "object_readable",
+              "passed": true
+            },
+            {
+              "detail": "0x00007FFB50963BE0",
+              "name": "vtable_non_null",
+              "passed": true
+            },
+            {
+              "detail": "0x00007FFB50963BE0",
+              "name": "vtable_canonical",
+              "passed": true
+            },
+            {
+              "detail": "0x00007FFB50963BE0..+8",
+              "name": "vtable_page_readable",
+              "passed": true
+            },
+            {
+              "detail": "0x00007FFB50963BE0 in [0x00007FFB4FC20000, +0x13F1000)",
+              "name": "vtable_in_module",
+              "passed": true
+            },
+            {
+              "detail": "0x00007FFB4FD39980",
+              "name": "native_vptr_first_virtual_in_air",
+              "passed": true
+            },
+            {
+              "detail": "0x00007FFB4FD39980",
+              "name": "native_vptr_first_virtual_executable",
+              "passed": true
+            },
+            {
+              "detail": "observed=0x00007FFB50963BE0 expected=0x00007FFB50963BE0",
+              "name": "scriptobject_native_cpp_vptr_exact_current_build",
+              "passed": true
+            },
+            {
+              "detail": "0x000004A183948368 -> 0x000004A1844955E0",
+              "name": "scriptobject_avm_vtable_match",
+              "passed": true
+            },
+            {
+              "detail": "0x000004A183BD3D60",
+              "name": "scriptobject_delegate_sane",
+              "passed": true
+            },
+            {
+              "detail": "0x000004A183885858",
+              "name": "scriptobject_traits_match",
+              "passed": true
+            },
+            {
+              "detail": "0x000004A183948358..+0xD8",
+              "name": "instance_span_readable",
+              "passed": true
+            }
+          ],
+          "object_address": "0x000004A183948358",
+          "status": "validated",
+          "vtable_address": "0x000004A1844955E0"
+        },
+        "camera_game_link": {
+          "detail": "observed=0x000004A184714850 expected=0x000004A184714850",
+          "name": "camera_game_backref_exact",
+          "passed": true
+        },
+        "controlled_entity": {
+          "checks": [],
+          "field_offset": "0x600",
+          "object_address": null,
+          "status": "absent",
+          "validated_roster_member": false
+        },
+        "entity_vtable_binding": {
+          "detail": "observed=0x000004A183EB4A88 expected=0x000004A183EB4A88",
+          "name": "entity_vtable_traits_exact",
+          "passed": true
+        },
+        "game": {
+          "checks": [
+            {
+              "detail": "0x000004A184714850",
+              "name": "canonical_x64_user",
+              "passed": true
+            },
+            {
+              "detail": "0x000004A184714850",
+              "name": "pointer_aligned",
+              "passed": true
+            },
+            {
+              "detail": "0x000004A184714850..+8",
+              "name": "object_readable",
+              "passed": true
+            },
+            {
+              "detail": "0x00007FFB50963BE0",
+              "name": "vtable_non_null",
+              "passed": true
+            },
+            {
+              "detail": "0x00007FFB50963BE0",
+              "name": "vtable_canonical",
+              "passed": true
+            },
+            {
+              "detail": "0x00007FFB50963BE0..+8",
+              "name": "vtable_page_readable",
+              "passed": true
+            },
+            {
+              "detail": "0x00007FFB50963BE0 in [0x00007FFB4FC20000, +0x13F1000)",
+              "name": "vtable_in_module",
+              "passed": true
+            },
+            {
+              "detail": "0x00007FFB4FD39980",
+              "name": "native_vptr_first_virtual_in_air",
+              "passed": true
+            },
+            {
+              "detail": "0x00007FFB4FD39980",
+              "name": "native_vptr_first_virtual_executable",
+              "passed": true
+            },
+            {
+              "detail": "observed=0x00007FFB50963BE0 expected=0x00007FFB50963BE0",
+              "name": "scriptobject_native_cpp_vptr_exact_current_build",
+              "passed": true
+            },
+            {
+              "detail": "0x000004A184714860 -> 0x000004A1845D1030",
+              "name": "scriptobject_avm_vtable_match",
+              "passed": true
+            },
+            {
+              "detail": "0x000004A1844E6A90",
+              "name": "scriptobject_delegate_sane",
+              "passed": true
+            },
+            {
+              "detail": "0x000004A183EC73F8",
+              "name": "scriptobject_traits_match",
+              "passed": true
+            },
+            {
+              "detail": "0x000004A184714850..+0x6F0",
+              "name": "instance_span_readable",
+              "passed": true
+            }
+          ],
+          "object_address": "0x000004A184714850",
+          "status": "validated",
+          "vtable_address": "0x000004A1845D1030"
+        },
+        "game_state_flags": 8,
+        "game_state_flags_hex": "0x00000008",
+        "local_controlled_entity": null,
+        "roster": {
+          "checks": [
+            {
+              "detail": "0x000004A184B6CEF8..+0x48",
+              "name": "object_vector_header_readable",
+              "passed": true
+            },
+            {
+              "detail": "observed=0x00007FFB50985CF0 expected=0x00007FFB50985CF0",
+              "name": "object_vector_native_vptr_exact_current_build",
+              "passed": true
+            },
+            {
+              "detail": "value=1",
+              "name": "object_vector_debug_created",
+              "passed": true
+            },
+            {
+              "detail": "0",
+              "name": "object_vector_length_sane",
+              "passed": true
+            },
+            {
+              "detail": "0x00000298A2AF7310",
+              "name": "object_vector_data_nonzero",
+              "passed": true
+            },
+            {
+              "detail": "0x00000298A2AF7310..+0x10",
+              "name": "object_vector_backing_span_readable",
+              "passed": true
+            },
+            {
+              "detail": "observed=0x00007FFB509642C8 expected=0x00007FFB509642C8",
+              "name": "object_vector_backing_native_vptr_exact_current_build",
+              "passed": true
+            },
+            {
+              "detail": "cookie=0x2DAC71EA secret=0x2DAC71EA len=0",
+              "name": "object_vector_smash_cookie_matches_length",
+              "passed": true
+            }
+          ],
+          "data_address": "0x00000298A2AF7310",
+          "entries": [],
+          "length": 0,
+          "status": "validated_empty",
+          "vector_address": "0x000004A184B6CEF8"
+        },
+        "roster_entity_count": 0,
+        "roster_field_offset": "0x580",
+        "status": "validated_roots_and_roster",
+        "phase3e_status": "not_active",
+        "entities": [],
+        "local_controlled_roster_index": null,
+        "camera_view": null,
+        "phase3f_status": "not_active",
+        "screen_projections": [],
+        "local_controlled_projection": null,
+        "phase4a_status": "not_requested",
+        "combat_entities": [],
+        "local_controlled_combat": null,
+        "phase4o_status": "not_active",
+      "phase4e_status": "not_active",
+        "state_entities": [],
+        "local_controlled_state": null,
+        "phase4f_status": "not_requested",
+        "match_life_settings": null,
+        "status_entities": [],
+        "local_controlled_status": null,
+        "action_entities": [],
+        "local_controlled_action": null,
+        "phase4i_status": "not_active",
+        "phase4j_status": "not_active",
+        "recovery_entities": [],
+        "local_controlled_recovery": null,
+        "phase4p_status": "not_active",
+        "local_controlled_input": null
+      }
+    }
+  ],
+  "schema_version": "1",
+  "source_bridge": "output\\live\\phase3d\\semantic_traits_bridge.json",
+  "source_roots": "output\\live\\phase3d\\instances_live_current.json",
+  "static_semantic_provenance": {
+    "controlled_entity": {
+      "assignment_site": "GameType::_-i1z(Entity, _-IS)",
+      "control_record": "_-IS{mType,mControllerID}",
+      "declared_type": "_-C1c",
+      "offset": "0x600",
+      "promotion_rule": "exact Entity identity + GameType backref + membership in validated 0x580 roster",
+      "runtime_field": "_-y"
+    },
+    "entity_roster": {
+      "declared_type": "Vector.<_-C1c>",
+      "evidence": "iterated as the main Entity collection; insertion uses push(param1); reset sets length=0",
+      "offset": "0x580",
+      "runtime_field": "_-E2K"
+    },
+    "game_state_flags": {
+      "declared_type": "uint",
+      "note": "raw exact-build state bitfield; value 0x8 is repeatedly assigned by reset/exit/front-end transition paths",
+      "offset": "0x214",
+      "runtime_field": "_-g1R"
+    },
+    "entity_identity": {
+      "entity_id_field": "_-z25",
+      "entity_id_offset": "0x264",
+      "team_id_field": "_-G1h",
+      "team_id_offset": "0x1C4",
+      "evidence": "current-build constructor/diagnostic/event/collision behavior plus live roster values; stale +0x25C entityID alias rejected"
+    },
+    "entity_damage": {
+      "runtime_field": "_-U4c",
+      "offset": "0x5D8",
+      "declared_type": "Number",
+      "evidence": "initialized to zero, incremented by damage input, bounded, consumed by damage-dependent presentation/scoring, direct getter"
+    },
+    "entity_position": {
+      "store_field": "_-N3m",
+      "store_offset": "0x3E0",
+      "x_register_field": "_-J13",
+      "x_register_offset": "0x208",
+      "y_register_field": "_-e2n",
+      "y_register_offset": "0x80",
+      "store_runtime_class": "_-t5R",
+      "vector_field": "_-d1D",
+      "vector_offset": "0x20",
+      "evidence": "current code accesses coordinates through N3m.R63(J13/e2n); live backing Vector.<Number> length 32 validated by native vptr and smash cookie"
+    },
+    "camera_view": {
+      "tracked_bounds": "_-kI@0x40",
+      "target_bounds": "_-V3x@0x50",
+      "current_bounds": "_-m3k@0x68",
+      "level_bounds": "_-4A@0x78",
+      "screen_width": "_-X3j@0x98",
+      "screen_height": "_-K2A@0xA8",
+      "evidence": "current CameraController code constructs entity framing bounds, clamps target to level bounds, copies current bounds to world transform, and records screen dimensions",
+      "shake_offset": "_-E5g@0x48"
+    },
+    "combat_state": {
+      "entity_handler": "_-g5E@0x4C8:_-F5q",
+      "held_item": "_-F5q._-83h@0xD0:_-s2m",
+      "held_item_type": "_-s2m._-w5D@0x48:ItemType",
+      "item_id": "ItemType._-L65@0xD8",
+      "item_weapon_flag": "ItemType._-M6V@0x24",
+      "active_power": "_-F5q._-x1u@0xE8:_-P17",
+      "power_type": "_-P17._-uM@0xE8:PowerType",
+      "power_id": "PowerType._-j4@0x2C",
+      "evidence": "current exact ABC property parser evidence plus exact Traits identity checks"
+    },
+    "movement_state": {
+      "velocity_x_register": "_-A5D@0x58 -> _-N3m Number register",
+      "velocity_y_register": "_-K1l@0x6C -> _-N3m Number register",
+      "facing": "_-f5j@0x30 via _-V3F/_-j13/_-H3w",
+      "airborne": "_-M1@0x248 via _-kN/_-X1n/_-H3w",
+      "air_jump_counter": "_-p5P@0x2A8 XOR _-c1@0x8C; max=2",
+      "dodge_active": "_-J2N@0x184 via _-327/_-a48/_-H3w",
+      "dodge_direction": "_-n2v@0x27C",
+      "dodge_type": "_-d4O@0x270",
+      "evidence": "deterministic fixture for exact current-build movement state contract"
+    },
+    "entity_status": {
+      "state_id": "_-y25@0x260",
+      "stunned": "_-75s@0x154 via _-II/_-h2n/_-H3w",
+      "game_stats": "_-DN@0x448:GameStats",
+      "deaths": "GameStats._-U1G@0x8C",
+      "game_settings": "GameType._-I1j@0x540:_-71N",
+      "starting_lives": "_-71N._-H50@0x28",
+      "evidence": "fixture current-build Phase 4F status provenance"
+    }
+  },
+  "entity_vtable_resolution": {
+    "source": "saved_epoch_vtable",
+    "saved": "0x000004A1844C2030",
+    "resolved": "0x000004A1844C2030",
+    "refresh_bytes_read": 0
+  },
+  "continue_after_active": false,
+  "source_class_catalog": null
+}

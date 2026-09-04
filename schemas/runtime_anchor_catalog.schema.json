@@ -1,0 +1,201 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "runtime_anchor_catalog",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "source",
+    "source_sha256",
+    "module_scope_root",
+    "anchors",
+    "summary",
+    "warnings"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1"
+    },
+    "source": {
+      "type": "string"
+    },
+    "source_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "module_scope_root": {
+      "type": "string",
+      "minLength": 1
+    },
+    "anchors": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "qualified_symbol",
+          "module_path",
+          "symbol",
+          "value",
+          "hex",
+          "category",
+          "source_line",
+          "comment",
+          "status",
+          "build_scope",
+          "validation_requirements",
+          "conflicts"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "qualified_symbol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "module_path": {
+            "type": "string",
+            "minLength": 1
+          },
+          "symbol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "value": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "hex": {
+            "type": "string",
+            "pattern": "^0x[0-9A-Fa-f]+$"
+          },
+          "category": {
+            "type": "string",
+            "enum": [
+              "module_rva",
+              "slot_rva",
+              "vtable_rva",
+              "field_offset",
+              "size",
+              "build_identity",
+              "constant"
+            ]
+          },
+          "source_line": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "comment": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "reference_only",
+              "candidate",
+              "pinned_reference",
+              "pin_required",
+              "rejected"
+            ]
+          },
+          "build_scope": {
+            "type": "string"
+          },
+          "validation_requirements": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "conflicts": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "summary": {
+      "type": "object",
+      "required": [
+        "total",
+        "module_rvas",
+        "slot_rvas",
+        "vtable_rvas",
+        "field_offsets",
+        "sizes",
+        "build_identity",
+        "constants",
+        "pin_required",
+        "pinned_reference",
+        "candidate",
+        "reference_only",
+        "duplicate_unqualified_names"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "total": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "module_rvas": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "slot_rvas": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "vtable_rvas": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "field_offsets": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "sizes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "build_identity": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "constants": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "pin_required": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "pinned_reference": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "candidate": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "reference_only": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "duplicate_unqualified_names": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "warnings": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

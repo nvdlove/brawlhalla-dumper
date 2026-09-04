@@ -1,0 +1,32 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Phase 6A Operator Status",
+  "type": "object",
+  "required": ["schema_version", "kind", "state", "read_only", "elapsed_ms", "current_build", "last_phase5"],
+  "properties": {
+    "schema_version": {"const": "1"},
+    "kind": {"const": "phase6a_operator_status"},
+    "state": {"enum": ["READY", "WAITING", "DRIFTED", "ATTENTION", "GAME_NOT_AVAILABLE"]},
+    "read_only": {"const": true},
+    "elapsed_ms": {"type": "integer", "minimum": 0},
+    "current_build": {
+      "anyOf": [
+        {"type": "null"},
+        {
+          "type": "object",
+          "required": ["profile", "pid", "start_time", "exe_sha256", "air_sha256"],
+          "properties": {
+            "profile": {"type": "string", "minLength": 1},
+            "pid": {"type": "integer", "minimum": 1},
+            "start_time": {"type": "string", "minLength": 1},
+            "exe_sha256": {"type": "string", "pattern": "^[0-9a-fA-F]{64}$"},
+            "air_sha256": {"type": "string", "pattern": "^[0-9a-fA-F]{64}$"}
+          }
+        }
+      ]
+    },
+    "last_phase5": {"type": ["object", "null"]},
+    "paths": {"type": "object"}
+  },
+  "additionalProperties": true
+}

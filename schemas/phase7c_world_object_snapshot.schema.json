@@ -1,0 +1,12 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "type":"object",
+  "required":["schema_version","kind","status","read_only","epoch_local_addresses_included","counts","item_spawns","hazards","moving_platforms"],
+  "properties":{
+    "schema_version":{"const":"1"},"kind":{"const":"phase7c_world_object_snapshot"},"status":{"const":"pass"},
+    "read_only":{"const":true},"epoch_local_addresses_included":{"const":false},
+    "counts":{"type":"object","required":["item_spawns","hazards","moving_platforms"]},
+    "item_spawns":{"type":"array","items":{"type":"object","required":["x","y","width","height","right","bottom","platform_attached"]}},
+    "hazards":{"type":"array"},"moving_platforms":{"type":"array"}
+  }
+}

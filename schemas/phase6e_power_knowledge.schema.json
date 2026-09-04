@@ -1,0 +1,29 @@
+{
+  "$schema":"http://json-schema.org/draft-07/schema#",
+  "title":"Phase 6E PowerType Knowledge Base",
+  "type":"object",
+  "required":["schema_version","kind","status","read_only","epoch_local_addresses_included","build","coverage","property_model","powers","sources"],
+  "properties":{
+    "schema_version":{"const":"1"},
+    "kind":{"const":"phase6e_power_knowledge_base"},
+    "status":{"const":"pass"},
+    "read_only":{"const":true},
+    "epoch_local_addresses_included":{"const":false},
+    "coverage":{"type":"object","required":["authenticated_population_count","identified_catalog_count","unidentified_authenticated_count","identity_coverage_complete","identified_catalog_scope"],"properties":{
+      "authenticated_population_count":{"type":"integer","minimum":1},
+      "identified_catalog_count":{"type":"integer","minimum":0},
+      "unidentified_authenticated_count":{"type":"integer","minimum":0},
+      "identity_coverage_complete":{"type":"boolean"},
+      "identified_catalog_scope":{"const":"nondefault_phase4n_properties"}
+    }},
+    "property_model":{"type":"object","required":["record_properties","semantic_definitions"],"properties":{"record_properties":{"type":"array","minItems":1},"semantic_definitions":{"type":"array","minItems":1}}},
+    "powers":{"type":"array","items":{"type":"object","required":["power_id","name","identity_status","propagation"],"properties":{
+      "power_id":{"type":"integer","minimum":1},"name":{"type":"string","minLength":1},"identity_status":{"const":"IDENTIFIED_CURRENT_BUILD"},
+      "propagation":{"type":"object","required":["use_collision_as_target_pos","mirror_impulse_offset","combo_use_target_as_source","combo_use_same_source_pos","combo_use_same_target_pos_mode","mirror_offset_center","force_power_facing"],"properties":{
+        "use_collision_as_target_pos":{"type":"boolean"},"mirror_impulse_offset":{"type":"boolean"},"combo_use_target_as_source":{"type":"boolean"},"combo_use_same_source_pos":{"type":"boolean"},"combo_use_same_target_pos_mode":{"type":"integer","minimum":0},"mirror_offset_center":{"type":"integer"},"force_power_facing":{"type":"integer"}
+      }}
+    }}},
+    "sources":{"type":"object"}
+  },
+  "additionalProperties":true
+}

@@ -1,0 +1,28 @@
+/target/
+__pycache__/
+*.pyc
+
+# Generated runtime/static-analysis output
+/output/
+/dist/
+/audit/
+
+# Local evidence bundles and archives
+/docs.zip
+*.zip
+
+# JVM/native crash dumps
+hs_err_pid*.log
+*.dmp
+
+# Local editor/OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Local environment/secrets
+.env
+.env.*
+*.pem
+*.key

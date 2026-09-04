@@ -1,0 +1,21 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "type":"object",
+  "additionalProperties":false,
+  "required":["schema_version","kind","status","read_only","epoch_local_addresses_included","source_capture","capture","baseline","root_power","child_power","teardown","relations","evidence_boundary"],
+  "properties":{
+    "schema_version":{"const":"1"},
+    "kind":{"const":"phase7d_manual_attack_transition_witness"},
+    "status":{"const":"pass"},
+    "read_only":{"const":true},
+    "epoch_local_addresses_included":{"const":false},
+    "source_capture":{"type":"string","minLength":1},
+    "capture":{"type":"object","required":["sample_count","valid_sample_count","invalid_sample_count","active_power_sample_count","invalid_reason"],"properties":{"sample_count":{"type":"integer","minimum":1},"valid_sample_count":{"type":"integer","minimum":1},"invalid_sample_count":{"type":"integer","minimum":0},"active_power_sample_count":{"type":"integer","minimum":1},"invalid_reason":{"type":"string"}}},
+    "baseline":{"type":"object","required":["animation","simulation_frame","power_active"],"properties":{"animation":{"type":"string","minLength":1},"simulation_frame":{"type":"integer","minimum":0},"power_active":{"const":false}}},
+    "root_power":{"type":"object","required":["power_id","name","cast_anim","start_frame","first_observed_frame","initial_next_cast_frame","recovery_end_frame","last_observed_frame"],"properties":{"power_id":{"type":"integer","minimum":1},"name":{"type":"string","minLength":1},"cast_anim":{"type":"string","minLength":1},"start_frame":{"type":"integer","minimum":0},"first_observed_frame":{"type":"integer","minimum":0},"initial_next_cast_frame":{"type":"integer","minimum":0},"recovery_end_frame":{"type":"integer","minimum":0},"last_observed_frame":{"type":"integer","minimum":0}}},
+    "child_power":{"type":"object","required":["power_id","name","start_frame","first_observed_frame","final_cast_threshold_frame","first_fire_complete_frame","recovery_end_frame","last_observed_frame"],"properties":{"power_id":{"type":"integer","minimum":1},"name":{"type":"string","minLength":1},"start_frame":{"type":"integer","minimum":0},"first_observed_frame":{"type":"integer","minimum":0},"final_cast_threshold_frame":{"type":"integer","minimum":0},"first_fire_complete_frame":{"type":"integer","minimum":0},"recovery_end_frame":{"type":"integer","minimum":0},"last_observed_frame":{"type":"integer","minimum":0}}},
+    "teardown":{"type":"object","required":["power_disappeared_frame","animation_during_teardown","ready_return_frame","ready_animation"],"properties":{"power_disappeared_frame":{"type":"integer","minimum":0},"animation_during_teardown":{"type":"string","minLength":1},"ready_return_frame":{"type":"integer","minimum":0},"ready_animation":{"type":"string","minLength":1}}},
+    "relations":{"type":"object","additionalProperties":false,"required":["root_starts_on_observed_start","child_starts_after_root_recovery_end","child_power_disappears_at_recovery_end","visual_returns_to_ready_after_power_teardown","selected_cast_anim_matches_visual"],"properties":{"root_starts_on_observed_start":{"const":true},"child_starts_after_root_recovery_end":{"const":true},"child_power_disappears_at_recovery_end":{"const":true},"visual_returns_to_ready_after_power_teardown":{"const":true},"selected_cast_anim_matches_visual":{"const":true}}},
+    "evidence_boundary":{"type":"string","minLength":1}
+  }
+}

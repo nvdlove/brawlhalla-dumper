@@ -1,0 +1,11 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "type":"object",
+  "required":["schema_version","kind","status","read_only","epoch_local_addresses_included","counts","records"],
+  "properties":{
+    "schema_version":{"const":"1"},"kind":{"const":"phase7c_live_item_snapshot"},"status":{"const":"pass"},
+    "read_only":{"const":true},"epoch_local_addresses_included":{"const":false},
+    "counts":{"type":"object","required":["discovered","validated_records","rejected"],"properties":{"discovered":{"type":"integer","minimum":0},"validated_records":{"type":"integer","minimum":0},"rejected":{"type":"integer","minimum":0}}},
+    "records":{"type":"array","items":{"type":"object","required":["item_id","name","is_weapon","state_code","spawn_time","owner_entity_id"],"properties":{"item_id":{"type":"integer","minimum":1},"name":{"type":"string","minLength":1},"is_weapon":{"type":"boolean"},"state_code":{"type":"integer","minimum":0,"maximum":9},"spawn_time":{"type":"integer","minimum":0},"owner_entity_id":{"type":"integer","minimum":0}}}}
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Inventory",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "input_root",
+    "total_entries",
+    "directories",
+    "as_files",
+    "classes",
+    "interfaces",
+    "namespace_or_package_helpers",
+    "no_supported_declaration",
+    "malformed",
+    "read_errors",
+    "duplicate_qnames",
+    "other_files",
+    "files",
+    "warnings"
+  ],
+  "properties": {
+    "schema_version": { "type": "string", "minLength": 1 },
+    "input_root": { "type": "string", "minLength": 1 },
+    "total_entries": { "type": "integer", "minimum": 0 },
+    "directories": { "type": "integer", "minimum": 0 },
+    "as_files": { "type": "integer", "minimum": 0 },
+    "classes": { "type": "integer", "minimum": 0 },
+    "interfaces": { "type": "integer", "minimum": 0 },
+    "namespace_or_package_helpers": { "type": "integer", "minimum": 0 },
+    "no_supported_declaration": { "type": "integer", "minimum": 0 },
+    "malformed": { "type": "integer", "minimum": 0 },
+    "read_errors": { "type": "integer", "minimum": 0 },
+    "duplicate_qnames": { "type": "integer", "minimum": 0 },
+    "other_files": { "type": "integer", "minimum": 0 },
+    "files": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["classification", "path"],
+        "properties": {
+          "classification": {
+            "enum": [
+              "class",
+              "interface",
+              "namespace_or_package_helper",
+              "no_supported_declaration",
+              "malformed",
+              "other"
+            ]
+          },
+          "path": {
+            "type": "string",
+            "minLength": 1,
+            "not": { "pattern": "^[A-Za-z]:[/\\\\]" }
+          },
+          "qname": { "type": "string" }
+        },
+        "additionalProperties": true
+      }
+    },
+    "warnings": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "not": { "pattern": "^[A-Za-z]:[/\\\\]" }
+      }
+    }
+  },
+  "additionalProperties": true
+}

@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": ["schema_version","kind","status","read_only","epoch_local_addresses_included","counts","records"],
+  "properties": {
+    "schema_version": {"const":"1"},
+    "kind": {"const":"phase7c_itemtype_identity_catalog"},
+    "status": {"const":"pass"},
+    "read_only": {"const":true},
+    "epoch_local_addresses_included": {"const":false},
+    "counts": {
+      "type":"object",
+      "required":["identity_records","validated_itemtype_instances","rejected_itemtype_instances"],
+      "properties": {
+        "identity_records":{"type":"integer","minimum":1},
+        "validated_itemtype_instances":{"type":"integer","minimum":1},
+        "rejected_itemtype_instances":{"type":"integer","minimum":0}
+      }
+    },
+    "records": {
+      "type":"array",
+      "minItems":1,
+      "items": {
+        "type":"object",
+        "required":["item_id","name","is_weapon","behavior"],
+        "properties": {
+          "item_id":{"type":"integer","minimum":1},
+          "name":{"type":"string","minLength":1},
+          "is_weapon":{"type":"boolean"},
+          "behavior":{"type":"object"}
+        }
+      }
+    }
+  }
+}

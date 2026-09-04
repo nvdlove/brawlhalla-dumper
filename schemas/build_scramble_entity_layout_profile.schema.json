@@ -1,0 +1,427 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Scrambled-build Entity layout profile",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "kind",
+    "status",
+    "read_only",
+    "epoch_local_addresses_included",
+    "old_gameplay_abc_sha256",
+    "gameplay_abc_sha256",
+    "entity",
+    "subobjects",
+    "fields",
+    "live_acceptance",
+    "provenance"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1"
+    },
+    "kind": {
+      "const": "scrambled_build_entity_layout_profile"
+    },
+    "status": {
+      "const": "pass"
+    },
+    "read_only": {
+      "const": true
+    },
+    "epoch_local_addresses_included": {
+      "const": false
+    },
+    "old_gameplay_abc_sha256": {
+      "const": "ee6e68d4facef7f36bfbeb98a3759c9dfe4ddba09b83ef9feebcd925c341ce7e"
+    },
+    "gameplay_abc_sha256": {
+      "const": "ada232fbc14bbb5c9e8bdc2fc656ba1dc60d24f362429e2aade9d82ce2c2d0e6"
+    },
+    "entity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "old_qname",
+        "runtime_qname",
+        "class_index",
+        "instance_size",
+        "instance_size_hex"
+      ],
+      "properties": {
+        "old_qname": {
+          "const": "_-C1c"
+        },
+        "runtime_qname": {
+          "const": "_-T13"
+        },
+        "class_index": {
+          "const": 147
+        },
+        "instance_size": {
+          "const": 1592
+        },
+        "instance_size_hex": {
+          "const": "0x638"
+        }
+      }
+    },
+    "subobjects": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "input_controller",
+        "position_store",
+        "graphics",
+        "handler",
+        "game_stats"
+      ],
+      "properties": {
+        "input_controller": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "old_qname",
+            "runtime_qname",
+            "entity_offset_hex",
+            "internal_offsets_unchanged"
+          ],
+          "properties": {
+            "old_qname": {
+              "const": "_-c1J"
+            },
+            "runtime_qname": {
+              "const": "_-X2Z"
+            },
+            "entity_offset_hex": {
+              "const": "0x388"
+            },
+            "internal_offsets_unchanged": {
+              "const": true
+            }
+          }
+        },
+        "position_store": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "old_qname",
+            "runtime_qname",
+            "entity_offset_hex",
+            "number_vector_abi_unchanged"
+          ],
+          "properties": {
+            "old_qname": {
+              "const": "_-O1j"
+            },
+            "runtime_qname": {
+              "const": "_-GN"
+            },
+            "entity_offset_hex": {
+              "const": "0x2E0"
+            },
+            "number_vector_abi_unchanged": {
+              "const": true
+            }
+          }
+        },
+        "graphics": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "old_qname",
+            "runtime_qname",
+            "entity_offset_hex"
+          ],
+          "properties": {
+            "old_qname": {
+              "const": "_-I44"
+            },
+            "runtime_qname": {
+              "const": "_-G5f"
+            },
+            "entity_offset_hex": {
+              "const": "0x440"
+            }
+          }
+        },
+        "handler": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "qname",
+            "entity_offset_hex"
+          ],
+          "properties": {
+            "qname": {
+              "const": "_-F5q"
+            },
+            "entity_offset_hex": {
+              "const": "0x4C8"
+            }
+          }
+        },
+        "game_stats": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "qname",
+            "entity_offset_hex"
+          ],
+          "properties": {
+            "qname": {
+              "const": "GameStats"
+            },
+            "entity_offset_hex": {
+              "const": "0x448"
+            }
+          }
+        }
+      }
+    },
+    "fields": {
+      "type": "array",
+      "minItems": 38,
+      "maxItems": 38,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "semantic",
+          "old_name",
+          "old_offset_hex",
+          "new_name",
+          "new_offset",
+          "new_offset_hex",
+          "new_type",
+          "source_alignment_confidence",
+          "source_votes",
+          "evidence"
+        ],
+        "properties": {
+          "semantic": {
+            "enum": [
+              "team_id",
+              "position_x_register",
+              "entity_id",
+              "position_y_register",
+              "position_store",
+              "damage",
+              "stunned_encoded",
+              "state_id",
+              "game_stats",
+              "stun_start_ms",
+              "stun_duration_ms",
+              "power_handler",
+              "collision_origin_x_register",
+              "collision_origin_y_register",
+              "fast_falling_encoded",
+              "dodge_locked_encoded",
+              "post_dash",
+              "dashing",
+              "dash_running",
+              "dash_jumping",
+              "wall_slide_state",
+              "dash_id",
+              "facing_left_encoded",
+              "velocity_x_register",
+              "velocity_y_register",
+              "air_jump_xor_key",
+              "dodge_active_encoded",
+              "airborne_encoded",
+              "dodge_type_id",
+              "dodge_direction_mask",
+              "air_jumps_encoded",
+              "move_lock_u1z_encoded",
+              "move_lock_s61",
+              "move_lock_r3s",
+              "post_dash_start_ms",
+              "input_controller",
+              "graphics_wrapper",
+              "game_backref"
+            ]
+          },
+          "old_name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "old_offset_hex": {
+            "type": "string",
+            "pattern": "^0x[0-9A-Fa-f]+$"
+          },
+          "new_name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "new_offset": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1591
+          },
+          "new_offset_hex": {
+            "type": "string",
+            "pattern": "^0x[0-9A-Fa-f]+$"
+          },
+          "new_type": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source_alignment_confidence": {
+            "type": "number",
+            "minimum": 0.5,
+            "maximum": 1.0
+          },
+          "source_votes": {
+            "type": "string",
+            "pattern": "^[1-9][0-9]*/[1-9][0-9]*$"
+          },
+          "evidence": {
+            "enum": [
+              "source_alignment_plus_live_or_structural_validation",
+              "source_line_exact_plus_live_baseline"
+            ]
+          }
+        }
+      }
+    },
+    "live_acceptance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "state_id",
+        "entity_id",
+        "team_id",
+        "damage",
+        "input_backrefs_exact",
+        "input_active_device",
+        "input_cooked_mask",
+        "position_registers",
+        "velocity_registers",
+        "number_vector_vptr_exact",
+        "number_vector_length",
+        "number_vector_smash_cookie_exact",
+        "world_position",
+        "velocity",
+        "randomized_booleans_decoded",
+        "air_jumps_used",
+        "action_direct_booleans_valid",
+        "collision_registers"
+      ],
+      "properties": {
+        "state_id": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9
+        },
+        "entity_id": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "team_id": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "damage": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10000
+        },
+        "input_backrefs_exact": {
+          "const": true
+        },
+        "input_active_device": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 3
+        },
+        "input_cooked_mask": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 16383
+        },
+        "position_registers": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 31
+          }
+        },
+        "velocity_registers": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 31
+          }
+        },
+        "number_vector_vptr_exact": {
+          "const": true
+        },
+        "number_vector_length": {
+          "const": 32
+        },
+        "number_vector_smash_cookie_exact": {
+          "const": true
+        },
+        "world_position": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "type": "number"
+          }
+        },
+        "velocity": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "type": "number"
+          }
+        },
+        "randomized_booleans_decoded": {
+          "const": true
+        },
+        "air_jumps_used": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "action_direct_booleans_valid": {
+          "const": true
+        },
+        "collision_registers": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 31
+          }
+        }
+      }
+    },
+    "provenance": {
+      "type": "array",
+      "minItems": 5,
+      "maxItems": 5,
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "fresh pool646 ABC extraction",
+          "fresh 815-class runtime walk",
+          "class-index build remap",
+          "old/new decompiled source line alignment",
+          "read-only live process validation"
+        ]
+      }
+    }
+  }
+}

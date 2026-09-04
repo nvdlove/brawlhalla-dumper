@@ -1,0 +1,8 @@
+{
+  "$schema":"http://json-schema.org/draft-07/schema#",
+  "title":"Phase 6E Power Diff",
+  "type":"object",
+  "required":["schema_version","kind","status","gameplay_abc_changed","summary","changes"],
+  "properties":{"schema_version":{"const":"1"},"kind":{"const":"phase6e_power_diff"},"status":{"const":"pass"},"gameplay_abc_changed":{"type":"boolean"},"summary":{"type":"object","required":["changes"],"properties":{"changes":{"type":"integer","minimum":0}}},"changes":{"type":"array"}},
+  "additionalProperties":true
+}

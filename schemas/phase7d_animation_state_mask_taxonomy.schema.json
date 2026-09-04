@@ -1,0 +1,10 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "type":"object","additionalProperties":false,
+  "required":["schema_version","kind","status","read_only","epoch_local_addresses_included","exact_named_bits","composite_rules","request_modes","evidence_boundary"],
+  "properties":{
+    "schema_version":{"const":"1"},"kind":{"const":"phase7d_animation_state_mask_taxonomy"},"status":{"const":"pass"},"read_only":{"const":true},"epoch_local_addresses_included":{"const":false},
+    "exact_named_bits":{"type":"array","minItems":2,"items":{"type":"object","required":["mask","value","name","confidence","provenance"],"properties":{"mask":{"type":"string"},"value":{"type":"integer","minimum":1},"name":{"type":"string","minLength":1},"confidence":{"const":"CONFIRMED_CURRENT_BUILD"},"provenance":{"type":"string","minLength":1}}}},
+    "composite_rules":{"type":"array","minItems":1},"request_modes":{"type":"array","minItems":7},"evidence_boundary":{"type":"string","minLength":1}
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "readonly_snapshot",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "epoch",
+    "status",
+    "fingerprint",
+    "game",
+    "roster",
+    "local_player",
+    "camera",
+    "stable_references",
+    "warnings"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1"
+    },
+    "epoch": {
+      "type": "object",
+      "required": [
+        "process_epoch",
+        "module_epoch",
+        "match_epoch",
+        "snapshot_sequence"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "process_epoch": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "module_epoch": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "match_epoch": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "snapshot_sequence": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "coherent",
+        "torn",
+        "stale"
+      ]
+    },
+    "fingerprint": {
+      "type": "object"
+    },
+    "game": {
+      "type": "object"
+    },
+    "roster": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "local_player": {
+      "type": "object"
+    },
+    "camera": {
+      "type": "object"
+    },
+    "stable_references": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "warnings": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

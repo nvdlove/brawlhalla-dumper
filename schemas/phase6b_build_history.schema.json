@@ -1,0 +1,29 @@
+{
+  "$schema":"http://json-schema.org/draft-07/schema#",
+  "title":"Phase 6B Build History Record",
+  "type":"object",
+  "required":["schema_version","kind","normalized","epoch_local_addresses_included","build","counts","classes","semantic_mappings","source_artifacts"],
+  "properties":{
+    "schema_version":{"const":"1"},
+    "kind":{"const":"phase6b_build_history_record"},
+    "normalized":{"const":true},
+    "epoch_local_addresses_included":{"const":false},
+    "build":{"type":"object","required":["exe_sha256","air_sha256","abc_sha256"],"properties":{
+      "exe_sha256":{"type":"string","pattern":"^[0-9a-fA-F]{64}$"},
+      "air_sha256":{"type":"string","pattern":"^[0-9a-fA-F]{64}$"},
+      "abc_sha256":{"type":"string","pattern":"^[0-9a-fA-F]{64}$"}
+    }},
+    "counts":{"type":"object","required":["runtime_classes","abc_classes","semantic_mappings"],"properties":{
+      "runtime_classes":{"type":"integer","minimum":1},"abc_classes":{"type":"integer","minimum":1},"semantic_mappings":{"type":"integer","minimum":1}
+    }},
+    "classes":{"type":"array","items":{"type":"object","required":["qname","abc_instance_size","fields"],"properties":{
+      "qname":{"type":"string","minLength":1},"abc_instance_size":{"type":"integer","minimum":0},"runtime_instance_size":{"type":["integer","null"],"minimum":0},
+      "fields":{"type":"array","items":{"type":"object","required":["qname","declared_type","byte_offset"],"properties":{"qname":{"type":"string","minLength":1},"declared_type":{"type":"string"},"byte_offset":{"type":"integer","minimum":0}}}}
+    }}},
+    "semantic_mappings":{"type":"array","items":{"type":"object","required":["semantic_name","runtime_qname","instance_size","status","runtime_status"],"properties":{
+      "semantic_name":{"type":"string","minLength":1},"runtime_qname":{"type":"string","minLength":1},"instance_size":{"type":"integer","minimum":0},"status":{"type":"string"},"runtime_status":{"type":"string"}
+    }}},
+    "source_artifacts":{"type":"object","required":["fingerprint_sha256","runtime_classes_sha256","abc_analysis_sha256","bridge_sha256"]}
+  },
+  "additionalProperties":true
+}

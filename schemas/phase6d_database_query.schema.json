@@ -1,0 +1,16 @@
+{
+  "$schema":"http://json-schema.org/draft-07/schema#",
+  "title":"Phase 6D Database Query",
+  "type":"object",
+  "required":["schema_version","kind","term","summary","results"],
+  "properties":{
+    "schema_version":{"const":"1"},
+    "kind":{"const":"phase6d_database_query"},
+    "term":{"type":"string","minLength":1},
+    "summary":{"type":"object","required":["classes","fields","semantic_types","symbols","total"],"properties":{
+      "classes":{"type":"integer","minimum":0},"fields":{"type":"integer","minimum":0},"semantic_types":{"type":"integer","minimum":0},"symbols":{"type":"integer","minimum":0},"total":{"type":"integer","minimum":0}
+    }},
+    "results":{"type":"object","required":["classes","fields","semantic_types","symbols"],"properties":{"classes":{"type":"array"},"fields":{"type":"array"},"semantic_types":{"type":"array"},"symbols":{"type":"array"}}}
+  },
+  "additionalProperties":true
+}

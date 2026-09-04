@@ -1,0 +1,262 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "kind",
+    "status",
+    "read_only",
+    "epoch_local_addresses_included",
+    "build",
+    "semantic_roots",
+    "rebind",
+    "snapshot_acceptance",
+    "manifest_acceptance",
+    "ct_acceptance",
+    "quality_gate",
+    "artifact_sha256",
+    "scope_boundary"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1"
+    },
+    "kind": {
+      "const": "phase7i_read_only_ce_restart_self_healing_acceptance"
+    },
+    "status": {
+      "const": "pass"
+    },
+    "read_only": {
+      "const": true
+    },
+    "epoch_local_addresses_included": {
+      "const": false
+    },
+    "build": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "air_sha256",
+        "gameplay_abc_sha256",
+        "entity_layout_profile"
+      ],
+      "properties": {
+        "air_sha256": {
+          "const": "714be535cf0abb294041d354d9d8a57de4f47a414cbeb7a3105ee9798d9669e4"
+        },
+        "gameplay_abc_sha256": {
+          "const": "ada232fbc14bbb5c9e8bdc2fc656ba1dc60d24f362429e2aade9d82ce2c2d0e6"
+        },
+        "entity_layout_profile": {
+          "const": "scrambled_ada232"
+        }
+      }
+    },
+    "semantic_roots": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "entity_qname",
+        "game_type_qname",
+        "camera_qname",
+        "power_object_qname",
+        "input_controller_qname"
+      ],
+      "properties": {
+        "entity_qname": {
+          "const": "_-T13"
+        },
+        "game_type_qname": {
+          "const": "_-P1t"
+        },
+        "camera_qname": {
+          "const": "_-H66"
+        },
+        "power_object_qname": {
+          "const": "_-g4O"
+        },
+        "input_controller_qname": {
+          "const": "_-X2Z"
+        }
+      }
+    },
+    "rebind": {
+      "type": "object",
+      "required": [
+        "status",
+        "step_count",
+        "passed_steps",
+        "elapsed_ms",
+        "steps",
+        "fresh_current_epoch_reacquired",
+        "carried_heap_addresses_between_epochs",
+        "instance_scan_stage1_truncated",
+        "instance_scan_stage2_truncated",
+        "instance_scan_any_stage_truncated",
+        "required_roots_resolved_despite_bounded_stage1_truncation"
+      ],
+      "properties": {
+        "status": {
+          "const": "pass"
+        },
+        "step_count": {
+          "const": 9
+        },
+        "passed_steps": {
+          "const": 9
+        },
+        "elapsed_ms": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "steps": {
+          "type": "array",
+          "minItems": 9,
+          "maxItems": 9,
+          "items": {
+            "type": "object",
+            "required": [
+              "name",
+              "exit_code"
+            ],
+            "properties": {
+              "name": {
+                "type": "string",
+                "minLength": 1
+              },
+              "exit_code": {
+                "const": 0
+              }
+            }
+          }
+        },
+        "fresh_current_epoch_reacquired": {
+          "const": true
+        },
+        "carried_heap_addresses_between_epochs": {
+          "const": false
+        },
+        "instance_scan_stage1_truncated": {
+          "const": true
+        },
+        "instance_scan_stage2_truncated": {
+          "const": false
+        },
+        "instance_scan_any_stage_truncated": {
+          "const": true
+        },
+        "required_roots_resolved_despite_bounded_stage1_truncation": {
+          "const": true
+        }
+      }
+    },
+    "snapshot_acceptance": {
+      "type": "object",
+      "required": [
+        "active_local",
+        "phase3e_status",
+        "phase3f_status",
+        "phase4a_status",
+        "phase4e_status",
+        "phase4f_status",
+        "phase4i_status",
+        "phase4j_status",
+        "phase4p_status"
+      ],
+      "properties": {
+        "active_local": {
+          "const": true
+        },
+        "phase3e_status": {
+          "const": "validated_current_build_gameplay_snapshot"
+        },
+        "phase3f_status": {
+          "const": "validated_current_build_screen_projection"
+        },
+        "phase4a_status": {
+          "const": "validated_current_build_combat_snapshot"
+        },
+        "phase4e_status": {
+          "const": "validated_current_build_movement_state_snapshot"
+        },
+        "phase4f_status": {
+          "const": "validated_current_build_entity_status_snapshot"
+        },
+        "phase4i_status": {
+          "const": "validated_current_build_action_state_snapshot"
+        },
+        "phase4j_status": {
+          "const": "validated_current_build_recovery_snapshot"
+        },
+        "phase4p_status": {
+          "const": "validated_current_build_input_state_snapshot"
+        }
+      }
+    },
+    "manifest_acceptance": {
+      "type": "object",
+      "required": [
+        "symbol_count",
+        "read_only_symbol_count",
+        "legacy_executable_step_hits",
+        "critical_entity_offsets"
+      ],
+      "properties": {
+        "symbol_count": {
+          "const": 112
+        },
+        "read_only_symbol_count": {
+          "const": 112
+        },
+        "legacy_executable_step_hits": {
+          "const": 0
+        },
+        "critical_entity_offsets": {
+          "type": "object",
+          "minProperties": 10
+        }
+      }
+    },
+    "ct_acceptance": {
+      "type": "object",
+      "required": [
+        "forbidden_mutation_api_hits",
+        "forbidden_mutation_apis",
+        "profile_driven_entity_offsets",
+        "self_rebind_on_process_epoch_change"
+      ],
+      "properties": {
+        "forbidden_mutation_api_hits": {
+          "const": 0
+        },
+        "forbidden_mutation_apis": {
+          "type": "array",
+          "maxItems": 0
+        },
+        "profile_driven_entity_offsets": {
+          "const": true
+        },
+        "self_rebind_on_process_epoch_change": {
+          "const": true
+        }
+      }
+    },
+    "quality_gate": {
+      "type": "object"
+    },
+    "artifact_sha256": {
+      "type": "object",
+      "minProperties": 10,
+      "additionalProperties": {
+        "type": "string",
+        "pattern": "^[0-9a-f]{64}$"
+      }
+    },
+    "scope_boundary": {
+      "type": "string",
+      "minLength": 20
+    }
+  }
+}

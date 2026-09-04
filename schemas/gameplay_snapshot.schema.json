@@ -1,0 +1,3761 @@
+{
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "title": "Phase 3DÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ4E authenticated gameplay snapshot",
+    "description": "Fail-closed lightweight snapshots from epoch-local GameType/Camera roots, with validated Entity gameplay, combat, projection, and current-build movement/traversal state.",
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+        "schema_version",
+        "air_sha256",
+        "process_epoch",
+        "source_roots",
+        "source_bridge",
+        "source_class_catalog",
+        "root_addresses",
+        "entity_vtable_resolution",
+        "static_semantic_provenance",
+        "requested_repeat",
+        "delay_ms",
+        "continue_after_active",
+        "samples",
+        "final_sample",
+        "reached_active_local_controlled_entity",
+        "bytes_read"
+    ],
+    "properties": {
+        "schema_version": {
+            "const": "1"
+        },
+        "air_sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-fA-F]{64}$"
+        },
+        "process_epoch": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+                "pid",
+                "start_time"
+            ],
+            "properties": {
+                "pid": {
+                    "type": "integer",
+                    "minimum": 1
+                },
+                "start_time": {
+                    "type": "string",
+                    "minLength": 1
+                }
+            }
+        },
+        "source_roots": {
+            "type": "string",
+            "minLength": 1
+        },
+        "source_bridge": {
+            "type": "string",
+            "minLength": 1
+        },
+        "root_addresses": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+                "game",
+                "camera",
+                "entity_vtable"
+            ],
+            "properties": {
+                "game": {
+                    "type": "string",
+                    "pattern": "^0x[0-9A-Fa-f]{16}$"
+                },
+                "camera": {
+                    "type": "string",
+                    "pattern": "^0x[0-9A-Fa-f]{16}$"
+                },
+                "entity_vtable": {
+                    "type": "string",
+                    "pattern": "^0x[0-9A-Fa-f]{16}$"
+                }
+            }
+        },
+        "entity_vtable_resolution": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+                "source",
+                "saved",
+                "resolved",
+                "refresh_bytes_read"
+            ],
+            "properties": {
+                "source": {
+                    "type": "string",
+                    "enum": [
+                        "refreshed_from_current_traits",
+                        "saved_epoch_vtable",
+                        "saved_current_epoch_vtable_skip_refresh"
+                    ]
+                },
+                "saved": {
+                    "type": "string",
+                    "pattern": "^0x[0-9A-Fa-f]{16}$"
+                },
+                "resolved": {
+                    "type": "string",
+                    "pattern": "^0x[0-9A-Fa-f]{16}$"
+                },
+                "refresh_bytes_read": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 570425344
+                }
+            }
+        },
+        "static_semantic_provenance": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+                "game_state_flags",
+                "entity_roster",
+                "controlled_entity",
+                "entity_identity",
+                "entity_damage",
+                "entity_position",
+                "camera_view",
+                "combat_state",
+                "movement_state",
+                "entity_status"
+            ],
+            "properties": {
+                "game_state_flags": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                        "runtime_field",
+                        "offset",
+                        "declared_type",
+                        "note"
+                    ],
+                    "properties": {
+                        "runtime_field": {
+                            "const": "_-g1R"
+                        },
+                        "offset": {
+                            "const": "0x214"
+                        },
+                        "declared_type": {
+                            "const": "uint"
+                        },
+                        "note": {
+                            "type": "string",
+                            "minLength": 1
+                        }
+                    }
+                },
+                "entity_roster": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                        "runtime_field",
+                        "offset",
+                        "declared_type",
+                        "evidence"
+                    ],
+                    "properties": {
+                        "runtime_field": {
+                            "enum": [
+                                "_-E2K",
+                                "build_scoped_game_entity_roster"
+                            ]
+                        },
+                        "offset": {
+                            "const": "0x580"
+                        },
+                        "declared_type": {
+                            "enum": [
+                                "Vector.<_-C1c>",
+                                "Vector.<Entity>"
+                            ]
+                        },
+                        "evidence": {
+                            "type": "string",
+                            "minLength": 1
+                        }
+                    }
+                },
+                "controlled_entity": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                        "runtime_field",
+                        "offset",
+                        "declared_type",
+                        "assignment_site",
+                        "control_record",
+                        "promotion_rule"
+                    ],
+                    "properties": {
+                        "runtime_field": {
+                            "enum": [
+                                "_-y",
+                                "build_scoped_controlled_entity"
+                            ]
+                        },
+                        "offset": {
+                            "const": "0x600"
+                        },
+                        "declared_type": {
+                            "enum": [
+                                "_-C1c",
+                                "Entity"
+                            ]
+                        },
+                        "assignment_site": {
+                            "type": "string",
+                            "minLength": 1
+                        },
+                        "control_record": {
+                            "type": "string",
+                            "minLength": 1
+                        },
+                        "promotion_rule": {
+                            "type": "string",
+                            "minLength": 1
+                        }
+                    }
+                },
+                "entity_identity": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                        "entity_id_field",
+                        "entity_id_offset",
+                        "team_id_field",
+                        "team_id_offset",
+                        "evidence"
+                    ],
+                    "properties": {
+                        "entity_id_field": {
+                            "enum": [
+                                "_-z25",
+                                "build_scoped_entity_id"
+                            ]
+                        },
+                        "entity_id_offset": {
+                            "enum": [
+                                "0x264",
+                                "0x268"
+                            ]
+                        },
+                        "team_id_field": {
+                            "enum": [
+                                "_-G1h",
+                                "build_scoped_team_id"
+                            ]
+                        },
+                        "team_id_offset": {
+                            "enum": [
+                                "0x1C4",
+                                "0x1B4"
+                            ]
+                        },
+                        "evidence": {
+                            "type": "string",
+                            "minLength": 1
+                        }
+                    }
+                },
+                "entity_damage": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                        "runtime_field",
+                        "offset",
+                        "declared_type",
+                        "evidence"
+                    ],
+                    "properties": {
+                        "runtime_field": {
+                            "enum": [
+                                "_-U4c",
+                                "build_scoped_damage"
+                            ]
+                        },
+                        "offset": {
+                            "const": "0x5D8"
+                        },
+                        "declared_type": {
+                            "const": "Number"
+                        },
+                        "evidence": {
+                            "type": "string",
+                            "minLength": 1
+                        }
+                    }
+                },
+                "entity_position": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                        "store_field",
+                        "store_offset",
+                        "x_register_field",
+                        "x_register_offset",
+                        "y_register_field",
+                        "y_register_offset",
+                        "store_runtime_class",
+                        "vector_field",
+                        "vector_offset",
+                        "evidence"
+                    ],
+                    "properties": {
+                        "store_field": {
+                            "enum": [
+                                "_-N3m",
+                                "build_scoped_position_store"
+                            ]
+                        },
+                        "store_offset": {
+                            "enum": [
+                                "0x3E0",
+                                "0x2E0"
+                            ]
+                        },
+                        "x_register_field": {
+                            "enum": [
+                                "_-J13",
+                                "build_scoped_position_x_register"
+                            ]
+                        },
+                        "x_register_offset": {
+                            "enum": [
+                                "0x208",
+                                "0x20C"
+                            ]
+                        },
+                        "y_register_field": {
+                            "enum": [
+                                "_-e2n",
+                                "build_scoped_position_y_register"
+                            ]
+                        },
+                        "y_register_offset": {
+                            "enum": [
+                                "0x80",
+                                "0x68"
+                            ]
+                        },
+                        "store_runtime_class": {
+                            "enum": [
+                                "_-t5R",
+                                "build_scoped_number_store"
+                            ]
+                        },
+                        "vector_field": {
+                            "enum": [
+                                "_-d1D",
+                                "number_vector"
+                            ]
+                        },
+                        "vector_offset": {
+                            "const": "0x20"
+                        },
+                        "evidence": {
+                            "type": "string",
+                            "minLength": 1
+                        }
+                    }
+                },
+                "camera_view": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                        "tracked_bounds",
+                        "shake_offset",
+                        "target_bounds",
+                        "current_bounds",
+                        "level_bounds",
+                        "screen_width",
+                        "screen_height",
+                        "evidence"
+                    ],
+                    "properties": {
+                        "tracked_bounds": {
+                            "const": "_-kI@0x40"
+                        },
+                        "target_bounds": {
+                            "const": "_-V3x@0x50"
+                        },
+                        "current_bounds": {
+                            "const": "_-m3k@0x68"
+                        },
+                        "level_bounds": {
+                            "const": "_-4A@0x78"
+                        },
+                        "screen_width": {
+                            "const": "_-X3j@0x98"
+                        },
+                        "screen_height": {
+                            "const": "_-K2A@0xA8"
+                        },
+                        "evidence": {
+                            "type": "string",
+                            "minLength": 1
+                        },
+                        "shake_offset": {
+                            "const": "_-E5g@0x48"
+                        }
+                    }
+                },
+                "combat_state": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                        "entity_handler",
+                        "held_item",
+                        "held_item_type",
+                        "item_id",
+                        "item_weapon_flag",
+                        "active_power",
+                        "power_type",
+                        "power_id",
+                        "evidence"
+                    ],
+                    "properties": {
+                        "entity_handler": {
+                            "type": "string",
+                            "minLength": 1
+                        },
+                        "held_item": {
+                            "type": "string",
+                            "minLength": 1
+                        },
+                        "held_item_type": {
+                            "type": "string",
+                            "minLength": 1
+                        },
+                        "item_id": {
+                            "type": "string",
+                            "minLength": 1
+                        },
+                        "item_weapon_flag": {
+                            "type": "string",
+                            "minLength": 1
+                        },
+                        "active_power": {
+                            "type": "string",
+                            "minLength": 1
+                        },
+                        "power_type": {
+                            "type": "string",
+                            "minLength": 1
+                        },
+                        "power_id": {
+                            "type": "string",
+                            "minLength": 1
+                        },
+                        "evidence": {
+                            "type": "string",
+                            "minLength": 1
+                        }
+                    }
+                },
+                "movement_state": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                        "velocity_x_register",
+                        "velocity_y_register",
+                        "facing",
+                        "airborne",
+                        "air_jump_counter",
+                        "dodge_active",
+                        "dodge_direction",
+                        "dodge_type",
+                        "evidence"
+                    ],
+                    "properties": {
+                        "velocity_x_register": {
+                            "enum": [
+                                "_-A5D@0x58 -> _-N3m Number register",
+                                "build_scoped@0x258 -> position-store Number register"
+                            ]
+                        },
+                        "velocity_y_register": {
+                            "enum": [
+                                "_-K1l@0x6C -> _-N3m Number register",
+                                "build_scoped@0x25C -> position-store Number register"
+                            ]
+                        },
+                        "facing": {
+                            "enum": [
+                                "_-f5j@0x30 via _-V3F/_-j13/_-H3w",
+                                "build_scoped randomized bool @0x74"
+                            ]
+                        },
+                        "airborne": {
+                            "enum": [
+                                "_-M1@0x248 via _-kN/_-X1n/_-H3w",
+                                "build_scoped randomized bool @0x1CC"
+                            ]
+                        },
+                        "air_jump_counter": {
+                            "enum": [
+                                "_-p5P@0x2A8 XOR _-c1@0x8C; max=2",
+                                "encoded@0x2AC XOR key@0x14C; max=2"
+                            ]
+                        },
+                        "dodge_active": {
+                            "enum": [
+                                "_-J2N@0x184 via _-327/_-a48/_-H3w",
+                                "build_scoped randomized bool @0x1EC"
+                            ]
+                        },
+                        "dodge_direction": {
+                            "enum": [
+                                "_-n2v@0x27C",
+                                "build_scoped@0x284"
+                            ]
+                        },
+                        "dodge_type": {
+                            "enum": [
+                                "_-d4O@0x270",
+                                "build_scoped@0x278"
+                            ]
+                        },
+                        "evidence": {
+                            "type": "string",
+                            "minLength": 1
+                        }
+                    }
+                },
+                "entity_status": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                        "state_id",
+                        "stunned",
+                        "game_stats",
+                        "deaths",
+                        "game_settings",
+                        "starting_lives",
+                        "evidence"
+                    ],
+                    "properties": {
+                        "state_id": {
+                            "enum": [
+                                "_-y25@0x260",
+                                "build_scoped@0x264"
+                            ]
+                        },
+                        "stunned": {
+                            "enum": [
+                                "_-75s@0x154 via _-II/_-h2n/_-H3w",
+                                "build_scoped randomized bool @0x5C"
+                            ]
+                        },
+                        "game_stats": {
+                            "enum": [
+                                "_-DN@0x448:GameStats",
+                                "build_scoped@0x448:GameStats"
+                            ]
+                        },
+                        "deaths": {
+                            "const": "GameStats._-U1G@0x8C"
+                        },
+                        "game_settings": {
+                            "const": "GameType._-I1j@0x540:_-71N"
+                        },
+                        "starting_lives": {
+                            "const": "_-71N._-H50@0x28"
+                        },
+                        "evidence": {
+                            "type": "string",
+                            "minLength": 1
+                        }
+                    }
+                }
+            }
+        },
+        "requested_repeat": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 120
+        },
+        "delay_ms": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 2000
+        },
+        "samples": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 120,
+            "items": {
+                "$ref": "#/$defs/sample"
+            }
+        },
+        "final_sample": {
+            "$ref": "#/$defs/sample"
+        },
+        "reached_active_local_controlled_entity": {
+            "type": "boolean"
+        },
+        "bytes_read": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 4194304
+        },
+        "continue_after_active": {
+            "type": "boolean"
+        },
+        "source_class_catalog": {
+            "anyOf": [
+                {
+                    "type": "null"
+                },
+                {
+                    "type": "string",
+                    "minLength": 1
+                }
+            ]
+        },
+        "gameplay_abc_sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-fA-F]{64}$"
+        },
+        "entity_layout_profile": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+                "name",
+                "gameplay_abc_sha256"
+            ],
+            "properties": {
+                "name": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "gameplay_abc_sha256": {
+                    "type": "string",
+                    "pattern": "^[0-9a-fA-F]{64}$"
+                }
+            }
+        }
+    },
+    "$defs": {
+        "check": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+                "name",
+                "passed",
+                "detail"
+            ],
+            "properties": {
+                "name": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "passed": {
+                    "type": "boolean"
+                },
+                "detail": {
+                    "type": "string"
+                }
+            }
+        },
+        "entry": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+                "index",
+                "atom",
+                "object_address",
+                "status",
+                "checks"
+            ],
+            "properties": {
+                "index": {
+                    "type": "integer",
+                    "minimum": 0
+                },
+                "atom": {
+                    "type": "string",
+                    "pattern": "^0x[0-9A-Fa-f]{16}$"
+                },
+                "object_address": {
+                    "anyOf": [
+                        {
+                            "type": "null"
+                        },
+                        {
+                            "type": "string",
+                            "pattern": "^0x[0-9A-Fa-f]{16}$"
+                        }
+                    ]
+                },
+                "status": {
+                    "type": "string",
+                    "enum": [
+                        "typed_null",
+                        "invalid_atom",
+                        "validated_entity",
+                        "invalid_entity"
+                    ]
+                },
+                "checks": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/$defs/check"
+                    }
+                }
+            }
+        },
+        "roster": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+                "vector_address",
+                "status",
+                "length",
+                "data_address",
+                "entries",
+                "checks"
+            ],
+            "properties": {
+                "vector_address": {
+                    "type": "string",
+                    "pattern": "^0x[0-9A-Fa-f]{16}$"
+                },
+                "status": {
+                    "type": "string",
+                    "enum": [
+                        "invalid",
+                        "invalid_entries",
+                        "validated_empty",
+                        "validated"
+                    ]
+                },
+                "length": {
+                    "anyOf": [
+                        {
+                            "type": "null"
+                        },
+                        {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 64
+                        }
+                    ]
+                },
+                "data_address": {
+                    "anyOf": [
+                        {
+                            "type": "null"
+                        },
+                        {
+                            "type": "string",
+                            "pattern": "^0x[0-9A-Fa-f]{16}$"
+                        }
+                    ]
+                },
+                "entries": {
+                    "type": "array",
+                    "maxItems": 64,
+                    "items": {
+                        "$ref": "#/$defs/entry"
+                    }
+                },
+                "checks": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/$defs/check"
+                    }
+                }
+            }
+        },
+        "root": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+                "object_address",
+                "vtable_address",
+                "status",
+                "checks"
+            ],
+            "properties": {
+                "object_address": {
+                    "type": "string",
+                    "pattern": "^0x[0-9A-Fa-f]{16}$"
+                },
+                "vtable_address": {
+                    "type": "string",
+                    "pattern": "^0x[0-9A-Fa-f]{16}$"
+                },
+                "status": {
+                    "type": "string",
+                    "enum": [
+                        "validated",
+                        "invalid"
+                    ]
+                },
+                "checks": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/$defs/check"
+                    }
+                }
+            }
+        },
+        "controlled": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+                "field_offset",
+                "object_address",
+                "status",
+                "validated_roster_member",
+                "checks"
+            ],
+            "properties": {
+                "field_offset": {
+                    "type": "string",
+                    "const": "0x600"
+                },
+                "object_address": {
+                    "anyOf": [
+                        {
+                            "type": "null"
+                        },
+                        {
+                            "type": "string",
+                            "pattern": "^0x[0-9A-Fa-f]{16}$"
+                        }
+                    ]
+                },
+                "status": {
+                    "type": "string",
+                    "enum": [
+                        "absent",
+                        "local_controlled_entity_confirmed_for_build",
+                        "validated_entity_not_in_validated_roster",
+                        "invalid_entity",
+                        "entity_vtable_binding_invalid",
+                        "unreadable"
+                    ]
+                },
+                "validated_roster_member": {
+                    "type": "boolean"
+                },
+                "checks": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/$defs/check"
+                    }
+                }
+            }
+        },
+        "snapshot": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+                "status",
+                "game",
+                "camera",
+                "camera_game_link",
+                "entity_vtable_binding",
+                "game_state_flags",
+                "game_state_flags_hex",
+                "roster_field_offset",
+                "roster",
+                "controlled_entity",
+                "roster_entity_count",
+                "local_controlled_entity",
+                "phase3e_status",
+                "entities",
+                "local_controlled_roster_index",
+                "camera_view",
+                "phase3f_status",
+                "screen_projections",
+                "local_controlled_projection",
+                "phase4a_status",
+                "combat_entities",
+                "local_controlled_combat",
+                "phase4o_status",
+                "phase4e_status",
+                "state_entities",
+                "local_controlled_state",
+                "phase4i_status",
+                "action_entities",
+                "local_controlled_action",
+                "phase4f_status",
+                "match_life_settings",
+                "status_entities",
+                "local_controlled_status",
+                "phase4j_status",
+                "recovery_entities",
+                "local_controlled_recovery",
+                "phase4p_status",
+                "local_controlled_input"
+            ],
+            "properties": {
+                "status": {
+                    "type": "string",
+                    "enum": [
+                        "validated_active_gameplay_with_local_controlled_entity",
+                        "validated_roots_and_roster",
+                        "invalid_or_incomplete"
+                    ]
+                },
+                "game": {
+                    "$ref": "#/$defs/root"
+                },
+                "camera": {
+                    "$ref": "#/$defs/root"
+                },
+                "camera_game_link": {
+                    "$ref": "#/$defs/check"
+                },
+                "entity_vtable_binding": {
+                    "$ref": "#/$defs/check"
+                },
+                "game_state_flags": {
+                    "anyOf": [
+                        {
+                            "type": "null"
+                        },
+                        {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 4294967295
+                        }
+                    ]
+                },
+                "game_state_flags_hex": {
+                    "anyOf": [
+                        {
+                            "type": "null"
+                        },
+                        {
+                            "type": "string",
+                            "pattern": "^0x[0-9A-Fa-f]{8}$"
+                        }
+                    ]
+                },
+                "roster_field_offset": {
+                    "type": "string",
+                    "const": "0x580"
+                },
+                "roster": {
+                    "anyOf": [
+                        {
+                            "type": "null"
+                        },
+                        {
+                            "$ref": "#/$defs/roster"
+                        }
+                    ]
+                },
+                "controlled_entity": {
+                    "$ref": "#/$defs/controlled"
+                },
+                "roster_entity_count": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 64
+                },
+                "local_controlled_entity": {
+                    "anyOf": [
+                        {
+                            "type": "null"
+                        },
+                        {
+                            "type": "string",
+                            "pattern": "^0x[0-9A-Fa-f]{16}$"
+                        }
+                    ]
+                },
+                "phase3e_status": {
+                    "type": "string",
+                    "enum": [
+                        "validated_current_build_gameplay_snapshot",
+                        "not_active",
+                        "invalid_or_partial"
+                    ]
+                },
+                "entities": {
+                    "type": "array",
+                    "maxItems": 64,
+                    "items": {
+                        "$ref": "#/$defs/entity_gameplay"
+                    }
+                },
+                "local_controlled_roster_index": {
+                    "anyOf": [
+                        {
+                            "type": "null"
+                        },
+                        {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 63
+                        }
+                    ]
+                },
+                "camera_view": {
+                    "anyOf": [
+                        {
+                            "type": "null"
+                        },
+                        {
+                            "$ref": "#/$defs/camera_view"
+                        }
+                    ]
+                },
+                "phase3f_status": {
+                    "type": "string",
+                    "enum": [
+                        "validated_current_build_screen_projection",
+                        "not_active",
+                        "invalid_or_partial"
+                    ]
+                },
+                "screen_projections": {
+                    "type": "array",
+                    "maxItems": 64,
+                    "items": {
+                        "$ref": "#/$defs/screen_projection"
+                    }
+                },
+                "local_controlled_projection": {
+                    "anyOf": [
+                        {
+                            "type": "null"
+                        },
+                        {
+                            "$ref": "#/$defs/screen_projection"
+                        }
+                    ]
+                },
+                "phase4a_status": {
+                    "type": "string",
+                    "enum": [
+                        "not_requested",
+                        "not_active",
+                        "validated_current_build_combat_snapshot",
+                        "invalid_or_partial"
+                    ]
+                },
+                "combat_entities": {
+                    "type": "array",
+                    "maxItems": 64,
+                    "items": {
+                        "$ref": "#/$defs/entity_combat"
+                    }
+                },
+                "local_controlled_combat": {
+                    "anyOf": [
+                        {
+                            "type": "null"
+                        },
+                        {
+                            "$ref": "#/$defs/entity_combat"
+                        }
+                    ]
+                },
+                "phase4o_status": {
+                    "type": "string",
+                    "enum": [
+                        "not_requested",
+                        "not_active",
+                        "validated_current_build_hit_parameters_snapshot",
+                        "invalid_or_partial"
+                    ]
+                },
+                "phase4e_status": {
+                    "type": "string",
+                    "enum": [
+                        "not_active",
+                        "validated_current_build_movement_state_snapshot",
+                        "invalid_or_partial"
+                    ]
+                },
+                "state_entities": {
+                    "type": "array",
+                    "maxItems": 64,
+                    "items": {
+                        "$ref": "#/$defs/entity_state"
+                    }
+                },
+                "local_controlled_state": {
+                    "anyOf": [
+                        {
+                            "type": "null"
+                        },
+                        {
+                            "$ref": "#/$defs/entity_state"
+                        }
+                    ]
+                },
+                "phase4f_status": {
+                    "type": "string",
+                    "enum": [
+                        "not_requested",
+                        "not_active",
+                        "validated_current_build_entity_status_snapshot",
+                        "invalid_or_partial"
+                    ]
+                },
+                "match_life_settings": {
+                    "anyOf": [
+                        {
+                            "type": "null"
+                        },
+                        {
+                            "$ref": "#/$defs/match_life_settings"
+                        }
+                    ]
+                },
+                "status_entities": {
+                    "type": "array",
+                    "maxItems": 64,
+                    "items": {
+                        "$ref": "#/$defs/entity_status"
+                    }
+                },
+                "local_controlled_status": {
+                    "anyOf": [
+                        {
+                            "type": "null"
+                        },
+                        {
+                            "$ref": "#/$defs/entity_status"
+                        }
+                    ]
+                },
+                "phase4i_status": {
+                    "type": "string",
+                    "enum": [
+                        "not_active",
+                        "validated_current_build_action_state_snapshot",
+                        "invalid_or_partial"
+                    ]
+                },
+                "action_entities": {
+                    "type": "array",
+                    "maxItems": 64,
+                    "items": {
+                        "$ref": "#/$defs/entity_action"
+                    }
+                },
+                "local_controlled_action": {
+                    "anyOf": [
+                        {
+                            "type": "null"
+                        },
+                        {
+                            "$ref": "#/$defs/entity_action"
+                        }
+                    ]
+                },
+                "phase4j_status": {
+                    "type": "string",
+                    "enum": [
+                        "not_requested",
+                        "not_active",
+                        "validated_current_build_recovery_snapshot",
+                        "invalid_or_partial"
+                    ]
+                },
+                "recovery_entities": {
+                    "type": "array",
+                    "maxItems": 64,
+                    "items": {
+                        "$ref": "#/$defs/entity_recovery"
+                    }
+                },
+                "local_controlled_recovery": {
+                    "anyOf": [
+                        {
+                            "type": "null"
+                        },
+                        {
+                            "$ref": "#/$defs/entity_recovery"
+                        }
+                    ]
+                },
+                "phase4p_status": {
+                    "type": "string",
+                    "enum": [
+                        "not_active",
+                        "validated_current_build_input_state_snapshot",
+                        "invalid_or_partial"
+                    ]
+                },
+                "local_controlled_input": {
+                    "anyOf": [
+                        {
+                            "type": "null"
+                        },
+                        {
+                            "$ref": "#/$defs/entity_input"
+                        }
+                    ]
+                }
+            }
+        },
+        "sample": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+                "sample_index",
+                "captured_at_utc",
+                "snapshot"
+            ],
+            "properties": {
+                "sample_index": {
+                    "type": "integer",
+                    "minimum": 0
+                },
+                "captured_at_utc": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "snapshot": {
+                    "$ref": "#/$defs/snapshot"
+                }
+            }
+        },
+        "position": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+                "store_address",
+                "number_vector_address",
+                "backing_address",
+                "x_register",
+                "y_register",
+                "x",
+                "y"
+            ],
+            "properties": {
+                "store_address": {
+                    "type": "string",
+                    "pattern": "^0x[0-9A-Fa-f]{16}$"
+                },
+                "number_vector_address": {
+                    "type": "string",
+                    "pattern": "^0x[0-9A-Fa-f]{16}$"
+                },
+                "backing_address": {
+                    "type": "string",
+                    "pattern": "^0x[0-9A-Fa-f]{16}$"
+                },
+                "x_register": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 31
+                },
+                "y_register": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 31
+                },
+                "x": {
+                    "type": "number"
+                },
+                "y": {
+                    "type": "number"
+                }
+            }
+        },
+        "entity_gameplay": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+                "object_address",
+                "status",
+                "entity_id",
+                "team_id",
+                "damage",
+                "position",
+                "checks"
+            ],
+            "properties": {
+                "object_address": {
+                    "type": "string",
+                    "pattern": "^0x[0-9A-Fa-f]{16}$"
+                },
+                "status": {
+                    "type": "string",
+                    "enum": [
+                        "validated_current_build_gameplay_fields",
+                        "invalid_or_partial"
+                    ]
+                },
+                "entity_id": {
+                    "anyOf": [
+                        {
+                            "type": "null"
+                        },
+                        {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 4294967295
+                        }
+                    ]
+                },
+                "team_id": {
+                    "anyOf": [
+                        {
+                            "type": "null"
+                        },
+                        {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 4294967295
+                        }
+                    ]
+                },
+                "damage": {
+                    "anyOf": [
+                        {
+                            "type": "null"
+                        },
+                        {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 10000
+                        }
+                    ]
+                },
+                "position": {
+                    "anyOf": [
+                        {
+                            "type": "null"
+                        },
+                        {
+                            "$ref": "#/$defs/position"
+                        }
+                    ]
+                },
+                "checks": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/$defs/check"
+                    }
+                }
+            }
+        },
+        "rectangle": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+                "object_address",
+                "x",
+                "y",
+                "width",
+                "height"
+            ],
+            "properties": {
+                "object_address": {
+                    "type": "string",
+                    "pattern": "^0x[0-9A-Fa-f]{16}$"
+                },
+                "x": {
+                    "type": "number"
+                },
+                "y": {
+                    "type": "number"
+                },
+                "width": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                },
+                "height": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                }
+            }
+        },
+        "camera_view": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+                "status",
+                "screen_width",
+                "screen_height",
+                "world_to_screen_scale",
+                "shake_offset",
+                "tracked_entity_bounds",
+                "target_bounds",
+                "current_bounds",
+                "level_bounds",
+                "checks"
+            ],
+            "properties": {
+                "status": {
+                    "type": "string",
+                    "enum": [
+                        "validated_current_build_camera_fields",
+                        "invalid_or_partial"
+                    ]
+                },
+                "screen_width": {
+                    "anyOf": [
+                        {
+                            "type": "null"
+                        },
+                        {
+                            "type": "number",
+                            "exclusiveMinimum": 0
+                        }
+                    ]
+                },
+                "screen_height": {
+                    "anyOf": [
+                        {
+                            "type": "null"
+                        },
+                        {
+                            "type": "number",
+                            "exclusiveMinimum": 0
+                        }
+                    ]
+                },
+                "world_to_screen_scale": {
+                    "anyOf": [
+                        {
+                            "type": "null"
+                        },
+                        {
+                            "type": "number",
+                            "exclusiveMinimum": 0
+                        }
+                    ]
+                },
+                "tracked_entity_bounds": {
+                    "anyOf": [
+                        {
+                            "type": "null"
+                        },
+                        {
+                            "$ref": "#/$defs/rectangle"
+                        }
+                    ]
+                },
+                "target_bounds": {
+                    "anyOf": [
+                        {
+                            "type": "null"
+                        },
+                        {
+                            "$ref": "#/$defs/rectangle"
+                        }
+                    ]
+                },
+                "current_bounds": {
+                    "anyOf": [
+                        {
+                            "type": "null"
+                        },
+                        {
+                            "$ref": "#/$defs/rectangle"
+                        }
+                    ]
+                },
+                "level_bounds": {
+                    "anyOf": [
+                        {
+                            "type": "null"
+                        },
+                        {
+                            "$ref": "#/$defs/rectangle"
+                        }
+                    ]
+                },
+                "checks": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/$defs/check"
+                    }
+                },
+                "shake_offset": {
+                    "anyOf": [
+                        {
+                            "type": "null"
+                        },
+                        {
+                            "$ref": "#/$defs/point"
+                        }
+                    ]
+                }
+            }
+        },
+        "point": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+                "object_address",
+                "x",
+                "y"
+            ],
+            "properties": {
+                "object_address": {
+                    "type": "string",
+                    "pattern": "^0x[0-9A-Fa-f]{16}$"
+                },
+                "x": {
+                    "type": "number"
+                },
+                "y": {
+                    "type": "number"
+                }
+            }
+        },
+        "screen_projection": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+                "object_address",
+                "entity_id",
+                "world_x",
+                "world_y",
+                "screen_x",
+                "screen_y",
+                "in_viewport"
+            ],
+            "properties": {
+                "object_address": {
+                    "type": "string",
+                    "pattern": "^0x[0-9A-Fa-f]{16}$"
+                },
+                "entity_id": {
+                    "anyOf": [
+                        {
+                            "type": "null"
+                        },
+                        {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 4294967295
+                        }
+                    ]
+                },
+                "world_x": {
+                    "type": "number"
+                },
+                "world_y": {
+                    "type": "number"
+                },
+                "screen_x": {
+                    "type": "number"
+                },
+                "screen_y": {
+                    "type": "number"
+                },
+                "in_viewport": {
+                    "type": "boolean"
+                }
+            }
+        },
+        "held_item": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+                "object_address",
+                "item_type_address",
+                "item_id",
+                "is_weapon",
+                "item_name_string_address",
+                "item_name",
+                "status",
+                "checks"
+            ],
+            "properties": {
+                "object_address": {
+                    "type": "string",
+                    "pattern": "^0x[0-9A-Fa-f]{16}$"
+                },
+                "item_type_address": {
+                    "type": "string",
+                    "pattern": "^0x[0-9A-Fa-f]{16}$"
+                },
+                "item_id": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 4095
+                },
+                "is_weapon": {
+                    "type": "boolean"
+                },
+                "item_name_string_address": {
+                    "anyOf": [
+                        {
+                            "type": "null"
+                        },
+                        {
+                            "type": "string",
+                            "pattern": "^0x[0-9A-Fa-f]{16}$"
+                        }
+                    ]
+                },
+                "status": {
+                    "type": "string",
+                    "enum": [
+                        "validated_current_build_held_item",
+                        "invalid_or_partial"
+                    ]
+                },
+                "checks": {
+                    "type": "array",
+                    "maxItems": 64,
+                    "items": {
+                        "$ref": "#/$defs/check"
+                    }
+                },
+                "item_name": {
+                    "anyOf": [
+                        {
+                            "type": "null"
+                        },
+                        {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 512
+                        }
+                    ]
+                }
+            }
+        },
+        "power_hit_parameters": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+                "cast_index",
+                "base_damage",
+                "variable_impulse",
+                "fixed_impulse",
+                "fire_impulse_x",
+                "fire_impulse_y",
+                "fire_impulse_max_x",
+                "impulse_offset_x",
+                "impulse_offset_y",
+                "impulse_offset_max_x",
+                "fixed_stun_frames",
+                "fixed_stun_ms",
+                "minimum_impulse",
+                "min_time_between_hits",
+                "on_hit_cooldown_frames",
+                "on_hit_cooldown_ms",
+                "cast_impulse_x",
+                "cast_impulse_y",
+                "allow_hit_on_zero_damage",
+                "can_damage_everyone",
+                "post_hit_damage_multiplier",
+                "post_hit_impulse_multiplier"
+            ],
+            "properties": {
+                "cast_index": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 4294967295
+                },
+                "base_damage": {
+                    "type": "number"
+                },
+                "variable_impulse": {
+                    "type": "integer",
+                    "minimum": -2147483648,
+                    "maximum": 2147483647
+                },
+                "fixed_impulse": {
+                    "type": "integer",
+                    "minimum": -2147483648,
+                    "maximum": 2147483647
+                },
+                "fire_impulse_x": {
+                    "type": [
+                        "integer",
+                        "null"
+                    ],
+                    "minimum": -2147483648,
+                    "maximum": 2147483647
+                },
+                "fire_impulse_y": {
+                    "type": [
+                        "integer",
+                        "null"
+                    ],
+                    "minimum": -2147483648,
+                    "maximum": 2147483647
+                },
+                "fire_impulse_max_x": {
+                    "type": [
+                        "integer",
+                        "null"
+                    ],
+                    "minimum": -2147483648,
+                    "maximum": 2147483647
+                },
+                "impulse_offset_x": {
+                    "type": "integer",
+                    "minimum": -2147483648,
+                    "maximum": 2147483647
+                },
+                "impulse_offset_y": {
+                    "type": "integer",
+                    "minimum": -2147483648,
+                    "maximum": 2147483647
+                },
+                "impulse_offset_max_x": {
+                    "type": [
+                        "integer",
+                        "null"
+                    ],
+                    "minimum": -2147483648,
+                    "maximum": 2147483647
+                },
+                "fixed_stun_frames": {
+                    "type": "integer",
+                    "minimum": -2147483648,
+                    "maximum": 2147483647
+                },
+                "fixed_stun_ms": {
+                    "type": "integer"
+                },
+                "minimum_impulse": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 4294967295
+                },
+                "min_time_between_hits": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 4294967295
+                },
+                "on_hit_cooldown_frames": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 4294967295
+                },
+                "on_hit_cooldown_ms": {
+                    "type": "integer",
+                    "minimum": 0
+                },
+                "cast_impulse_x": {
+                    "type": [
+                        "integer",
+                        "null"
+                    ],
+                    "minimum": -2147483648,
+                    "maximum": 2147483647
+                },
+                "cast_impulse_y": {
+                    "type": [
+                        "integer",
+                        "null"
+                    ],
+                    "minimum": -2147483648,
+                    "maximum": 2147483647
+                },
+                "allow_hit_on_zero_damage": {
+                    "type": "boolean"
+                },
+                "can_damage_everyone": {
+                    "type": "boolean"
+                },
+                "post_hit_damage_multiplier": {
+                    "type": [
+                        "number",
+                        "null"
+                    ]
+                },
+                "post_hit_impulse_multiplier": {
+                    "type": [
+                        "number",
+                        "null"
+                    ]
+                }
+            }
+        },
+        "entity_input": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+                "entity_address",
+                "input_controller_address",
+                "status",
+                "mirror_horizontal_inputs",
+                "input_source_changed_latch",
+                "active_device_id",
+                "active_device_name",
+                "cooked_input_mask",
+                "cooked_input_mask_hex",
+                "last_committed_input_mask",
+                "last_committed_input_mask_hex",
+                "direction_bits",
+                "up",
+                "down",
+                "left",
+                "right",
+                "direction_change_tick",
+                "last_action_input_tick",
+                "player_backref",
+                "game_backref",
+                "raw_keyboard_address",
+                "keyboard_address",
+                "keyboard_status",
+                "keyboard_down_mask",
+                "keyboard_down_mask_hex",
+                "keyboard_action_this_frame_mask",
+                "keyboard_action_this_frame_mask_hex",
+                "keyboard_input_controller_backref",
+                "keyboard_game_backref",
+                "gamepad_address",
+                "replay_device_address",
+                "checks"
+            ],
+            "properties": {
+                "entity_address": {
+                    "type": "string",
+                    "pattern": "^0x[0-9A-Fa-f]{16}$"
+                },
+                "input_controller_address": {
+                    "type": [
+                        "string",
+                        "null"
+                    ],
+                    "pattern": "^0x[0-9A-Fa-f]{16}$"
+                },
+                "status": {
+                    "type": "string",
+                    "enum": [
+                        "validated_current_build_input_state",
+                        "invalid_or_partial"
+                    ]
+                },
+                "mirror_horizontal_inputs": {
+                    "type": [
+                        "boolean",
+                        "null"
+                    ]
+                },
+                "input_source_changed_latch": {
+                    "type": [
+                        "boolean",
+                        "null"
+                    ]
+                },
+                "active_device_id": {
+                    "type": [
+                        "integer",
+                        "null"
+                    ],
+                    "minimum": 0,
+                    "maximum": 3
+                },
+                "active_device_name": {
+                    "type": [
+                        "string",
+                        "null"
+                    ],
+                    "enum": [
+                        "none",
+                        "keyboard",
+                        "gamepad",
+                        "raw_keyboard",
+                        null
+                    ]
+                },
+                "cooked_input_mask": {
+                    "type": [
+                        "integer",
+                        "null"
+                    ],
+                    "minimum": 0,
+                    "maximum": 16383
+                },
+                "cooked_input_mask_hex": {
+                    "type": [
+                        "string",
+                        "null"
+                    ],
+                    "pattern": "^0x[0-9A-Fa-f]{4}$"
+                },
+                "last_committed_input_mask": {
+                    "type": [
+                        "integer",
+                        "null"
+                    ],
+                    "minimum": 0,
+                    "maximum": 16383
+                },
+                "last_committed_input_mask_hex": {
+                    "type": [
+                        "string",
+                        "null"
+                    ],
+                    "pattern": "^0x[0-9A-Fa-f]{4}$"
+                },
+                "direction_bits": {
+                    "type": [
+                        "integer",
+                        "null"
+                    ],
+                    "minimum": 0,
+                    "maximum": 15
+                },
+                "up": {
+                    "type": [
+                        "boolean",
+                        "null"
+                    ]
+                },
+                "down": {
+                    "type": [
+                        "boolean",
+                        "null"
+                    ]
+                },
+                "left": {
+                    "type": [
+                        "boolean",
+                        "null"
+                    ]
+                },
+                "right": {
+                    "type": [
+                        "boolean",
+                        "null"
+                    ]
+                },
+                "direction_change_tick": {
+                    "type": [
+                        "integer",
+                        "null"
+                    ],
+                    "minimum": 0,
+                    "maximum": 4294967295
+                },
+                "last_action_input_tick": {
+                    "type": [
+                        "integer",
+                        "null"
+                    ],
+                    "minimum": 0,
+                    "maximum": 4294967295
+                },
+                "player_backref": {
+                    "type": [
+                        "string",
+                        "null"
+                    ],
+                    "pattern": "^0x[0-9A-Fa-f]{16}$"
+                },
+                "game_backref": {
+                    "type": [
+                        "string",
+                        "null"
+                    ],
+                    "pattern": "^0x[0-9A-Fa-f]{16}$"
+                },
+                "raw_keyboard_address": {
+                    "type": [
+                        "string",
+                        "null"
+                    ],
+                    "pattern": "^0x[0-9A-Fa-f]{16}$"
+                },
+                "keyboard_address": {
+                    "type": [
+                        "string",
+                        "null"
+                    ],
+                    "pattern": "^0x[0-9A-Fa-f]{16}$"
+                },
+                "keyboard_status": {
+                    "type": "string",
+                    "enum": [
+                        "unavailable",
+                        "validated_current_build_standard_keyboard",
+                        "invalid_or_partial"
+                    ]
+                },
+                "keyboard_down_mask": {
+                    "type": [
+                        "integer",
+                        "null"
+                    ],
+                    "minimum": 0,
+                    "maximum": 4294967295
+                },
+                "keyboard_down_mask_hex": {
+                    "type": [
+                        "string",
+                        "null"
+                    ],
+                    "pattern": "^0x[0-9A-Fa-f]{8}$"
+                },
+                "keyboard_action_this_frame_mask": {
+                    "type": [
+                        "integer",
+                        "null"
+                    ],
+                    "minimum": 0,
+                    "maximum": 4294967295
+                },
+                "keyboard_action_this_frame_mask_hex": {
+                    "type": [
+                        "string",
+                        "null"
+                    ],
+                    "pattern": "^0x[0-9A-Fa-f]{8}$"
+                },
+                "keyboard_input_controller_backref": {
+                    "type": [
+                        "string",
+                        "null"
+                    ],
+                    "pattern": "^0x[0-9A-Fa-f]{16}$"
+                },
+                "keyboard_game_backref": {
+                    "type": [
+                        "string",
+                        "null"
+                    ],
+                    "pattern": "^0x[0-9A-Fa-f]{16}$"
+                },
+                "gamepad_address": {
+                    "type": [
+                        "string",
+                        "null"
+                    ],
+                    "pattern": "^0x[0-9A-Fa-f]{16}$"
+                },
+                "replay_device_address": {
+                    "type": [
+                        "string",
+                        "null"
+                    ],
+                    "pattern": "^0x[0-9A-Fa-f]{16}$"
+                },
+                "checks": {
+                    "type": "array",
+                    "maxItems": 64,
+                    "items": {
+                        "$ref": "#/$defs/check"
+                    }
+                }
+            }
+        },
+        "active_power": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+                "object_address",
+                "power_type_address",
+                "power_id",
+                "gcd_flag",
+                "cast_index",
+                "power_name_string_address",
+                "power_name",
+                "status",
+                "checks",
+                "source_power_id",
+                "damages",
+                "hit_parameters_status",
+                "hit_parameters",
+                "collision_geometry",
+                "collision_world_geometry",
+                "collision_origin_y",
+                "collision_origin_x",
+                "attack_facing_left",
+                "collision_target_method",
+                "collision_world_status",
+                "collision_geometry_count",
+                "collision_geometry_first_slot",
+                "collision_geometry_status",
+                "cast_fire_complete",
+                "timing_status",
+                "current_frame",
+                "execution_start_frame",
+                "elapsed_frames",
+                "next_cast_frame",
+                "frames_until_next_cast",
+                "execution_end_frame",
+                "frames_until_execution_end",
+                "initial_cast_origin_x",
+                "initial_cast_origin_y",
+                "propagation_status",
+                "use_collision_as_target_pos",
+                "combo_use_target_as_source",
+                "combo_use_same_source_pos",
+                "combo_use_same_target_pos_mode",
+                "mirror_impulse_offset",
+                "mirror_offset_center",
+                "force_power_facing"
+            ],
+            "properties": {
+                "object_address": {
+                    "type": "string",
+                    "pattern": "^0x[0-9A-Fa-f]{16}$"
+                },
+                "power_type_address": {
+                    "type": "string",
+                    "pattern": "^0x[0-9A-Fa-f]{16}$"
+                },
+                "power_id": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 4294967295
+                },
+                "power_name_string_address": {
+                    "anyOf": [
+                        {
+                            "type": "null"
+                        },
+                        {
+                            "type": "string",
+                            "pattern": "^0x[0-9A-Fa-f]{16}$"
+                        }
+                    ]
+                },
+                "status": {
+                    "type": "string",
+                    "enum": [
+                        "validated_current_build_active_power",
+                        "invalid_or_partial"
+                    ]
+                },
+                "checks": {
+                    "type": "array",
+                    "maxItems": 64,
+                    "items": {
+                        "$ref": "#/$defs/check"
+                    }
+                },
+                "power_name": {
+                    "anyOf": [
+                        {
+                            "type": "null"
+                        },
+                        {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 512
+                        }
+                    ]
+                },
+                "cast_index": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 4294967295
+                },
+                "gcd_flag": {
+                    "type": "boolean"
+                },
+                "source_power_id": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 4294967295
+                },
+                "damages": {
+                    "type": "boolean"
+                },
+                "hit_parameters_status": {
+                    "type": "string",
+                    "enum": [
+                        "validated_current_build_current_cast_hit_parameters",
+                        "unavailable_or_invalid"
+                    ]
+                },
+                "hit_parameters": {
+                    "anyOf": [
+                        {
+                            "type": "null"
+                        },
+                        {
+                            "$ref": "#/$defs/power_hit_parameters"
+                        }
+                    ]
+                },
+                "timing_status": {
+                    "type": "string",
+                    "enum": [
+                        "validated_current_build_power_timing_thresholds",
+                        "unavailable_or_preinitialization"
+                    ]
+                },
+                "current_frame": {
+                    "anyOf": [
+                        {
+                            "type": "null"
+                        },
+                        {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 4294967295
+                        }
+                    ]
+                },
+                "execution_start_frame": {
+                    "anyOf": [
+                        {
+                            "type": "null"
+                        },
+                        {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 4294967295
+                        }
+                    ]
+                },
+                "elapsed_frames": {
+                    "anyOf": [
+                        {
+                            "type": "null"
+                        },
+                        {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 4294967295
+                        }
+                    ]
+                },
+                "next_cast_frame": {
+                    "anyOf": [
+                        {
+                            "type": "null"
+                        },
+                        {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 4294967295
+                        }
+                    ]
+                },
+                "frames_until_next_cast": {
+                    "anyOf": [
+                        {
+                            "type": "null"
+                        },
+                        {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 4294967295
+                        }
+                    ]
+                },
+                "execution_end_frame": {
+                    "anyOf": [
+                        {
+                            "type": "null"
+                        },
+                        {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 4294967295
+                        }
+                    ]
+                },
+                "frames_until_execution_end": {
+                    "anyOf": [
+                        {
+                            "type": "null"
+                        },
+                        {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 4294967295
+                        }
+                    ]
+                },
+                "cast_fire_complete": {
+                    "anyOf": [
+                        {
+                            "type": "null"
+                        },
+                        {
+                            "type": "boolean"
+                        }
+                    ]
+                },
+                "collision_geometry_status": {
+                    "type": "string",
+                    "enum": [
+                        "validated_current_build_cast_collision_geometry",
+                        "unavailable_or_unsupported"
+                    ]
+                },
+                "collision_geometry_first_slot": {
+                    "anyOf": [
+                        {
+                            "type": "null"
+                        },
+                        {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 4294967295
+                        }
+                    ]
+                },
+                "collision_geometry_count": {
+                    "anyOf": [
+                        {
+                            "type": "null"
+                        },
+                        {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 4294967295
+                        }
+                    ]
+                },
+                "collision_geometry": {
+                    "type": "array",
+                    "maxItems": 4096,
+                    "items": {
+                        "$ref": "#/$defs/power_collision_geometry"
+                    }
+                },
+                "collision_world_status": {
+                    "type": "string",
+                    "enum": [
+                        "validated_current_build_entity_origin_world_collision_geometry",
+                        "validated_current_build_m5t_world_collision_geometry",
+                        "unsupported_anchor_family",
+                        "unavailable_or_invalid"
+                    ]
+                },
+                "collision_target_method": {
+                    "anyOf": [
+                        {
+                            "type": "null"
+                        },
+                        {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 4294967295
+                        }
+                    ]
+                },
+                "attack_facing_left": {
+                    "anyOf": [
+                        {
+                            "type": "null"
+                        },
+                        {
+                            "type": "boolean"
+                        }
+                    ]
+                },
+                "collision_origin_x": {
+                    "anyOf": [
+                        {
+                            "type": "null"
+                        },
+                        {
+                            "type": "number"
+                        }
+                    ]
+                },
+                "collision_origin_y": {
+                    "anyOf": [
+                        {
+                            "type": "null"
+                        },
+                        {
+                            "type": "number"
+                        }
+                    ]
+                },
+                "collision_world_geometry": {
+                    "type": "array",
+                    "maxItems": 4096,
+                    "items": {
+                        "$ref": "#/$defs/power_world_collision_geometry"
+                    }
+                },
+                "initial_cast_origin_x": {
+                    "anyOf": [
+                        {
+                            "type": "null"
+                        },
+                        {
+                            "type": "number"
+                        }
+                    ]
+                },
+                "initial_cast_origin_y": {
+                    "anyOf": [
+                        {
+                            "type": "null"
+                        },
+                        {
+                            "type": "number"
+                        }
+                    ]
+                },
+                "propagation_status": {
+                    "type": "string",
+                    "enum": [
+                        "validated_current_build_power_source_target_propagation",
+                        "unavailable_or_invalid"
+                    ]
+                },
+                "use_collision_as_target_pos": {
+                    "anyOf": [
+                        {
+                            "type": "null"
+                        },
+                        {
+                            "type": "boolean"
+                        }
+                    ]
+                },
+                "combo_use_target_as_source": {
+                    "anyOf": [
+                        {
+                            "type": "null"
+                        },
+                        {
+                            "type": "boolean"
+                        }
+                    ]
+                },
+                "combo_use_same_source_pos": {
+                    "anyOf": [
+                        {
+                            "type": "null"
+                        },
+                        {
+                            "type": "boolean"
+                        }
+                    ]
+                },
+                "combo_use_same_target_pos_mode": {
+                    "anyOf": [
+                        {
+                            "type": "null"
+                        },
+                        {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 4
+                        }
+                    ]
+                },
+                "mirror_impulse_offset": {
+                    "anyOf": [
+                        {
+                            "type": "null"
+                        },
+                        {
+                            "type": "boolean"
+                        }
+                    ]
+                },
+                "mirror_offset_center": {
+                    "anyOf": [
+                        {
+                            "type": "null"
+                        },
+                        {
+                            "type": "integer",
+                            "minimum": -2147483648,
+                            "maximum": 2147483647
+                        }
+                    ]
+                },
+                "force_power_facing": {
+                    "anyOf": [
+                        {
+                            "type": "null"
+                        },
+                        {
+                            "type": "integer",
+                            "minimum": -2147483648,
+                            "maximum": 2147483647
+                        }
+                    ]
+                }
+            }
+        },
+        "entity_combat": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+                "entity_address",
+                "handler_address",
+                "held_item_state",
+                "held_item",
+                "active_power_state",
+                "active_power",
+                "status",
+                "checks"
+            ],
+            "properties": {
+                "entity_address": {
+                    "type": "string",
+                    "pattern": "^0x[0-9A-Fa-f]{16}$"
+                },
+                "handler_address": {
+                    "anyOf": [
+                        {
+                            "type": "null"
+                        },
+                        {
+                            "type": "string",
+                            "pattern": "^0x[0-9A-Fa-f]{16}$"
+                        }
+                    ]
+                },
+                "held_item_state": {
+                    "type": "string",
+                    "enum": [
+                        "unarmed",
+                        "held_item",
+                        "invalid_or_partial",
+                        "unreadable"
+                    ]
+                },
+                "held_item": {
+                    "anyOf": [
+                        {
+                            "type": "null"
+                        },
+                        {
+                            "$ref": "#/$defs/held_item"
+                        }
+                    ]
+                },
+                "active_power_state": {
+                    "type": "string",
+                    "enum": [
+                        "idle",
+                        "active",
+                        "invalid_or_partial",
+                        "unreadable"
+                    ]
+                },
+                "active_power": {
+                    "anyOf": [
+                        {
+                            "type": "null"
+                        },
+                        {
+                            "$ref": "#/$defs/active_power"
+                        }
+                    ]
+                },
+                "status": {
+                    "type": "string",
+                    "enum": [
+                        "validated_current_build_combat_state",
+                        "invalid_or_partial"
+                    ]
+                },
+                "checks": {
+                    "type": "array",
+                    "maxItems": 64,
+                    "items": {
+                        "$ref": "#/$defs/check"
+                    }
+                },
+                "background_power_state": {
+                    "type": "string",
+                    "enum": [
+                        "idle",
+                        "active",
+                        "invalid_or_partial",
+                        "unreadable"
+                    ]
+                },
+                "background_power_vector_address": {
+                    "anyOf": [
+                        {
+                            "type": "null"
+                        },
+                        {
+                            "type": "string",
+                            "pattern": "^0x[0-9A-Fa-f]{16}$"
+                        }
+                    ]
+                },
+                "background_powers": {
+                    "type": "array",
+                    "maxItems": 64,
+                    "items": {
+                        "$ref": "#/$defs/background_power"
+                    }
+                }
+            }
+        },
+        "entity_state": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+                "entity_address",
+                "status",
+                "facing_left",
+                "facing",
+                "velocity_x_register",
+                "velocity_y_register",
+                "velocity_x",
+                "velocity_y",
+                "airborne",
+                "grounded",
+                "air_jumps_used",
+                "air_jumps_max",
+                "dodge_active",
+                "dodge_direction_mask",
+                "dodge_direction",
+                "dodge_type_id",
+                "checks"
+            ],
+            "properties": {
+                "entity_address": {
+                    "type": "string",
+                    "pattern": "^0x[0-9A-Fa-f]{16}$"
+                },
+                "status": {
+                    "type": "string",
+                    "enum": [
+                        "validated_current_build_movement_state",
+                        "invalid_or_partial"
+                    ]
+                },
+                "facing_left": {
+                    "anyOf": [
+                        {
+                            "type": "null"
+                        },
+                        {
+                            "type": "boolean"
+                        }
+                    ]
+                },
+                "facing": {
+                    "anyOf": [
+                        {
+                            "type": "null"
+                        },
+                        {
+                            "type": "string",
+                            "enum": [
+                                "left",
+                                "right"
+                            ]
+                        }
+                    ]
+                },
+                "velocity_x_register": {
+                    "anyOf": [
+                        {
+                            "type": "null"
+                        },
+                        {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 31
+                        }
+                    ]
+                },
+                "velocity_y_register": {
+                    "anyOf": [
+                        {
+                            "type": "null"
+                        },
+                        {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 31
+                        }
+                    ]
+                },
+                "velocity_x": {
+                    "anyOf": [
+                        {
+                            "type": "null"
+                        },
+                        {
+                            "type": "number"
+                        }
+                    ]
+                },
+                "velocity_y": {
+                    "anyOf": [
+                        {
+                            "type": "null"
+                        },
+                        {
+                            "type": "number"
+                        }
+                    ]
+                },
+                "airborne": {
+                    "anyOf": [
+                        {
+                            "type": "null"
+                        },
+                        {
+                            "type": "boolean"
+                        }
+                    ]
+                },
+                "grounded": {
+                    "anyOf": [
+                        {
+                            "type": "null"
+                        },
+                        {
+                            "type": "boolean"
+                        }
+                    ]
+                },
+                "air_jumps_used": {
+                    "anyOf": [
+                        {
+                            "type": "null"
+                        },
+                        {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 2
+                        }
+                    ]
+                },
+                "air_jumps_max": {
+                    "const": 2
+                },
+                "dodge_active": {
+                    "anyOf": [
+                        {
+                            "type": "null"
+                        },
+                        {
+                            "type": "boolean"
+                        }
+                    ]
+                },
+                "dodge_direction_mask": {
+                    "anyOf": [
+                        {
+                            "type": "null"
+                        },
+                        {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 15
+                        }
+                    ]
+                },
+                "dodge_direction": {
+                    "anyOf": [
+                        {
+                            "type": "null"
+                        },
+                        {
+                            "type": "string",
+                            "enum": [
+                                "neutral",
+                                "up",
+                                "down",
+                                "left",
+                                "right",
+                                "up_left",
+                                "up_right",
+                                "down_left",
+                                "down_right"
+                            ]
+                        }
+                    ]
+                },
+                "dodge_type_id": {
+                    "anyOf": [
+                        {
+                            "type": "null"
+                        },
+                        {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 4294967295
+                        }
+                    ]
+                },
+                "checks": {
+                    "type": "array",
+                    "maxItems": 128,
+                    "items": {
+                        "$ref": "#/$defs/check"
+                    }
+                }
+            }
+        },
+        "match_life_settings": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+                "object_address",
+                "configured_starting_lives",
+                "configured_score_to_win",
+                "configured_round_duration_seconds",
+                "configured_max_players",
+                "configured_game_speed_percent",
+                "configured_duration_seconds",
+                "configured_damage_ratio_percent",
+                "scoring_type_address",
+                "scoring_id",
+                "scoring_name_string_address",
+                "scoring_name",
+                "remaining_match_seconds",
+                "remaining_round_seconds",
+                "status",
+                "checks",
+                "simulation_time_ms",
+                "simulation_previous_time_ms",
+                "simulation_clock_source"
+            ],
+            "properties": {
+                "object_address": {
+                    "anyOf": [
+                        {
+                            "type": "null"
+                        },
+                        {
+                            "type": "string",
+                            "pattern": "^0x[0-9A-Fa-f]{16}$"
+                        }
+                    ]
+                },
+                "configured_starting_lives": {
+                    "anyOf": [
+                        {
+                            "type": "null"
+                        },
+                        {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 4294967295
+                        }
+                    ]
+                },
+                "status": {
+                    "type": "string",
+                    "enum": [
+                        "validated_current_build_life_settings",
+                        "invalid_or_partial"
+                    ]
+                },
+                "checks": {
+                    "type": "array",
+                    "maxItems": 64,
+                    "items": {
+                        "$ref": "#/$defs/check"
+                    }
+                },
+                "configured_score_to_win": {
+                    "anyOf": [
+                        {
+                            "type": "null"
+                        },
+                        {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 4294967295
+                        }
+                    ]
+                },
+                "configured_round_duration_seconds": {
+                    "anyOf": [
+                        {
+                            "type": "null"
+                        },
+                        {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 4294967295
+                        }
+                    ]
+                },
+                "configured_max_players": {
+                    "anyOf": [
+                        {
+                            "type": "null"
+                        },
+                        {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 4294967295
+                        }
+                    ]
+                },
+                "configured_game_speed_percent": {
+                    "anyOf": [
+                        {
+                            "type": "null"
+                        },
+                        {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 4294967295
+                        }
+                    ]
+                },
+                "configured_duration_seconds": {
+                    "anyOf": [
+                        {
+                            "type": "null"
+                        },
+                        {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 4294967295
+                        }
+                    ]
+                },
+                "configured_damage_ratio_percent": {
+                    "anyOf": [
+                        {
+                            "type": "null"
+                        },
+                        {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 4294967295
+                        }
+                    ]
+                },
+                "scoring_type_address": {
+                    "anyOf": [
+                        {
+                            "type": "null"
+                        },
+                        {
+                            "type": "string",
+                            "pattern": "^0x[0-9A-Fa-f]{16}$"
+                        }
+                    ]
+                },
+                "scoring_id": {
+                    "anyOf": [
+                        {
+                            "type": "null"
+                        },
+                        {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 4294967295
+                        }
+                    ]
+                },
+                "remaining_match_seconds": {
+                    "anyOf": [
+                        {
+                            "type": "null"
+                        },
+                        {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 4294967295
+                        }
+                    ]
+                },
+                "remaining_round_seconds": {
+                    "anyOf": [
+                        {
+                            "type": "null"
+                        },
+                        {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 4294967295
+                        }
+                    ]
+                },
+                "scoring_name_string_address": {
+                    "anyOf": [
+                        {
+                            "type": "null"
+                        },
+                        {
+                            "type": "string",
+                            "pattern": "^0x[0-9A-Fa-f]{16}$"
+                        }
+                    ]
+                },
+                "scoring_name": {
+                    "anyOf": [
+                        {
+                            "type": "null"
+                        },
+                        {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 512
+                        }
+                    ]
+                },
+                "simulation_time_ms": {
+                    "anyOf": [
+                        {
+                            "type": "null"
+                        },
+                        {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 4294967295
+                        }
+                    ]
+                },
+                "simulation_previous_time_ms": {
+                    "anyOf": [
+                        {
+                            "type": "null"
+                        },
+                        {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 4294967295
+                        }
+                    ]
+                },
+                "simulation_clock_source": {
+                    "anyOf": [
+                        {
+                            "type": "null"
+                        },
+                        {
+                            "type": "string",
+                            "enum": [
+                                "_-j3f/_-V3",
+                                "_-on/_-A1g"
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        "entity_status": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+                "entity_address",
+                "status",
+                "entity_state_id",
+                "stunned",
+                "game_stats_address",
+                "deaths",
+                "configured_starting_lives",
+                "lives_remaining",
+                "checks",
+                "stun_start_ms",
+                "stun_duration_ms",
+                "stun_timer_remaining_ms"
+            ],
+            "properties": {
+                "entity_address": {
+                    "type": "string",
+                    "pattern": "^0x[0-9A-Fa-f]{16}$"
+                },
+                "status": {
+                    "type": "string",
+                    "enum": [
+                        "validated_current_build_entity_status",
+                        "invalid_or_partial"
+                    ]
+                },
+                "entity_state_id": {
+                    "anyOf": [
+                        {
+                            "type": "null"
+                        },
+                        {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 9
+                        }
+                    ]
+                },
+                "stunned": {
+                    "anyOf": [
+                        {
+                            "type": "null"
+                        },
+                        {
+                            "type": "boolean"
+                        }
+                    ]
+                },
+                "game_stats_address": {
+                    "anyOf": [
+                        {
+                            "type": "null"
+                        },
+                        {
+                            "type": "string",
+                            "pattern": "^0x[0-9A-Fa-f]{16}$"
+                        }
+                    ]
+                },
+                "deaths": {
+                    "anyOf": [
+                        {
+                            "type": "null"
+                        },
+                        {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 4294967295
+                        }
+                    ]
+                },
+                "configured_starting_lives": {
+                    "anyOf": [
+                        {
+                            "type": "null"
+                        },
+                        {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 4294967295
+                        }
+                    ]
+                },
+                "lives_remaining": {
+                    "anyOf": [
+                        {
+                            "type": "null"
+                        },
+                        {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 4294967295
+                        }
+                    ]
+                },
+                "checks": {
+                    "type": "array",
+                    "maxItems": 64,
+                    "items": {
+                        "$ref": "#/$defs/check"
+                    }
+                },
+                "stun_start_ms": {
+                    "anyOf": [
+                        {
+                            "type": "null"
+                        },
+                        {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 4294967295
+                        }
+                    ]
+                },
+                "stun_duration_ms": {
+                    "anyOf": [
+                        {
+                            "type": "null"
+                        },
+                        {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 4294967295
+                        }
+                    ]
+                },
+                "stun_timer_remaining_ms": {
+                    "anyOf": [
+                        {
+                            "type": "null"
+                        },
+                        {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 4294967295
+                        }
+                    ]
+                }
+            }
+        },
+        "entity_action": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+                "entity_address",
+                "status",
+                "dashing",
+                "post_dash",
+                "dash_jumping",
+                "dash_running",
+                "dash_id",
+                "dodge_locked",
+                "wall_sliding",
+                "fast_falling",
+                "checks"
+            ],
+            "properties": {
+                "entity_address": {
+                    "type": "string",
+                    "pattern": "^0x[0-9A-Fa-f]{16}$"
+                },
+                "status": {
+                    "type": "string",
+                    "enum": [
+                        "validated_current_build_action_state",
+                        "invalid_or_partial"
+                    ]
+                },
+                "dashing": {
+                    "anyOf": [
+                        {
+                            "type": "null"
+                        },
+                        {
+                            "type": "boolean"
+                        }
+                    ]
+                },
+                "post_dash": {
+                    "anyOf": [
+                        {
+                            "type": "null"
+                        },
+                        {
+                            "type": "boolean"
+                        }
+                    ]
+                },
+                "dash_jumping": {
+                    "anyOf": [
+                        {
+                            "type": "null"
+                        },
+                        {
+                            "type": "boolean"
+                        }
+                    ]
+                },
+                "dash_running": {
+                    "anyOf": [
+                        {
+                            "type": "null"
+                        },
+                        {
+                            "type": "boolean"
+                        }
+                    ]
+                },
+                "dash_id": {
+                    "anyOf": [
+                        {
+                            "type": "null"
+                        },
+                        {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 4294967295
+                        }
+                    ]
+                },
+                "dodge_locked": {
+                    "anyOf": [
+                        {
+                            "type": "null"
+                        },
+                        {
+                            "type": "boolean"
+                        }
+                    ]
+                },
+                "wall_sliding": {
+                    "anyOf": [
+                        {
+                            "type": "null"
+                        },
+                        {
+                            "type": "boolean"
+                        }
+                    ]
+                },
+                "fast_falling": {
+                    "anyOf": [
+                        {
+                            "type": "null"
+                        },
+                        {
+                            "type": "boolean"
+                        }
+                    ]
+                },
+                "checks": {
+                    "type": "array",
+                    "maxItems": 64,
+                    "items": {
+                        "$ref": "#/$defs/check"
+                    }
+                }
+            }
+        },
+        "entity_recovery": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+                "entity_address",
+                "move_locked",
+                "move_lock_reasons",
+                "slide_charge_exception",
+                "status",
+                "checks"
+            ],
+            "properties": {
+                "entity_address": {
+                    "type": "string",
+                    "pattern": "^0x[0-9A-Fa-f]{16}$"
+                },
+                "move_locked": {
+                    "anyOf": [
+                        {
+                            "type": "null"
+                        },
+                        {
+                            "type": "boolean"
+                        }
+                    ]
+                },
+                "move_lock_reasons": {
+                    "type": "array",
+                    "maxItems": 16,
+                    "items": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 128
+                    }
+                },
+                "slide_charge_exception": {
+                    "anyOf": [
+                        {
+                            "type": "null"
+                        },
+                        {
+                            "type": "boolean"
+                        }
+                    ]
+                },
+                "status": {
+                    "type": "string",
+                    "enum": [
+                        "validated_current_build_recovery_state",
+                        "invalid_or_partial"
+                    ]
+                },
+                "checks": {
+                    "type": "array",
+                    "maxItems": 64,
+                    "items": {
+                        "$ref": "#/$defs/check"
+                    }
+                }
+            }
+        },
+        "power_collision_geometry": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+                "geometry_slot",
+                "center_offset_x",
+                "center_offset_y",
+                "radius_x",
+                "radius_y"
+            ],
+            "properties": {
+                "geometry_slot": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 4095
+                },
+                "center_offset_x": {
+                    "type": "integer",
+                    "minimum": -2147483648,
+                    "maximum": 2147483647
+                },
+                "center_offset_y": {
+                    "type": "integer",
+                    "minimum": -2147483648,
+                    "maximum": 2147483647
+                },
+                "radius_x": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 2147483647
+                },
+                "radius_y": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 2147483647
+                }
+            }
+        },
+        "power_world_collision_geometry": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+                "geometry_slot",
+                "world_center_x",
+                "world_center_y",
+                "radius_x",
+                "radius_y"
+            ],
+            "properties": {
+                "geometry_slot": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 4095
+                },
+                "world_center_x": {
+                    "type": "number"
+                },
+                "world_center_y": {
+                    "type": "number"
+                },
+                "radius_x": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 2147483647
+                },
+                "radius_y": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 2147483647
+                }
+            }
+        },
+        "background_power": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+                "vector_index",
+                "object_address",
+                "power_type_address",
+                "power_id",
+                "cast_index",
+                "power_name_string_address",
+                "power_name",
+                "hit_parameters_status",
+                "hit_parameters",
+                "collision_geometry_status",
+                "collision_geometry_first_slot",
+                "collision_geometry_count",
+                "collision_geometry",
+                "collision_target_method",
+                "attack_facing_left",
+                "m5t_point_address",
+                "collision_origin_x",
+                "collision_origin_y",
+                "collision_world_status",
+                "collision_world_geometry",
+                "status",
+                "checks",
+                "initial_cast_origin_x",
+                "initial_cast_origin_y",
+                "propagation_status",
+                "use_collision_as_target_pos",
+                "combo_use_target_as_source",
+                "combo_use_same_source_pos",
+                "combo_use_same_target_pos_mode",
+                "mirror_impulse_offset",
+                "mirror_offset_center",
+                "force_power_facing"
+            ],
+            "properties": {
+                "vector_index": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 63
+                },
+                "object_address": {
+                    "type": "string",
+                    "pattern": "^0x[0-9A-Fa-f]{16}$"
+                },
+                "power_type_address": {
+                    "type": "string",
+                    "pattern": "^0x[0-9A-Fa-f]{16}$"
+                },
+                "power_id": {
+                    "type": "integer",
+                    "minimum": 1
+                },
+                "cast_index": {
+                    "type": "integer",
+                    "minimum": 0
+                },
+                "power_name_string_address": {
+                    "anyOf": [
+                        {
+                            "type": "null"
+                        },
+                        {
+                            "type": "string",
+                            "pattern": "^0x[0-9A-Fa-f]{16}$"
+                        }
+                    ]
+                },
+                "power_name": {
+                    "anyOf": [
+                        {
+                            "type": "null"
+                        },
+                        {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 512
+                        }
+                    ]
+                },
+                "hit_parameters_status": {
+                    "type": "string",
+                    "enum": [
+                        "validated_current_build_current_cast_hit_parameters",
+                        "unavailable_or_invalid"
+                    ]
+                },
+                "hit_parameters": {
+                    "anyOf": [
+                        {
+                            "type": "null"
+                        },
+                        {
+                            "$ref": "#/$defs/power_hit_parameters"
+                        }
+                    ]
+                },
+                "collision_geometry_status": {
+                    "type": "string",
+                    "enum": [
+                        "validated_current_build_cast_collision_geometry",
+                        "unavailable_or_unsupported"
+                    ]
+                },
+                "collision_geometry_first_slot": {
+                    "anyOf": [
+                        {
+                            "type": "null"
+                        },
+                        {
+                            "type": "integer",
+                            "minimum": 0
+                        }
+                    ]
+                },
+                "collision_geometry_count": {
+                    "anyOf": [
+                        {
+                            "type": "null"
+                        },
+                        {
+                            "type": "integer",
+                            "minimum": 0
+                        }
+                    ]
+                },
+                "collision_geometry": {
+                    "type": "array",
+                    "maxItems": 4096,
+                    "items": {
+                        "$ref": "#/$defs/power_collision_geometry"
+                    }
+                },
+                "collision_target_method": {
+                    "anyOf": [
+                        {
+                            "type": "null"
+                        },
+                        {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 64
+                        }
+                    ]
+                },
+                "attack_facing_left": {
+                    "anyOf": [
+                        {
+                            "type": "null"
+                        },
+                        {
+                            "type": "boolean"
+                        }
+                    ]
+                },
+                "m5t_point_address": {
+                    "anyOf": [
+                        {
+                            "type": "null"
+                        },
+                        {
+                            "type": "string",
+                            "pattern": "^0x[0-9A-Fa-f]{16}$"
+                        }
+                    ]
+                },
+                "collision_origin_x": {
+                    "anyOf": [
+                        {
+                            "type": "null"
+                        },
+                        {
+                            "type": "number"
+                        }
+                    ]
+                },
+                "collision_origin_y": {
+                    "anyOf": [
+                        {
+                            "type": "null"
+                        },
+                        {
+                            "type": "number"
+                        }
+                    ]
+                },
+                "collision_world_status": {
+                    "type": "string",
+                    "enum": [
+                        "validated_current_build_entity_origin_world_collision_geometry",
+                        "validated_current_build_m5t_world_collision_geometry",
+                        "unsupported_anchor_family",
+                        "unavailable_or_invalid"
+                    ]
+                },
+                "collision_world_geometry": {
+                    "type": "array",
+                    "maxItems": 4096,
+                    "items": {
+                        "$ref": "#/$defs/power_world_collision_geometry"
+                    }
+                },
+                "status": {
+                    "type": "string",
+                    "enum": [
+                        "validated_current_build_background_power",
+                        "invalid_or_partial"
+                    ]
+                },
+                "checks": {
+                    "type": "array",
+                    "maxItems": 64,
+                    "items": {
+                        "$ref": "#/$defs/check"
+                    }
+                },
+                "initial_cast_origin_x": {
+                    "anyOf": [
+                        {
+                            "type": "null"
+                        },
+                        {
+                            "type": "number"
+                        }
+                    ]
+                },
+                "initial_cast_origin_y": {
+                    "anyOf": [
+                        {
+                            "type": "null"
+                        },
+                        {
+                            "type": "number"
+                        }
+                    ]
+                },
+                "propagation_status": {
+                    "type": "string",
+                    "enum": [
+                        "validated_current_build_power_source_target_propagation",
+                        "unavailable_or_invalid"
+                    ]
+                },
+                "use_collision_as_target_pos": {
+                    "anyOf": [
+                        {
+                            "type": "null"
+                        },
+                        {
+                            "type": "boolean"
+                        }
+                    ]
+                },
+                "combo_use_target_as_source": {
+                    "anyOf": [
+                        {
+                            "type": "null"
+                        },
+                        {
+                            "type": "boolean"
+                        }
+                    ]
+                },
+                "combo_use_same_source_pos": {
+                    "anyOf": [
+                        {
+                            "type": "null"
+                        },
+                        {
+                            "type": "boolean"
+                        }
+                    ]
+                },
+                "combo_use_same_target_pos_mode": {
+                    "anyOf": [
+                        {
+                            "type": "null"
+                        },
+                        {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 4
+                        }
+                    ]
+                },
+                "mirror_impulse_offset": {
+                    "anyOf": [
+                        {
+                            "type": "null"
+                        },
+                        {
+                            "type": "boolean"
+                        }
+                    ]
+                },
+                "mirror_offset_center": {
+                    "anyOf": [
+                        {
+                            "type": "null"
+                        },
+                        {
+                            "type": "integer",
+                            "minimum": -2147483648,
+                            "maximum": 2147483647
+                        }
+                    ]
+                },
+                "force_power_facing": {
+                    "anyOf": [
+                        {
+                            "type": "null"
+                        },
+                        {
+                            "type": "integer",
+                            "minimum": -2147483648,
+                            "maximum": 2147483647
+                        }
+                    ]
+                }
+            }
+        }
+    }
+}

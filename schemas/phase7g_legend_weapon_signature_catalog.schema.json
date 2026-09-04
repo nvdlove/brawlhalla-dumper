@@ -1,0 +1,219 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "kind",
+    "status",
+    "read_only",
+    "epoch_local_addresses_included",
+    "gameplay_abc_sha256",
+    "sources",
+    "summary",
+    "weapons",
+    "legends",
+    "evidence_boundary"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1"
+    },
+    "status": {
+      "const": "pass"
+    },
+    "read_only": {
+      "const": true
+    },
+    "epoch_local_addresses_included": {
+      "const": false
+    },
+    "gameplay_abc_sha256": {
+      "const": "ada232fbc14bbb5c9e8bdc2fc656ba1dc60d24f362429e2aade9d82ce2c2d0e6"
+    },
+    "kind": {
+      "const": "phase7g_legend_weapon_signature_catalog"
+    },
+    "sources": {
+      "type": "object"
+    },
+    "summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "hero_type_definitions",
+        "active_entries",
+        "playable_randomable_legends",
+        "unique_base_weapons",
+        "signature_slots",
+        "resolved_signature_power_ids",
+        "unresolved_signature_power_ids",
+        "unique_signature_power_names",
+        "stat_sum_min",
+        "stat_sum_max"
+      ],
+      "properties": {
+        "hero_type_definitions": {
+          "const": 73
+        },
+        "active_entries": {
+          "const": 71
+        },
+        "playable_randomable_legends": {
+          "const": 70
+        },
+        "unique_base_weapons": {
+          "const": 15
+        },
+        "signature_slots": {
+          "const": 420
+        },
+        "resolved_signature_power_ids": {
+          "const": 420
+        },
+        "unresolved_signature_power_ids": {
+          "const": 0
+        },
+        "unique_signature_power_names": {
+          "const": 420
+        },
+        "stat_sum_min": {
+          "const": 22
+        },
+        "stat_sum_max": {
+          "const": 22
+        }
+      }
+    },
+    "weapons": {
+      "type": "array",
+      "minItems": 15,
+      "maxItems": 15,
+      "items": {
+        "type": "object",
+        "required": [
+          "weapon_name",
+          "legend_count",
+          "hero_ids",
+          "item_catalog_match"
+        ],
+        "properties": {
+          "weapon_name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "legend_count": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "hero_ids": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          "item_id": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "item_catalog_match": {
+            "const": true
+          }
+        }
+      }
+    },
+    "legends": {
+      "type": "array",
+      "minItems": 70,
+      "maxItems": 70,
+      "items": {
+        "type": "object",
+        "required": [
+          "hero_id",
+          "hero_name",
+          "display_name",
+          "active",
+          "can_random",
+          "stats",
+          "weapons",
+          "signatures"
+        ],
+        "properties": {
+          "hero_id": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "hero_name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "display_name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "active": {
+            "const": true
+          },
+          "can_random": {
+            "const": true
+          },
+          "stats": {
+            "type": "object",
+            "required": [
+              "strength",
+              "dexterity",
+              "defense_weight",
+              "speed",
+              "sum"
+            ],
+            "properties": {
+              "sum": {
+                "const": 22
+              }
+            }
+          },
+          "weapons": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "signatures": {
+            "type": "array",
+            "minItems": 6,
+            "maxItems": 6,
+            "items": {
+              "type": "object",
+              "required": [
+                "role",
+                "power_name",
+                "power_id",
+                "resolved"
+              ],
+              "properties": {
+                "power_name": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "power_id": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "resolved": {
+                  "const": true
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "evidence_boundary": {
+      "type": "string",
+      "minLength": 1
+    }
+  }
+}

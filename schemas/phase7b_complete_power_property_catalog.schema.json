@@ -1,0 +1,35 @@
+{
+  "$schema":"http://json-schema.org/draft-07/schema#",
+  "title":"Phase 7B Complete Power Property Catalog",
+  "type":"object",
+  "required":["schema_version","kind","status","read_only","epoch_local_addresses_included","scope","counts","property_defaults","properties","sources","records"],
+  "properties":{
+    "schema_version":{"const":"1"},
+    "kind":{"const":"phase7b_complete_power_property_catalog"},
+    "status":{"const":"pass"},
+    "read_only":{"const":true},
+    "epoch_local_addresses_included":{"const":false},
+    "scope":{"const":"pinned_build_phase4n_propagation_and_facing"},
+    "counts":{"type":"object","required":["records","explicit_nondefault_records","exhaustive_default_records","identity_records"],"properties":{
+      "records":{"const":3709},
+      "explicit_nondefault_records":{"const":520},
+      "exhaustive_default_records":{"const":3189},
+      "identity_records":{"const":3709}
+    }},
+    "records":{"type":"array","minItems":3709,"maxItems":3709,"items":{"type":"object","required":["power_id","name","properties","property_provenance"],"properties":{
+      "power_id":{"type":"integer","minimum":1},
+      "name":{"type":"string","minLength":1},
+      "property_provenance":{"enum":["phase4n_exhaustive_nondefault_observation","phase4n_exhaustive_default_by_absence"]},
+      "properties":{"type":"object","required":["use_collision_as_target_pos","mirror_impulse_offset","combo_use_target_as_source","combo_use_same_source_pos","combo_use_same_target_pos_mode","mirror_offset_center","force_power_facing"],"properties":{
+        "use_collision_as_target_pos":{"type":"boolean"},
+        "mirror_impulse_offset":{"type":"boolean"},
+        "combo_use_target_as_source":{"type":"boolean"},
+        "combo_use_same_source_pos":{"type":"boolean"},
+        "combo_use_same_target_pos_mode":{"type":"integer","minimum":0},
+        "mirror_offset_center":{"type":"integer"},
+        "force_power_facing":{"type":"integer"}
+      }}
+    },"additionalProperties":false}}
+  },
+  "additionalProperties":true
+}

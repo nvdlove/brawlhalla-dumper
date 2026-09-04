@@ -1,0 +1,52 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Phase 3C scoped structure anchor subset",
+  "description": "Projection of the authoritative runtime anchor catalog restricted to the structures the Phase 3C runtime discovery layer may consume. PIN_REQUIRED zero anchors are present for provenance but must never be used as runtime offsets.",
+  "type": "object",
+  "required": ["schema_version", "source", "source_sha256", "scopes", "anchors", "summary", "warnings"],
+  "properties": {
+    "schema_version": { "type": "string", "const": "1" },
+    "source": { "type": "string" },
+    "source_sha256": { "type": "string", "pattern": "^[0-9a-fA-F]{64}$" },
+    "scopes": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
+    "anchors": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "qualified_symbol", "module_path", "symbol", "value", "hex",
+          "category", "source_line", "comment", "status", "build_scope",
+          "validation_requirements", "conflicts"
+        ],
+        "properties": {
+          "qualified_symbol": { "type": "string", "minLength": 1 },
+          "module_path": { "type": "string" },
+          "symbol": { "type": "string", "minLength": 1 },
+          "value": { "type": "integer" },
+          "hex": { "type": "string" },
+          "category": { "type": "string", "enum": ["field_offset", "slot_rva", "vtable_rva", "constant", "module_rva", "size"] },
+          "source_line": { "type": "integer", "minimum": 0 },
+          "comment": { "type": "string" },
+          "status": { "type": "string", "enum": ["pinned_reference", "reference_only", "pin_required", "candidate"] },
+          "build_scope": { "type": "string" },
+          "validation_requirements": { "type": "array", "items": { "type": "string" } },
+          "conflicts": { "type": "array", "items": { "type": "string" } }
+        },
+        "additionalProperties": false
+      }
+    },
+    "summary": {
+      "type": "object",
+      "required": ["total", "pin_required", "usable_nonzero", "per_scope"],
+      "properties": {
+        "total": { "type": "integer", "minimum": 0 },
+        "pin_required": { "type": "integer", "minimum": 0 },
+        "usable_nonzero": { "type": "integer", "minimum": 0 },
+        "per_scope": { "type": "object", "additionalProperties": { "type": "integer", "minimum": 0 } }
+      },
+      "additionalProperties": false
+    },
+    "warnings": { "type": "array", "items": { "type": "string" } }
+  },
+  "additionalProperties": false
+}

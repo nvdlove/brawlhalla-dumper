@@ -1,0 +1,107 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Phase 3C.2 build-scoped MultinameTraitsHashtable layout profile",
+  "description": "Scoped layout profile for the current-build PoolObject m_loadedTraits registry (historical artifact field name: named_traits). Scoped to the exact AIR SHA-256. Status is confirmed_for_build | strong_candidate | ambiguous | unresolved.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "air_sha256",
+    "process_epoch",
+    "source_evidence",
+    "named_traits_field_offset",
+    "object_address",
+    "layout",
+    "samples",
+    "validation",
+    "status"
+  ],
+  "properties": {
+    "schema_version": { "type": "string", "const": "1" },
+    "air_sha256": { "type": "string", "pattern": "^[0-9a-fA-F]{64}$" },
+    "process_epoch": {
+      "type": "object",
+      "required": ["pid", "start_time"],
+      "properties": {
+        "pid": { "type": "integer", "minimum": 0 },
+        "start_time": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "source_evidence": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "historical_public_tamarin_source (paraphrased MultinameHashtable semantics)",
+          "generated_donor_reference (tamarin_structs.rs poolobject anchors)",
+          "historical_public_tamarin_source (MultinameHashtable Quad semantics)",
+          "public_avmplus_PoolObject_source (m_loadedTraits/m_cachedTraits member order)",
+          "current_AIR_static_disassembly (PoolObject ctor RVA 0xFCCBC; MultinameTraitsHashtable ctor RVA 0x13C148)",
+          "Phase3C1 donor Q+0x188 retained as rejected historical evidence",
+
+          "current_live_observation (this probe run)"
+        ]
+      }
+    },
+    "named_traits_field_offset": { "type": "string" },
+    "object_address": { "type": ["string", "null"], "pattern": "^0x[0-9a-fA-F]+$" },
+    "layout": {
+      "type": ["object", "null"],
+      "required": [
+        "m_quads_offset",
+        "size_offset",
+        "num_quads_offset",
+        "quad_stride",
+        "quad_name_offset",
+        "quad_namespace_offset",
+        "quad_traits_offset",
+        "quad_metadata_offset"
+      ],
+      "properties": {
+        "m_quads_offset": { "type": "string", "pattern": "^0x[0-9a-fA-F]+$" },
+        "size_offset": { "type": "string", "pattern": "^0x[0-9a-fA-F]+$" },
+        "num_quads_offset": { "type": "string", "pattern": "^0x[0-9a-fA-F]+$" },
+        "quad_stride": { "type": "string" },
+        "quad_name_offset": { "type": "string" },
+        "quad_namespace_offset": { "type": "string" },
+        "quad_traits_offset": { "type": "string" },
+        "quad_metadata_offset": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "samples": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["index", "q", "named_traits", "m_quads", "size", "num_quads", "occupied", "table_status"],
+        "properties": {
+          "index": { "type": "integer", "minimum": 0 },
+          "q": { "type": "string", "pattern": "^0x[0-9a-fA-F]+$" },
+          "named_traits": { "type": ["string", "null"], "pattern": "^0x[0-9a-fA-F]+$" },
+          "m_quads": { "type": ["string", "null"], "pattern": "^0x[0-9a-fA-F]+$" },
+          "size": { "type": ["integer", "null"], "minimum": 0 },
+          "num_quads": { "type": ["integer", "null"], "minimum": 0 },
+          "occupied": { "type": ["integer", "null"], "minimum": 0 },
+          "table_status": { "type": ["string", "null"] }
+        },
+        "additionalProperties": false
+      }
+    },
+    "validation": {
+      "type": "object",
+      "required": ["occupied_equals_size", "quad_names_resolved", "traits_validated", "class_closure_backref_ok"],
+      "properties": {
+        "occupied_equals_size": { "type": "boolean" },
+        "quad_names_resolved": { "type": "boolean" },
+        "traits_validated": { "type": "boolean" },
+        "class_closure_backref_ok": { "type": ["boolean", "string"] }
+      },
+      "additionalProperties": false
+    },
+    "status": {
+      "type": "string",
+      "enum": ["confirmed_for_build", "strong_candidate", "ambiguous", "unresolved"]
+    }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,168 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Phase 3C.1 run manifest",
+  "description": "Immutable record of the Phase 3C.1 live run: exact clean source commit, process epoch, commands, exit codes, budgets, and input/output hashes. Never claims a clean run unless the working tree was clean. Same contract as the Phase 3C manifest; the Phase 3C.1 run adds namedTraits layout probe and class-catalog outputs to the outputs list.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "tool_version",
+    "live_source_commit",
+    "created_at_utc",
+    "selected_pid",
+    "process_start_time",
+    "working_tree_clean_before_live",
+    "inputs",
+    "outputs",
+    "commands",
+    "read_budgets",
+    "warnings"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1"
+    },
+    "tool_version": {
+      "type": "string"
+    },
+    "git_commit": {
+      "type": "string"
+    },
+    "live_source_commit": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "evidence_commit": {
+      "type": "string"
+    },
+    "final_commit": {
+      "type": "string"
+    },
+    "created_at_utc": {
+      "type": "string"
+    },
+    "selected_pid": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "process_start_time": {
+      "type": "string"
+    },
+    "exe_sha256": {
+      "type": "string"
+    },
+    "air_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-fA-F]{64}$"
+    },
+    "air_base": {
+      "type": "string"
+    },
+    "working_tree_clean_before_live": {
+      "type": "boolean"
+    },
+    "inputs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "logical_name",
+          "path",
+          "sha256"
+        ],
+        "properties": {
+          "logical_name": {
+            "type": "string"
+          },
+          "path": {
+            "type": "string"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-fA-F]{64}$"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "outputs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "path",
+          "sha256"
+        ],
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-fA-F]{64}$"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "commands": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "command",
+          "exit_code",
+          "started_at_utc",
+          "finished_at_utc",
+          "stdout",
+          "stderr",
+          "bytes_read",
+          "budget_bytes"
+        ],
+        "properties": {
+          "command": {
+            "type": "string"
+          },
+          "exit_code": {
+            "type": "integer"
+          },
+          "started_at_utc": {
+            "type": "string"
+          },
+          "finished_at_utc": {
+            "type": "string"
+          },
+          "stdout": {
+            "type": "string"
+          },
+          "stderr": {
+            "type": "string"
+          },
+          "bytes_read": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "budget_bytes": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "read_budgets": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "integer",
+        "minimum": 0
+      }
+    },
+    "warnings": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "additionalProperties": false
+}

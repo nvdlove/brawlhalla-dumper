@@ -1,0 +1,126 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PlayerDiscovery",
+  "type": "object",
+  "required": ["status", "algorithm_version", "winner", "candidates", "unresolved_roles", "warnings"],
+  "properties": {
+    "status": { "enum": ["success", "partial", "failed"] },
+    "algorithm_version": { "type": "string", "minLength": 1 },
+    "winner": { "$ref": "#/$defs/candidate" },
+    "candidates": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/candidate" }
+    },
+    "unresolved_roles": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "warnings": {
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  },
+  "$defs": {
+    "candidate": {
+      "type": "object",
+      "required": [
+        "qname",
+        "score",
+        "confidence",
+        "evidence",
+        "score_breakdown",
+        "pools",
+        "instance_size",
+        "slot_count",
+        "semantic_fields",
+        "reference_matches"
+      ],
+      "properties": {
+        "qname": { "type": "string", "minLength": 1 },
+        "score": { "type": "integer", "minimum": 0 },
+        "confidence": { "enum": ["confirmed_static", "high", "medium", "low"] },
+        "evidence": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "score_breakdown": {
+          "type": "object",
+          "required": ["total"],
+          "properties": {
+            "large_state_class": { "type": "integer", "minimum": 0 },
+            "damage_anchor": { "type": "integer", "minimum": 0 },
+            "u32_state_density": { "type": "integer", "minimum": 0 },
+            "game_reference": { "type": "integer", "minimum": 0 },
+            "session_relationship": { "type": "integer", "minimum": 0 },
+            "historical_fingerprint": { "type": "integer", "minimum": 0 },
+            "identifier_anchor": { "type": "integer", "minimum": 0 },
+            "team_anchor": { "type": "integer", "minimum": 0 },
+            "total": { "type": "integer", "minimum": 0 }
+          },
+          "additionalProperties": true
+        },
+        "pools": {
+          "type": "object",
+          "required": ["u32_count", "atom_count", "double_count"],
+          "properties": {
+            "u32_count": { "type": "integer", "minimum": 0 },
+            "atom_count": { "type": "integer", "minimum": 0 },
+            "double_count": { "type": "integer", "minimum": 0 }
+          },
+          "additionalProperties": true
+        },
+        "instance_size": {
+          "type": "string",
+          "pattern": "^0x[0-9A-Fa-f]+$"
+        },
+        "slot_count": { "type": "integer", "minimum": 0 },
+        "relationships": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["role", "target_qname"],
+            "properties": {
+              "role": { "type": "string" },
+              "target_qname": { "type": "string" },
+              "evidence": { "type": "string" }
+            },
+            "additionalProperties": true
+          }
+        },
+        "semantic_fields": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "required": ["field_name", "declared_type", "slot_kind", "offset", "confidence", "resolution"],
+            "properties": {
+              "field_name": { "type": "string", "minLength": 1 },
+              "declared_type": { "type": "string", "minLength": 1 },
+              "slot_kind": { "enum": ["u32", "atom", "double"] },
+              "offset": { "type": "string", "pattern": "^0x[0-9A-Fa-f]+$" },
+              "confidence": { "enum": ["confirmed_static", "high", "medium", "low"] },
+              "resolution": { "enum": ["exact_name", "alias", "structural_only"] }
+            },
+            "additionalProperties": true
+          }
+        },
+        "reference_matches": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["reference_qname", "match_kind", "confidence", "matched_pools", "matched_size", "matched_slot_count"],
+            "properties": {
+              "reference_qname": { "type": "string" },
+              "match_kind": { "type": "string" },
+              "confidence": { "enum": ["confirmed_static", "high", "medium", "low"] },
+              "matched_pools": { "type": "boolean" },
+              "matched_size": { "type": "boolean" },
+              "matched_slot_count": { "type": "boolean" }
+            },
+            "additionalProperties": true
+          }
+        }
+      },
+      "additionalProperties": true
+    }
+  }
+}

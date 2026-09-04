@@ -1,0 +1,116 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "abc_dump",
+  "description": "Canonical direct-ABC dump: SWF metadata, ABC block metadata, resolved classes with distinct trait_index / abc_slot_id / pool_index / byte_offset.",
+  "type": "object",
+  "required": ["schema_version", "source_kind", "swf", "abc_blocks", "classes", "interfaces", "warnings"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "type": "string", "const": "1" },
+    "source_kind": { "type": "string", "enum": ["direct_abc"] },
+    "swf": {
+      "type": "object",
+      "required": ["signature", "version", "compression", "declared_length", "actual_input_length", "decompressed_body_length", "frame_rate", "frame_count", "frame_size", "tag_count", "tag_stream_offset"],
+      "additionalProperties": false,
+      "properties": {
+        "signature": { "type": "string", "enum": ["FWS", "CWS"] },
+        "version": { "type": "integer", "minimum": 0 },
+        "compression": { "type": "string", "enum": ["none", "zlib"] },
+        "declared_length": { "type": "integer", "minimum": 0 },
+        "actual_input_length": { "type": "integer", "minimum": 0 },
+        "decompressed_body_length": { "type": "integer", "minimum": 0 },
+        "frame_rate_raw": { "type": "integer", "minimum": 0 },
+        "frame_rate": { "type": "number" },
+        "frame_count": { "type": "integer", "minimum": 0 },
+        "frame_size": {
+          "type": "object",
+          "required": ["xmin", "xmax", "ymin", "ymax"],
+          "additionalProperties": false,
+          "properties": {
+            "xmin": { "type": "integer" },
+            "xmax": { "type": "integer" },
+            "ymin": { "type": "integer" },
+            "ymax": { "type": "integer" }
+          }
+        },
+        "tag_count": { "type": "integer", "minimum": 0 },
+        "tag_stream_offset": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "abc_blocks": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["block_index", "tag_code", "tag_index", "tag_header_offset", "tag_payload_offset", "flags", "name", "abc_byte_length", "abc_sha256", "minor_version", "major_version"],
+        "additionalProperties": false,
+        "properties": {
+          "block_index": { "type": "integer", "minimum": 0 },
+          "tag_code": { "type": "integer", "enum": [72, 82] },
+          "tag_index": { "type": "integer", "minimum": 0 },
+          "tag_header_offset": { "type": "integer", "minimum": 0 },
+          "tag_payload_offset": { "type": "integer", "minimum": 0 },
+          "flags": { "type": "integer", "minimum": 0 },
+          "name": { "type": "string" },
+          "abc_byte_length": { "type": "integer", "minimum": 1 },
+          "abc_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+          "minor_version": { "type": "integer", "minimum": 0 },
+          "major_version": { "type": "integer", "enum": [46, 47] }
+        }
+      }
+    },
+    "classes": { "type": "array", "items": { "$ref": "#/definitions/class" } },
+    "interfaces": { "type": "array", "items": { "type": "string" } },
+    "warnings": { "type": "array", "items": { "type": "string" } }
+  },
+  "definitions": {
+    "class": {
+      "type": "object",
+      "required": ["qname", "super_qname", "interfaces", "instance_flags", "protected_namespace", "instance_initializer", "class_initializer", "abc_block_index", "class_index", "fields", "u32_count", "atom_count", "double_count", "u32_start", "atom_start", "double_start", "instance_size", "instance_size_hex", "size_confidence", "warnings"],
+      "additionalProperties": false,
+      "properties": {
+        "qname": { "type": "string", "minLength": 1 },
+        "super_qname": { "type": ["string", "null"] },
+        "interfaces": { "type": "array", "items": { "type": "string" } },
+        "instance_flags": { "type": "integer", "minimum": 0 },
+        "protected_namespace": { "type": ["string", "null"] },
+        "instance_initializer": { "type": "integer", "minimum": 0 },
+        "class_initializer": { "type": "integer", "minimum": 0 },
+        "abc_block_index": { "type": "integer", "minimum": 0 },
+        "class_index": { "type": "integer", "minimum": 0 },
+        "fields": { "type": "array", "items": { "$ref": "#/definitions/field" } },
+        "u32_count": { "type": "integer", "minimum": 0 },
+        "atom_count": { "type": "integer", "minimum": 0 },
+        "double_count": { "type": "integer", "minimum": 0 },
+        "u32_start": { "$ref": "#/definitions/hex" },
+        "atom_start": { "$ref": "#/definitions/hex" },
+        "double_start": { "$ref": "#/definitions/hex" },
+        "instance_size": { "type": "integer", "minimum": 0 },
+        "instance_size_hex": { "$ref": "#/definitions/hex" },
+        "size_confidence": { "type": "string", "enum": ["computed", "reference_only", "unresolved"] },
+        "warnings": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "field": {
+      "type": "object",
+      "required": ["name", "qname", "declared_type", "trait_index", "abc_slot_id", "pool_kind", "pool_index", "byte_offset", "byte_offset_hex", "byte_offset_category", "trait_kind", "abc_block_index", "class_index"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "qname": { "type": "string", "minLength": 1 },
+        "declared_type": { "type": "string", "minLength": 1 },
+        "trait_index": { "type": "integer", "minimum": 0 },
+        "abc_slot_id": { "type": "integer", "minimum": 1 },
+        "pool_kind": { "type": "string", "enum": ["u32", "atom", "double"] },
+        "pool_index": { "type": "integer", "minimum": 0 },
+        "byte_offset": { "type": "integer", "minimum": 0 },
+        "byte_offset_hex": { "$ref": "#/definitions/hex" },
+        "byte_offset_category": { "type": "string" },
+        "trait_kind": { "type": "string", "enum": ["slot", "const", "other"] },
+        "abc_block_index": { "type": "integer", "minimum": 0 },
+        "class_index": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "hex": { "type": "string", "pattern": "^0x[0-9A-F]+$" }
+  }
+}

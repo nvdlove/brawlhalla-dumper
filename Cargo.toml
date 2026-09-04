@@ -1,0 +1,36 @@
+[package]
+name = "brawlhalla-dumper"
+version = "0.1.0"
+edition = "2021"
+description = "Standalone static Brawlhalla dumper â€” AS3/SWF/ABC analysis without Stratum"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+regex = "1"
+clap = { version = "4", features = ["derive"] }
+sha2 = "0.10"
+thiserror = "2"
+flate2 = "1"
+jsonschema = "0.18"
+
+# Phase 3B: thin read-only Windows API layer (process/module enumeration,
+# process identity, ReadProcessMemory, VirtualQueryEx). Windows-only.
+[target.'cfg(windows)'.dependencies]
+eframe = { version = "0.33.3", default-features = false, features = ["default_fonts", "glow"] }
+windows-sys = { version = "0.59", features = [
+    "Win32_Foundation",
+    "Win32_System_Threading",
+    "Win32_System_Diagnostics_ToolHelp",
+    "Win32_System_Diagnostics_Debug",
+    "Win32_System_Memory",
+    "Win32_System_SystemInformation",
+    "Win32_System_LibraryLoader",
+    "Win32_UI_WindowsAndMessaging",
+    "Win32_UI_HiDpi",
+    "Win32_Graphics_Gdi",
+] }
+
+[profile.release]
+opt-level = 3
+strip = "symbols"

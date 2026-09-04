@@ -1,0 +1,328 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Phase 3C.2 runtime class catalog",
+  "description": "Runtime class metadata produced by direct traversal of a validated current-build MultinameTraitsHashtable. Current Traits base/pool/itraits/instance-size fields are explicit; TraitsBindings is exposed only when the weak reference and owner back-reference validate, and slot_count is then read from the pinned current-build TraitsBindings layout. Historical kind remains a compatibility placeholder.",
+  "type": "object",
+  "required": [
+    "gated",
+    "table_address",
+    "gate_reason",
+    "gates",
+    "quads_scanned",
+    "occupied",
+    "empty",
+    "invalid",
+    "class_count",
+    "classes",
+    "quad_audit",
+    "wanted"
+  ],
+  "properties": {
+    "gated": {
+      "type": "boolean"
+    },
+    "table_address": {
+      "type": "string",
+      "pattern": "^0x[0-9a-fA-F]+$"
+    },
+    "gate_reason": {
+      "type": "string"
+    },
+    "gates": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "passed",
+          "detail"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "passed": {
+            "type": "boolean"
+          },
+          "detail": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "quads_scanned": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "occupied": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "empty": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "invalid": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "class_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "classes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "qname",
+          "traits_address",
+          "class_closure_address",
+          "vtable_address",
+          "base_traits_address",
+          "kind",
+          "slot_count",
+          "status",
+          "checks"
+        ],
+        "properties": {
+          "qname": {
+            "type": "object",
+            "required": [
+              "local_name",
+              "namespace",
+              "qualified"
+            ],
+            "properties": {
+              "local_name": {
+                "type": "string"
+              },
+              "namespace": {
+                "type": "string"
+              },
+              "qualified": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          },
+          "traits_address": {
+            "type": "string",
+            "pattern": "^0x[0-9a-fA-F]+$"
+          },
+          "class_closure_address": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^0x[0-9a-fA-F]+$"
+          },
+          "vtable_address": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^0x[0-9a-fA-F]+$"
+          },
+          "base_traits_address": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^0x[0-9a-fA-F]+$"
+          },
+          "kind": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "slot_count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "validated",
+              "high_confidence",
+              "candidate",
+              "unresolved"
+            ]
+          },
+          "checks": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "name",
+                "passed",
+                "detail"
+              ],
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "passed": {
+                  "type": "boolean"
+                },
+                "detail": {
+                  "type": "string"
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "pool_address": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^0x[0-9a-fA-F]+$"
+          },
+          "instance_traits_address": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^0x[0-9a-fA-F]+$"
+          },
+          "traits_bindings_address": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^0x[0-9a-fA-F]+$"
+          },
+          "instance_size": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "instance_size_hex": {
+            "type": "string",
+            "pattern": "^0x[0-9a-fA-F]+$"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "quad_audit": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "index",
+          "quad_address",
+          "name_address",
+          "name",
+          "namespace_address",
+          "namespace_uri",
+          "traits_address",
+          "traits_name",
+          "name_matches_traits",
+          "status",
+          "checks"
+        ],
+        "properties": {
+          "index": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "quad_address": {
+            "type": "string",
+            "pattern": "^0x[0-9a-fA-F]+$"
+          },
+          "name_address": {
+            "type": "string",
+            "pattern": "^0x[0-9a-fA-F]+$"
+          },
+          "name": {
+            "type": "string"
+          },
+          "namespace_address": {
+            "type": "string",
+            "pattern": "^0x[0-9a-fA-F]+$"
+          },
+          "namespace_uri": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "traits_address": {
+            "type": "string",
+            "pattern": "^0x[0-9a-fA-F]+$"
+          },
+          "traits_name": {
+            "type": "string"
+          },
+          "name_matches_traits": {
+            "type": "boolean"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "empty",
+              "validated",
+              "candidate",
+              "rejected",
+              "invalid_name",
+              "invalid_traits"
+            ]
+          },
+          "checks": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "name",
+                "passed",
+                "detail"
+              ],
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "passed": {
+                  "type": "boolean"
+                },
+                "detail": {
+                  "type": "string"
+                }
+              },
+              "additionalProperties": false
+            }
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "wanted": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "resolved",
+          "traits_address"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "resolved": {
+            "type": "boolean"
+          },
+          "traits_address": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^0x[0-9a-fA-F]+$"
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

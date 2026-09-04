@@ -1,0 +1,19 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "type":"object",
+  "additionalProperties":true,
+  "required":["schema_version","kind","status","read_only","epoch_local_addresses_included","build","animation","validation"],
+  "properties":{
+    "schema_version":{"const":"1"},
+    "kind":{"const":"phase7d_animation_state_snapshot"},
+    "status":{"const":"pass"},
+    "read_only":{"const":true},
+    "epoch_local_addresses_included":{"const":false},
+    "build":{"type":"object","required":["air_sha256"],"properties":{"air_sha256":{"type":"string","pattern":"^[0-9a-fA-F]{64}$"}}},
+    "animation":{"type":"object","required":["current_sequence","frame_index","fractional_frame","state_mask","state_mask_hex","request_mode"],"properties":{
+      "current_sequence":{"type":"object","required":["name","total_frames"],"properties":{"name":{"type":"string","minLength":1},"total_frames":{"type":"integer","minimum":1}}},
+      "frame_index":{"type":"integer","minimum":0},"fractional_frame":{"type":"number","minimum":0},"state_mask":{"type":"integer","minimum":0},"state_mask_hex":{"type":"string","pattern":"^0x[0-9A-F]{8}$"},"request_mode":{"type":"integer","minimum":0}
+    }},
+    "validation":{"type":"object","required":["entity","graphics_wrapper","animation_state_machine","chain"]}
+  }
+}

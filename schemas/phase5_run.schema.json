@@ -1,0 +1,131 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Phase 5 Self-Healing Runtime Dump Result",
+  "type": "object",
+  "required": [
+    "schema_version", "kind", "status", "verdict", "discovery_mode",
+    "elapsed_ms", "read_only", "publication", "artifact_inventory",
+    "fast_path", "cache", "build", "acceptance"
+  ],
+  "properties": {
+    "schema_version": {"const": "1"},
+    "kind": {"const": "phase5_self_healing_runtime_dump"},
+    "status": {"enum": ["pass", "waiting_for_active_gameplay"]},
+    "verdict": {"enum": ["PASS", "WAITING"]},
+    "discovery_mode": {"enum": ["fast_reuse", "full_rediscovery"]},
+    "elapsed_ms": {"type": "integer", "minimum": 0},
+    "read_only": {"const": true},
+    "publication": {
+      "type": "object",
+      "required": ["state", "manifest", "table"],
+      "properties": {
+        "state": {"enum": ["published", "blocked_inactive_gameplay"]},
+        "manifest": {"type": "boolean"},
+        "table": {"type": "boolean"}
+      },
+      "additionalProperties": true
+    },
+    "artifact_inventory": {
+      "type": "object",
+      "required": ["fingerprint", "runtime_classes", "gameplay_abc", "abc_analysis", "bridge", "instances", "snapshot", "manifest", "table", "cache_state"],
+      "properties": {
+        "fingerprint": {"type": "boolean"},
+        "runtime_classes": {"type": "boolean"},
+        "gameplay_abc": {"type": "boolean"},
+        "abc_analysis": {"type": "boolean"},
+        "bridge": {"type": "boolean"},
+        "instances": {"type": "boolean"},
+        "snapshot": {"type": "boolean"},
+        "manifest": {"type": "boolean"},
+        "table": {"type": "boolean"},
+        "cache_state": {"type": "boolean"}
+      },
+      "additionalProperties": false
+    },
+    "fast_path": {
+      "type": "object",
+      "required": ["attempted", "used", "fallback", "reason"],
+      "properties": {
+        "attempted": {"type": "boolean"},
+        "used": {"type": "boolean"},
+        "fallback": {"type": "boolean"},
+        "reason": {"type": "string", "minLength": 1}
+      },
+      "additionalProperties": true
+    },
+    "cache": {
+      "type": "object",
+      "required": ["valid", "reason", "state"],
+      "properties": {
+        "valid": {"type": "boolean"},
+        "reason": {"type": "string", "minLength": 1},
+        "state": {"type": ["string", "object"]}
+      },
+      "additionalProperties": true
+    },
+    "build": {
+      "type": "object",
+      "required": ["anchor_profile_status", "build_drift_detected", "exe_sha256", "air_sha256"],
+      "properties": {
+        "anchor_profile_status": {"const": "exact_known_build"},
+        "build_drift_detected": {"const": false},
+        "exe_sha256": {"type": "string", "pattern": "^[0-9a-fA-F]{64}$"},
+        "air_sha256": {"type": "string", "pattern": "^[0-9a-fA-F]{64}$"},
+        "gameplay_abc_sha256": {"type": "string", "pattern": "^[0-9a-fA-F]{64}$"}
+      },
+      "additionalProperties": true
+    },
+    "acceptance": {
+      "type": "object",
+      "required": ["runtime_class_count", "semantic_bridge_mappings", "snapshot_status"],
+      "properties": {
+        "runtime_class_count": {"type": "integer", "minimum": 1},
+        "semantic_bridge_mappings": {"type": "integer", "minimum": 1},
+        "snapshot_status": {"type": "string", "minLength": 1},
+        "semantic_symbol_count": {"type": "integer", "minimum": 1},
+        "manifest_generated": {"type": "boolean"},
+        "table_generated": {"type": "boolean"}
+      },
+      "additionalProperties": true
+    }
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"verdict": {"const": "PASS"}}},
+      "then": {
+        "properties": {
+          "status": {"const": "pass"},
+          "publication": {
+            "properties": {
+              "state": {"const": "published"},
+              "manifest": {"const": true},
+              "table": {"const": true}
+            }
+          },
+          "artifact_inventory": {
+            "properties": {
+              "manifest": {"const": true},
+              "table": {"const": true}
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {"properties": {"verdict": {"const": "WAITING"}}},
+      "then": {
+        "properties": {
+          "status": {"const": "waiting_for_active_gameplay"},
+          "publication": {
+            "properties": {
+              "state": {"const": "blocked_inactive_gameplay"},
+              "manifest": {"const": false},
+              "table": {"const": false}
+            }
+          }
+        }
+      }
+    }
+  ],
+  "additionalProperties": true
+}

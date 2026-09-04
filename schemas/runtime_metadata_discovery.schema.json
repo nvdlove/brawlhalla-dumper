@@ -1,0 +1,273 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Phase 3C.2 AVM runtime metadata discovery",
+  "description": "Relationship-driven discovery of the runtime metadata graph (active pool, AbcEnv, Domain/DomainEnv, namespace set, code context) starting from the validated P/T/C/S roots. Unresolved steps are reported explicitly, never guessed.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "air_sha256",
+    "process_epoch",
+    "roots",
+    "pool",
+    "discovery",
+    "class_walk_gate",
+    "warnings"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1"
+    },
+    "air_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-fA-F]{64}$"
+    },
+    "process_epoch": {
+      "type": "object",
+      "required": [
+        "pid",
+        "start_time"
+      ],
+      "properties": {
+        "pid": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "start_time": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "roots": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "address"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "enum": [
+              "P",
+              "T",
+              "C",
+              "S"
+            ]
+          },
+          "address": {
+            "type": "string",
+            "pattern": "^0x[0-9a-fA-F]{16}$"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "pool": {
+      "type": "object",
+      "required": [
+        "pool_candidate_q",
+        "pool_candidate_q2",
+        "routes_agree",
+        "pool_validated",
+        "checks"
+      ],
+      "properties": {
+        "pool_candidate_q": {
+          "type": "string",
+          "pattern": "^0x[0-9a-fA-F]+$"
+        },
+        "pool_candidate_q2": {
+          "type": "string",
+          "pattern": "^0x[0-9a-fA-F]+$"
+        },
+        "routes_agree": {
+          "type": "boolean"
+        },
+        "pool_validated": {
+          "type": "boolean"
+        },
+        "named_traits": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "table_address": {
+              "type": "string",
+              "pattern": "^0x[0-9a-fA-F]+$"
+            },
+            "size": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "capacity": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "entries_buffer": {
+              "type": "string",
+              "pattern": "^0x[0-9a-fA-F]+$"
+            },
+            "buckets_base": {
+              "type": "string",
+              "pattern": "^0x[0-9a-fA-F]+$"
+            }
+          },
+          "required": [
+            "table_address",
+            "size",
+            "capacity",
+            "entries_buffer",
+            "buckets_base"
+          ],
+          "additionalProperties": false
+        },
+        "checks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "name",
+              "passed",
+              "detail"
+            ],
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "passed": {
+                "type": "boolean"
+              },
+              "detail": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "named_traits_address": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^0x[0-9a-fA-F]+$"
+        }
+      },
+      "additionalProperties": false,
+      "anyOf": [
+        {
+          "required": [
+            "named_traits"
+          ]
+        },
+        {
+          "required": [
+            "named_traits_address"
+          ]
+        }
+      ]
+    },
+    "discovery": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "status",
+          "address",
+          "detail",
+          "checks"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "enum": [
+              "abcenv",
+              "domain",
+              "namespace_set",
+              "codecontext",
+              "scriptplayer_vtable"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "validated",
+              "candidate",
+              "unresolved",
+              "not_reachable"
+            ]
+          },
+          "address": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^0x[0-9a-fA-F]+$"
+          },
+          "detail": {
+            "type": "string"
+          },
+          "checks": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "name",
+                "passed",
+                "detail"
+              ],
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "passed": {
+                  "type": "boolean"
+                },
+                "detail": {
+                  "type": "string"
+                }
+              },
+              "additionalProperties": false
+            }
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "class_walk_gate": {
+      "type": "object",
+      "required": [
+        "pool_validated",
+        "named_traits_validated",
+        "string_layout_pinned",
+        "traits_qname_anchor_usable"
+      ],
+      "properties": {
+        "pool_validated": {
+          "type": "boolean"
+        },
+        "named_traits_validated": {
+          "type": "boolean"
+        },
+        "string_layout_pinned": {
+          "type": "boolean"
+        },
+        "traits_qname_anchor_usable": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false
+    },
+    "warnings": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "additionalProperties": false
+}

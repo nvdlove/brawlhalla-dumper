@@ -1,0 +1,148 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "runtime_fingerprint",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "captured_at_utc",
+    "process",
+    "air",
+    "other_modules",
+    "anchor_profile",
+    "anchor_profile_status",
+    "read_budget"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "type": "string", "const": "1" },
+    "captured_at_utc": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+    },
+    "process": {
+      "type": "object",
+      "required": [
+        "pid",
+        "start_time",
+        "architecture",
+        "machine_raw",
+        "native_machine_raw",
+        "pointer_width",
+        "executable_path",
+        "executable_basename",
+        "file_size",
+        "exe_sha256",
+        "pe_machine",
+        "pe_timestamp",
+        "size_of_image",
+        "file_version",
+        "loaded_pe_validation"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "pid": { "type": "integer", "minimum": 0 },
+        "start_time": { "type": "string" },
+        "architecture": { "type": "string", "enum": ["x86_64", "x86", "arm64"] },
+        "machine_raw": { "type": "integer", "minimum": 0 },
+        "native_machine_raw": { "type": "integer", "minimum": 0 },
+        "pointer_width": { "type": "integer", "minimum": 0 },
+        "executable_path": { "type": "string" },
+        "executable_basename": { "type": "string" },
+        "file_size": { "type": "integer", "minimum": 0 },
+        "exe_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "pe_machine": { "type": "integer", "minimum": 0 },
+        "pe_timestamp": { "type": "integer", "minimum": 0 },
+        "size_of_image": { "type": "integer", "minimum": 0 },
+        "file_version": { "type": "string" },
+        "loaded_pe_validation": {
+          "type": "object",
+          "required": [
+            "mz_ok",
+            "pe_ok",
+            "machine_match",
+            "size_of_image_match",
+            "timestamp_match",
+            "discrepancies"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "mz_ok": { "type": "boolean" },
+            "pe_ok": { "type": "boolean" },
+            "machine_match": { "type": "boolean" },
+            "size_of_image_match": { "type": "boolean" },
+            "timestamp_match": { "type": "boolean" },
+            "discrepancies": { "type": "array", "items": { "type": "string" } }
+          }
+        }
+      }
+    },
+    "air": {
+      "type": "object",
+      "required": [
+        "module_name",
+        "module_path",
+        "module_base",
+        "module_size",
+        "toolhelp_module_size",
+        "file_size",
+        "sha256",
+        "pe_machine",
+        "pe_timestamp",
+        "size_of_image",
+        "file_version",
+        "size_cross_check"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "module_name": { "type": "string" },
+        "module_path": { "type": "string" },
+        "module_base": { "type": "string", "pattern": "^0x[0-9A-Fa-f]{16}$" },
+        "module_size": { "type": "integer", "minimum": 0 },
+        "toolhelp_module_size": { "type": "integer", "minimum": 0 },
+        "file_size": { "type": "integer", "minimum": 0 },
+        "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "pe_machine": { "type": "integer", "minimum": 0 },
+        "pe_timestamp": { "type": "integer", "minimum": 0 },
+        "size_of_image": { "type": "integer", "minimum": 0 },
+        "file_version": { "type": "string" },
+        "size_cross_check": {
+          "type": "object",
+          "required": ["toolhelp_module_size", "pe_size_of_image", "match"],
+          "additionalProperties": false,
+          "properties": {
+            "toolhelp_module_size": { "type": "integer", "minimum": 0 },
+            "pe_size_of_image": { "type": "integer", "minimum": 0 },
+            "match": { "type": "boolean" }
+          }
+        }
+      }
+    },
+    "other_modules": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "base", "size"],
+        "additionalProperties": false,
+        "properties": {
+          "name": { "type": "string" },
+          "base": { "type": "string", "pattern": "^0x[0-9A-Fa-f]{16}$" },
+          "size": { "type": "integer", "minimum": 0 }
+        }
+      }
+    },
+    "anchor_profile": { "type": "string", "minLength": 1 },
+    "anchor_profile_status": {
+      "type": "string",
+      "enum": ["exact_known_build", "compatible_candidate", "unknown_build", "mismatched_build"]
+    },
+    "read_budget": {
+      "type": "object",
+      "required": ["limit_bytes", "actual_bytes_read"],
+      "additionalProperties": false,
+      "properties": {
+        "limit_bytes": { "type": "integer", "minimum": 0 },
+        "actual_bytes_read": { "type": "integer", "minimum": 0 }
+      }
+    }
+  }
+}

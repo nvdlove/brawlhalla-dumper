@@ -1,0 +1,60 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "static_verification",
+  "description": "Genuine AS3-versus-ABC per-class/per-field verification with typed statuses and diffs.",
+  "type": "object",
+  "required": ["schema_version", "as3_source", "abc_source", "class_results", "summary", "warnings"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "type": "string", "const": "1" },
+    "as3_source": { "type": "string" },
+    "abc_source": { "type": "string" },
+    "class_results": { "type": "array", "items": { "$ref": "#/definitions/class_result" } },
+    "summary": {
+      "type": "object",
+      "required": ["total_classes", "exact_matches", "structural_matches", "field_order_mismatches", "mismatches", "missing_from_as3", "missing_from_abc"],
+      "additionalProperties": false,
+      "properties": {
+        "total_classes": { "type": "integer", "minimum": 0 },
+        "exact_matches": { "type": "integer", "minimum": 0 },
+        "structural_matches": { "type": "integer", "minimum": 0 },
+        "field_order_mismatches": { "type": "integer", "minimum": 0 },
+        "mismatches": { "type": "integer", "minimum": 0 },
+        "missing_from_as3": { "type": "integer", "minimum": 0 },
+        "missing_from_abc": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "warnings": { "type": "array", "items": { "type": "string" } }
+  },
+  "definitions": {
+    "class_result": {
+      "type": "object",
+      "required": ["qname", "status", "as3_fields", "abc_fields", "as3_instance_size", "abc_instance_size", "super_match", "interface_match", "pool_diffs", "field_diffs", "notes"],
+      "additionalProperties": false,
+      "properties": {
+        "qname": { "type": "string", "minLength": 1 },
+        "status": { "type": "string", "enum": ["exact_match", "structural_match", "semantic_name_mismatch", "declared_type_mismatch", "interface_mismatch", "field_order_mismatch", "layout_mismatch", "missing_from_as3", "missing_from_abc", "unresolved"] },
+        "as3_fields": { "type": "integer", "minimum": 0 },
+        "abc_fields": { "type": "integer", "minimum": 0 },
+        "as3_instance_size": { "type": ["string", "null"], "pattern": "^0x[0-9A-F]+$" },
+        "abc_instance_size": { "type": ["string", "null"], "pattern": "^0x[0-9A-F]+$" },
+        "super_match": { "type": "boolean" },
+        "interface_match": { "type": "boolean" },
+        "pool_diffs": { "type": "array", "items": { "type": "string" } },
+        "field_diffs": { "type": "array", "items": { "$ref": "#/definitions/field_diff" } },
+        "notes": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "field_diff": {
+      "type": "object",
+      "required": ["field", "kind", "as3_value", "abc_value"],
+      "additionalProperties": false,
+      "properties": {
+        "field": { "type": "string" },
+        "kind": { "type": "string", "enum": ["name_mismatch", "declared_type_mismatch", "interface_mismatch", "pool_kind_mismatch", "pool_index_mismatch", "byte_offset_mismatch", "missing_from_as3", "missing_from_abc"] },
+        "as3_value": { "type": ["string", "null"] },
+        "abc_value": { "type": ["string", "null"] }
+      }
+    }
+  }
+}
