@@ -1,10 +1,11 @@
 # Brawlhalla Dumper
 
-Read-only Brawlhalla static/runtime dumper for the pinned current Adobe AIR build.
+A read-only Brawlhalla reverse-engineering toolkit for deterministic SWF/ABC analysis, Adobe AIR/Tamarin runtime discovery, validated gameplay-state extraction, and generation of a self-healing semantic Cheat Engine viewer.
 
-The project combines deterministic SWF/ABC parsing, Tamarin runtime metadata discovery, live gameplay-state validation, and generation of a self-healing **read-only** Cheat Engine dashboard/semantic manifest.
+> **Designed for offline/training/research use.**  
+> This project does not implement process-memory writes, injection, hooks, packet manipulation, anti-cheat bypasses, ban evasion, ranked automation, or online cheat functionality.
 
-> **Scope:** offline/training/research use. The project intentionally does not provide process-memory writes, injection, hooks, packet manipulation, anti-cheat bypasses, ban evasion, ranked automation, or online cheat support.
+---
 
 ## Current status
 
@@ -22,6 +23,38 @@ The current pinned build is fully validated for the modeled offline gameplay sna
 - Passive live soak: **100 / 100 samples, 0 failed checks**
 - Generated Cheat Engine table: **read-only; no write/freeze/AutoAssembler path**
 
+---
+
+## Why this project is different
+
+Most game-memory tooling relies heavily on static offsets that can become stale after updates.
+
+This project instead attempts to rediscover and validate runtime semantics from the current process:
+
+```text
+Brawlhalla.exe
+    ↓
+Adobe AIR fingerprint
+    ↓
+Tamarin runtime metadata
+    ↓
+Traits / class discovery
+    ↓
+live instance reacquisition
+    ↓
+validated gameplay semantics
+    ↓
+semantic manifest
+    ↓
+read-only Cheat Engine viewer
+```
+
+The runtime pipeline is fail-closed.
+
+If the expected build identity, runtime relationships, object identities, or semantic invariants cannot be proven, the corresponding data is rejected instead of guessed.
+
+---
+
 ## What it recovers
 
 The current read-only runtime pipeline validates and exposes:
@@ -38,11 +71,28 @@ The current read-only runtime pipeline validates and exposes:
 - active-power timing
 - collision geometry and world-space collision geometry
 - source/target propagation and facing semantics
-- current-cast hit parameters, damage/impulse/stun/cooldown fields
+- current-cast hit parameters
+- damage / impulse / stun / cooldown fields
 - InputController state
-- standard keyboard `_ -t3B` identity, raw down mask (`E50`) and action mask (`Q4u`)
+- standard keyboard `_ -t3B` identity
+- raw keyboard down mask (`E50`)
+- action mask (`Q4u`)
 
-The generated CE dashboard is a viewer over authenticated runtime semantics; it does not mutate game memory.
+The generated CE dashboard is a viewer over authenticated runtime semantics and does not mutate game memory.
+
+---
+
+## Requirements
+
+- Windows 10/11 x64
+- Rust stable toolchain
+- A supported Brawlhalla / Adobe AIR build
+- Brawlhalla running locally for live-runtime commands
+- Cheat Engine only if you want to open the generated read-only `.ct` viewer
+
+Static SWF/ABC analysis does not require the game to be running.
+
+---
 
 ## Quick start
 
@@ -52,11 +102,13 @@ The generated CE dashboard is a viewer over authenticated runtime semantics; it 
 cargo build
 ```
 
-### Static analysis
+### Static SWF analysis
 
 ```powershell
 cargo run -- analyze-swf --input <game-or-test-swf> --out output/abc_dump.json
 ```
+
+### Static AS3 analysis
 
 ```powershell
 cargo run -- analyze-as3 --input <decompiled-as3-directory> --out output/as3_dump.json
@@ -70,7 +122,9 @@ cargo run -- live fingerprint --out output/live/runtime_fingerprint.json --modul
 
 ### Build a validated gameplay snapshot
 
-The live pipeline is build-scoped and fail-closed. Runtime roots/classes must first be authenticated for the current process epoch.
+The live pipeline is build-scoped and fail-closed.
+
+Runtime roots and classes must first be authenticated for the current process epoch.
 
 A complete current-epoch workflow is available through `ce-rebind`:
 
@@ -80,15 +134,17 @@ cargo run -- ce-rebind --out-dir output/ce/current --pool-index 646 --max-scan-m
 
 A successful run performs the full chain:
 
-1. process/AIR fingerprint
+1. process / AIR fingerprint
 2. runtime class walk
 3. gameplay ABC extraction
 4. ABC analysis
 5. semantic bridge
-6. live instance/root reacquisition
+6. live instance / root reacquisition
 7. gameplay snapshot
 8. CE semantic manifest generation
 9. read-only CE table generation
+
+---
 
 ## Generated files
 
@@ -107,38 +163,156 @@ table.ct
 rebind_run.json
 ```
 
-Generated output is intentionally ignored by Git and should not be committed to the public source repository.
+Generated runtime output is intentionally ignored by Git and should not be committed to the public source repository.
+
+---
 
 ## Safety / trust model
 
 The live backend is deliberately read-only and fail-closed.
 
-It uses process-query/read operations and runtime validation rather than hard-trusting stale pointers. Important runtime objects are authenticated through combinations of:
+It uses process-query/read operations and runtime validation instead of blindly trusting stale pointers or hardcoded addresses.
+
+Important runtime objects are authenticated through combinations of:
 
 - exact pinned AIR fingerprint
 - current native ScriptObject identity
 - runtime Traits identity
 - instance-size checks
-- exact ownership/back-reference checks
-- Tamarin vector/Array identities
+- exact ownership / back-reference checks
+- Tamarin Vector / Array identities
 - smash-cookie validation
-- bounded pointer/range validation
+- bounded pointer and memory-range validation
 - current-process epoch reacquisition
+- semantic consistency checks across related objects
 
-If the build or required runtime evidence does not match, the relevant semantic path is rejected instead of guessed.
+If the build or required runtime evidence does not match, the relevant semantic path is rejected rather than guessed.
+
+---
+
+## Self-healing runtime design
+
+The generated CE viewer is backed by a semantic manifest rather than a simple list of raw addresses.
+
+The self-healing workflow is designed to reacquire current runtime state after pointer or process changes:
+
+```text
+process restart / epoch change
+        ↓
+fingerprint current build
+        ↓
+rediscover runtime metadata
+        ↓
+rebuild semantic bridge
+        ↓
+reacquire live roots
+        ↓
+validate gameplay snapshot
+        ↓
+regenerate semantic manifest
+        ↓
+regenerate read-only CE table
+```
+
+This reduces reliance on long-lived stale pointers and makes runtime failures explicit.
+
+---
+
+## Semantic coverage
+
+The current manifest contains **112 first-class semantic symbols** across multiple gameplay groups, including:
+
+- local player
+- movement
+- status
+- match context
+- action state
+- recovery / move lock
+- active Power
+- timing
+- collision
+- world geometry
+- source / target propagation
+- hit parameters
+- input state
+
+### Hit parameters
+
+The current build exports **19 first-class Hit semantics**, including:
+
+- base damage
+- variable impulse
+- fixed impulse
+- impulse offsets
+- fire impulse
+- fixed stun
+- minimum impulse
+- minimum time between hits
+- on-hit cooldown
+- cast impulse
+- zero-damage behavior
+- damage-everyone behavior
+- optional post-hit multipliers
+
+Optional AS3-authored `NaN` values are treated as unset rather than automatically invalid.
+
+### Input state
+
+The current build exports **12 first-class Input semantics**.
+
+The input pipeline includes authenticated handling for:
+
+- InputController
+- active input device
+- committed input masks
+- cooked gameplay masks
+- standard keyboard object
+- raw keyboard wrapper
+- gamepad wrapper
+- keyboard down mask
+- action-this-frame mask
+- direction / action timing fields
+
+Passive input-state validation is complete for the pinned build.
+
+Physical keyboard-transition witnessing is treated separately from passive runtime validation.
+
+---
+
+## Current limitations
+
+- Live validation is currently pinned to a known Adobe AIR build.
+- Runtime semantics may require rediscovery after a game or AIR update.
+- The project does not claim compatibility with every historical or future Brawlhalla build.
+- Some runtime states require those gameplay conditions to be active before they can be witnessed.
+- Physical keyboard-transition validation is separate from passive input-state validation.
+- Generated runtime artifacts are intentionally excluded from the public repository.
+- The project does not provide online/ranked cheat functionality.
+
+---
 
 ## Explicitly not included
 
 This repository does **not** implement:
 
 - `WriteProcessMemory`-style game mutation
-- DLL injection or hooks
+- DLL injection
+- hooks
+- debugger-based game mutation
 - AutoAssembler cheats
-- packet interception/modification
-- online/ranked offsets intended for cheating
+- frozen values
+- packet interception
+- packet modification
+- packet replay
+- ranked/online cheating offsets
 - botting or ranked automation
 - anti-cheat bypasses
-- HWID/IP ban evasion or spoofing
+- detection bypasses
+- HWID/IP ban evasion
+- spoofing for ban evasion
+- credential or account manipulation
+
+---
 
 ## Build and test
 
@@ -150,7 +324,18 @@ cargo clippy --all-targets -- -D warnings
 cargo build
 ```
 
-Current validated result: **453 / 453 tests passing**.
+Current validated result:
+
+```text
+Rust tests:               369 / 369 PASS
+Schema/integration tests:  84 / 84 PASS
+Combined:                 453 / 453 PASS
+Clippy strict:            PASS
+ce-rebind:                  9 / 9 PASS
+Passive live soak:        100 / 100 PASS
+```
+
+---
 
 ## Architecture
 
@@ -158,11 +343,13 @@ Current validated result: **453 / 453 tests passing**.
 src/
 ├── main.rs
 ├── cli.rs
-├── ce_manifest.rs          semantic-manifest + read-only CE generation
+├── ce_manifest.rs          semantic manifest + read-only CE generation
 ├── ce_rebind.rs            full current-epoch rebuild pipeline
+├── offset_dump.rs
 ├── live/
-│   ├── memory.rs           bounded read-only process memory backend
+│   ├── memory.rs           bounded read-only process-memory backend
 │   ├── fingerprint.rs      process / AIR build identity
+│   ├── anchor_validation.rs
 │   └── runtime/
 │       ├── pool.rs
 │       ├── mnht.rs
@@ -179,15 +366,100 @@ src/
 │       └── input_fields.rs
 └── static_analysis/
     ├── swf/
-    └── abc/
+    ├── abc/
+    └── semantic_bridge.rs
 ```
+
+---
 
 ## Phase documentation
 
-Detailed evidence and design notes live under `docs/`.
+Detailed architecture notes, validation evidence, design decisions, and closure verdicts live under `docs/`.
 
-The latest runtime milestones cover the Phase 3 runtime bridge and Phase 4 gameplay semantics, including movement, status, action/recovery, active Power timing, collision geometry, world geometry, propagation, hit parameters, and input-state validation.
+The repository documents the progression from:
+
+- static SWF/ABC parsing
+- deterministic AS3 analysis
+- Adobe AIR/Tamarin runtime discovery
+- runtime class catalog reconstruction
+- class → Traits → live-instance bridging
+- local Entity / GameType / CameraController recovery
+- gameplay semantic reconstruction
+- movement / status / action / recovery semantics
+- active Power identity and timing
+- collision and world geometry
+- source / target propagation
+- hit-parameter recovery
+- input-state validation
+- self-healing CE generation
+- runtime epoch reacquisition
+- durable semantic rediscovery
+- semantic confidence / provenance
+- PowerType knowledge recovery
+- animation / action-state reconstruction
+- broader offline gameplay corpus mapping
+
+Each phase is documented separately so claims can be traced back to the evidence and validation rules used to establish them.
+
+---
+
+## Validation philosophy
+
+The project tries to distinguish between:
+
+- **observed**
+- **validated**
+- **inferred**
+- **unknown**
+
+Whenever possible, runtime data is only promoted into the semantic layer after structural and relationship checks succeed.
+
+The project intentionally avoids turning uncertain offsets into authoritative claims.
+
+---
+
+## Intended use
+
+This project is intended for:
+
+- reverse-engineering education
+- offline game research
+- runtime structure analysis
+- Adobe AIR / Tamarin research
+- static SWF / ABC inspection
+- semantic game-state observation
+- offline training tooling
+- reproducible runtime validation experiments
+
+It is not intended for online competitive cheating.
+
+---
+
+## Repository policy
+
+Generated output, local runtime captures, crash dumps, large binaries, and machine-specific evidence should remain outside the public repository.
+
+Do not commit:
+
+```text
+target/
+output/
+evidence/
+audit/
+dist/
+*.zip
+*.log
+.env
+*.key
+*.pem
+```
+
+---
 
 ## License
 
-No license has been selected yet. Add a license before treating the repository as generally reusable by third parties.
+No license has been selected yet.
+
+Until a license is added, the source code remains publicly viewable but should not be assumed to grant redistribution, modification, or reuse rights.
+
+A license should be selected before treating the repository as generally reusable by third parties.
