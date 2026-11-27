@@ -22,8 +22,51 @@ mod reference;
 mod slot_layout;
 mod static_analysis;
 
+// Platform-upgrade foundation modules. Each `run_*` entry point takes the
+// module-owned clap Args struct and reports `error::BhError`; `main` maps
+// failures to the documented process exit codes via `BhError::exit_code`.
+pub mod builds;
+pub mod core;
+pub mod doctor;
+pub mod dump;
+pub mod layout;
+pub mod migration;
+pub mod native;
+pub mod offsets;
+pub mod pe;
+pub mod signatures;
+pub mod snapshot;
+pub mod symbols;
+
 use clap::Parser;
 use std::io::Write;
+
+/// Run a platform-foundation command, mapping `BhError`s to the documented
+/// process exit codes (0 success, 1 general, 2 invalid input,
+/// 3 build mismatch, 4 verification failure, 5 runtime access unavailable,
+/// 6 ambiguous migration).
+fn run_platform_command(
+    result: Result<(), error::BhError>,
+) -> Result<(), Box<dyn std::error::Error>> {
+    match result {
+        Ok(()) => Ok(()),
+        Err(e) => {
+            eprintln!("{e}");
+            std::process::exit(e.exit_code());
+        }
+    }
+}
+
+/// Same mapping, adapted to the `LiveError`-typed live dispatcher.
+fn platform_as_live(result: Result<(), error::BhError>) -> Result<(), live::error::LiveError> {
+    match result {
+        Ok(()) => Ok(()),
+        Err(e) => {
+            eprintln!("{e}");
+            std::process::exit(e.exit_code());
+        }
+    }
+}
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     let cli = cli::Cli::parse();
@@ -83,9 +126,15 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             out,
             pretty,
         }),
-        cli::Command::DumpOffsets { manifest, out } => {
-            offset_dump::generate(&offset_dump::DumpOffsetsArgs { manifest, out })
-        }
+        cli::Command::DumpOffsets {
+            manifest,
+            for_gameplay_abc_sha256,
+            out,
+        } => offset_dump::generate(&offset_dump::DumpOffsetsArgs {
+            manifest,
+            for_gameplay_abc_sha256,
+            out,
+        }),
         cli::Command::GenerateCeTable { manifest, out } => {
             ce_manifest::generate_ct(&ce_manifest::GenerateCeTableArgs { manifest, out })
         }
@@ -249,6 +298,32 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         },
         cli::Command::LiveDesignCheck { out } => live_design_check::run(&out),
         cli::Command::Live { command } => run_live_command(command),
+        // -- platform upgrade foundation --
+        cli::Command::Fingerprint(args) => {
+            run_platform_command(crate::core::build_id::run_fingerprint(&args))
+        }
+        cli::Command::Pe(args) => run_platform_command(pe::run_pe(&args)),
+        cli::Command::Classes(args) => run_platform_command(native::run_classes(&args)),
+        cli::Command::Class(args) => run_platform_command(native::run_class(&args)),
+        cli::Command::Methods(args) => run_platform_command(native::run_methods(&args)),
+        cli::Command::Method(args) => run_platform_command(native::run_method(&args)),
+        cli::Command::Functions(args) => run_platform_command(native::run_functions(&args)),
+        cli::Command::Strings(args) => run_platform_command(native::run_strings(&args)),
+        cli::Command::Xrefs(args) => run_platform_command(native::run_xrefs(&args)),
+        cli::Command::Layouts(args) => run_platform_command(layout::run_layouts(&args)),
+        cli::Command::Offsets(args) => run_platform_command(offsets::run_offsets(&args)),
+        cli::Command::Offset(args) => run_platform_command(offsets::run_offset(&args)),
+        cli::Command::Signatures(args) => run_platform_command(signatures::run_signatures(&args)),
+        cli::Command::Signature(args) => run_platform_command(signatures::run_signature(&args)),
+        cli::Command::Symbols(args) => run_platform_command(symbols::run_symbols(&args)),
+        cli::Command::Dump(args) => run_platform_command(dump::run_dump(&args)),
+        cli::Command::Compare(args) => run_platform_command(migration::run_compare(&args)),
+        cli::Command::Update(args) => run_platform_command(dump::run_update(&args)),
+        cli::Command::Builds(args) => run_platform_command(builds::run_builds(&args)),
+        cli::Command::Snapshot(args) => run_platform_command(snapshot::run_snapshot(&args)),
+        cli::Command::Verify(args) => run_platform_command(migration::run_verify(&args)),
+        cli::Command::Doctor(args) => run_platform_command(doctor::run_doctor(&args)),
+        cli::Command::Search(args) => run_platform_command(symbols::run_search(&args)),
     }
 }
 
@@ -544,6 +619,14 @@ fn run_live_command(command: cli::LiveCommand) -> Result<(), Box<dyn std::error:
             out,
             pretty,
         }),
+        // -- platform upgrade foundation (stubbed; BhError exit codes) --
+        cli::LiveCommand::Status(args) => platform_as_live(snapshot::run_live_status(&args)),
+        cli::LiveCommand::Modules(args) => platform_as_live(snapshot::run_live_modules(&args)),
+        cli::LiveCommand::VerifyBuild(args) => {
+            platform_as_live(snapshot::run_live_verify_build(&args))
+        }
+        cli::LiveCommand::Resolve(args) => platform_as_live(snapshot::run_live_resolve(&args)),
+        cli::LiveCommand::Snapshot(args) => platform_as_live(snapshot::run_live_snapshot(&args)),
     };
     match result {
         Ok(()) => Ok(()),

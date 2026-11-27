@@ -103,28 +103,39 @@
                     "type": "string",
                     "enum": [
                         "_-76G",
-                        "_-P1t"
+                        "_-P1t",
+                        "_-h3U",
+                        "_-63d"
                     ]
                 },
                 "camera_qname": {
                     "type": "string",
                     "enum": [
                         "_-W1X",
-                        "_-H66"
+                        "_-H66",
+                        "_-Ky",
+                        "_-t4Q"
                     ]
                 },
                 "entity_qname": {
                     "type": "string",
                     "enum": [
                         "_-C1c",
-                        "_-T13"
+                        "_-T13",
+                        "Entity"
                     ]
                 },
                 "roster_offset": {
-                    "const": "0x580"
+                    "enum": [
+                        "0x580",
+                        "0x598"
+                    ]
                 },
                 "local_entity_offset": {
-                    "const": "0x600"
+                    "enum": [
+                        "0x600",
+                        "0x620"
+                    ]
                 },
                 "camera_game_backref_offset": {
                     "const": "0x80"
@@ -250,14 +261,18 @@
             "type": "string",
             "enum": [
                 "ee6e68d4facef7f36bfbeb98a3759c9dfe4ddba09b83ef9feebcd925c341ce7e",
-                "ada232fbc14bbb5c9e8bdc2fc656ba1dc60d24f362429e2aade9d82ce2c2d0e6"
+                "ada232fbc14bbb5c9e8bdc2fc656ba1dc60d24f362429e2aade9d82ce2c2d0e6",
+                "7d308423eaebcc82dfdda4ecc0e57d3abe78569534023aa7f9d776f626356db9",
+                "8771a9711717d9a3b32afd0c2f6424fd945ae235c012df87752361690d423e82"
             ]
         },
         "entity_layout_profile": {
             "type": "string",
             "enum": [
                 "legacy_ee6e68",
-                "scrambled_ada232"
+                "scrambled_ada232",
+                "build_25942757",
+                "build_8771a971"
             ]
         }
     },
@@ -402,5 +417,112 @@
                 }
             }
         }
-    }
+    },
+    "allOf": [
+        {
+            "if": {
+                "properties": {
+                    "gameplay_abc_sha256": {
+                        "const": "7d308423eaebcc82dfdda4ecc0e57d3abe78569534023aa7f9d776f626356db9"
+                    }
+                },
+                "required": [
+                    "gameplay_abc_sha256"
+                ]
+            },
+            "then": {
+                "properties": {
+                    "root_recovery": {
+                        "properties": {
+                            "roster_offset": {
+                                "const": "0x598"
+                            },
+                            "local_entity_offset": {
+                                "const": "0x620"
+                            },
+                            "entity_qname": {
+                                "const": "Entity"
+                            },
+                            "game_type_qname": {
+                                "const": "_-h3U"
+                            },
+                            "camera_qname": {
+                                "const": "_-Ky"
+                            }
+                        }
+                    },
+                    "entity_layout_profile": {
+                        "const": "build_25942757"
+                    }
+                }
+            }
+        },
+        {
+            "if": {
+                "properties": {
+                    "gameplay_abc_sha256": {
+                        "const": "8771a9711717d9a3b32afd0c2f6424fd945ae235c012df87752361690d423e82"
+                    }
+                },
+                "required": [
+                    "gameplay_abc_sha256"
+                ]
+            },
+            "then": {
+                "properties": {
+                    "root_recovery": {
+                        "properties": {
+                            "roster_offset": {
+                                "const": "0x598"
+                            },
+                            "local_entity_offset": {
+                                "const": "0x620"
+                            },
+                            "entity_qname": {
+                                "const": "Entity"
+                            },
+                            "game_type_qname": {
+                                "const": "_-63d"
+                            },
+                            "camera_qname": {
+                                "const": "_-t4Q"
+                            }
+                        }
+                    },
+                    "entity_layout_profile": {
+                        "const": "build_8771a971"
+                    }
+                }
+            }
+        },
+        {
+            "if": {
+                "properties": {
+                    "gameplay_abc_sha256": {
+                        "enum": [
+                            "ee6e68d4facef7f36bfbeb98a3759c9dfe4ddba09b83ef9feebcd925c341ce7e",
+                            "ada232fbc14bbb5c9e8bdc2fc656ba1dc60d24f362429e2aade9d82ce2c2d0e6"
+                        ]
+                    }
+                },
+                "required": [
+                    "gameplay_abc_sha256"
+                ]
+            },
+            "then": {
+                "properties": {
+                    "root_recovery": {
+                        "properties": {
+                            "roster_offset": {
+                                "const": "0x580"
+                            },
+                            "local_entity_offset": {
+                                "const": "0x600"
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    ]
 }

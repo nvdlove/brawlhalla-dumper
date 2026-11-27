@@ -1,6 +1,6 @@
 {
     "$schema": "http://json-schema.org/draft-07/schema#",
-    "title": "Phase 3DÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ4E authenticated gameplay snapshot",
+    "title": "Phase 3D-4E authenticated gameplay snapshot",
     "description": "Fail-closed lightweight snapshots from epoch-local GameType/Camera roots, with validated Entity gameplay, combat, projection, and current-build movement/traversal state.",
     "type": "object",
     "additionalProperties": false,
@@ -139,10 +139,17 @@
                     ],
                     "properties": {
                         "runtime_field": {
-                            "const": "_-g1R"
+                            "enum": [
+                                "_-g1R",
+                                "build_scoped_game_state_flags"
+                            ]
                         },
                         "offset": {
-                            "const": "0x214"
+                            "enum": [
+                                "0x214",
+                                "0x218",
+                                "0x21C"
+                            ]
                         },
                         "declared_type": {
                             "const": "uint"
@@ -170,7 +177,10 @@
                             ]
                         },
                         "offset": {
-                            "const": "0x580"
+                            "enum": [
+                                "0x580",
+                                "0x598"
+                            ]
                         },
                         "declared_type": {
                             "enum": [
@@ -203,7 +213,10 @@
                             ]
                         },
                         "offset": {
-                            "const": "0x600"
+                            "enum": [
+                                "0x600",
+                                "0x620"
+                            ]
                         },
                         "declared_type": {
                             "enum": [
@@ -245,7 +258,9 @@
                         "entity_id_offset": {
                             "enum": [
                                 "0x264",
-                                "0x268"
+                                "0x268",
+                                "0x260",
+                                "0x258"
                             ]
                         },
                         "team_id_field": {
@@ -257,7 +272,8 @@
                         "team_id_offset": {
                             "enum": [
                                 "0x1C4",
-                                "0x1B4"
+                                "0x1B4",
+                                "0x198"
                             ]
                         },
                         "evidence": {
@@ -319,7 +335,8 @@
                         "store_offset": {
                             "enum": [
                                 "0x3E0",
-                                "0x2E0"
+                                "0x2E0",
+                                "0x430"
                             ]
                         },
                         "x_register_field": {
@@ -331,7 +348,9 @@
                         "x_register_offset": {
                             "enum": [
                                 "0x208",
-                                "0x20C"
+                                "0x20C",
+                                "0x2C",
+                                "0x19C"
                             ]
                         },
                         "y_register_field": {
@@ -343,7 +362,9 @@
                         "y_register_offset": {
                             "enum": [
                                 "0x80",
-                                "0x68"
+                                "0x68",
+                                "0x64",
+                                "0x3C"
                             ]
                         },
                         "store_runtime_class": {
@@ -479,49 +500,65 @@
                         "velocity_x_register": {
                             "enum": [
                                 "_-A5D@0x58 -> _-N3m Number register",
-                                "build_scoped@0x258 -> position-store Number register"
+                                "build_scoped@0x258 -> position-store Number register",
+                                "build_scoped@0x164 -> position-store Number register",
+                                "build_scoped@0x15C -> position-store Number register"
                             ]
                         },
                         "velocity_y_register": {
                             "enum": [
                                 "_-K1l@0x6C -> _-N3m Number register",
-                                "build_scoped@0x25C -> position-store Number register"
+                                "build_scoped@0x25C -> position-store Number register",
+                                "build_scoped@0x38 -> position-store Number register",
+                                "build_scoped@0x2CC -> position-store Number register"
                             ]
                         },
                         "facing": {
                             "enum": [
                                 "_-f5j@0x30 via _-V3F/_-j13/_-H3w",
-                                "build_scoped randomized bool @0x74"
+                                "build_scoped randomized bool @0x74",
+                                "build_scoped randomized bool @0x1D8",
+                                "build_scoped randomized bool @0x234"
                             ]
                         },
                         "airborne": {
                             "enum": [
                                 "_-M1@0x248 via _-kN/_-X1n/_-H3w",
-                                "build_scoped randomized bool @0x1CC"
+                                "build_scoped randomized bool @0x1CC",
+                                "build_scoped randomized bool @0x2D4",
+                                "build_scoped randomized bool @0x20"
                             ]
                         },
                         "air_jump_counter": {
                             "enum": [
                                 "_-p5P@0x2A8 XOR _-c1@0x8C; max=2",
-                                "encoded@0x2AC XOR key@0x14C; max=2"
+                                "encoded@0x2AC XOR key@0x14C; max=2",
+                                "encoded@0x2A4 XOR key@0x1F8; max=2",
+                                "encoded@0x29C XOR key@0x24; max=2"
                             ]
                         },
                         "dodge_active": {
                             "enum": [
                                 "_-J2N@0x184 via _-327/_-a48/_-H3w",
-                                "build_scoped randomized bool @0x1EC"
+                                "build_scoped randomized bool @0x1EC",
+                                "build_scoped randomized bool @0x238",
+                                "build_scoped randomized bool @0x58"
                             ]
                         },
                         "dodge_direction": {
                             "enum": [
                                 "_-n2v@0x27C",
-                                "build_scoped@0x284"
+                                "build_scoped@0x284",
+                                "build_scoped@0x278",
+                                "build_scoped@0x274"
                             ]
                         },
                         "dodge_type": {
                             "enum": [
                                 "_-d4O@0x270",
-                                "build_scoped@0x278"
+                                "build_scoped@0x278",
+                                "build_scoped@0x26C",
+                                "build_scoped@0x268"
                             ]
                         },
                         "evidence": {
@@ -546,13 +583,17 @@
                         "state_id": {
                             "enum": [
                                 "_-y25@0x260",
-                                "build_scoped@0x264"
+                                "build_scoped@0x264",
+                                "build_scoped@0x25C",
+                                "build_scoped@0x254"
                             ]
                         },
                         "stunned": {
                             "enum": [
                                 "_-75s@0x154 via _-II/_-h2n/_-H3w",
-                                "build_scoped randomized bool @0x5C"
+                                "build_scoped randomized bool @0x5C",
+                                "build_scoped randomized bool @0x1CC",
+                                "build_scoped randomized bool @0x1F4"
                             ]
                         },
                         "game_stats": {
@@ -565,10 +606,18 @@
                             "const": "GameStats._-U1G@0x8C"
                         },
                         "game_settings": {
-                            "const": "GameType._-I1j@0x540:_-71N"
+                            "enum": [
+                                "GameType._-I1j@0x540:_-71N",
+                                "GameType._-d3Y@0x558:_-I3W",
+                                "GameType._-r1g@0x558:_-r1M"
+                            ]
                         },
                         "starting_lives": {
-                            "const": "_-71N._-H50@0x28"
+                            "enum": [
+                                "_-71N._-H50@0x28",
+                                "_-I3W._-81d@0x28",
+                                "_-r1M._-U4N@0x28"
+                            ]
                         },
                         "evidence": {
                             "type": "string",
@@ -822,7 +871,10 @@
             "properties": {
                 "field_offset": {
                     "type": "string",
-                    "const": "0x600"
+                    "enum": [
+                        "0x600",
+                        "0x620"
+                    ]
                 },
                 "object_address": {
                     "anyOf": [
@@ -946,7 +998,10 @@
                 },
                 "roster_field_offset": {
                     "type": "string",
-                    "const": "0x580"
+                    "enum": [
+                        "0x580",
+                        "0x598"
+                    ]
                 },
                 "roster": {
                     "anyOf": [
@@ -3032,7 +3087,11 @@
                             "type": "string",
                             "enum": [
                                 "_-j3f/_-V3",
-                                "_-on/_-A1g"
+                                "_-on/_-A1g",
+                                "_-94N/_-73m",
+                                "_-v4J/_-p2O",
+                                "_-36y/_-356",
+                                "_-i62/_-X43"
                             ]
                         }
                     ]
@@ -3757,5 +3816,370 @@
                 }
             }
         }
-    }
+    },
+    "allOf": [
+        {
+            "if": {
+                "properties": {
+                    "gameplay_abc_sha256": {
+                        "enum": [
+                            "7d308423eaebcc82dfdda4ecc0e57d3abe78569534023aa7f9d776f626356db9",
+                            "8771a9711717d9a3b32afd0c2f6424fd945ae235c012df87752361690d423e82"
+                        ]
+                    }
+                },
+                "required": [
+                    "gameplay_abc_sha256"
+                ]
+            },
+            "then": {
+                "properties": {
+                    "static_semantic_provenance": {
+                        "properties": {
+                            "game_state_flags": {
+                                "properties": {
+                                    "runtime_field": {
+                                        "const": "build_scoped_game_state_flags"
+                                    }
+                                }
+                            },
+                            "entity_roster": {
+                                "properties": {
+                                    "offset": {
+                                        "const": "0x598"
+                                    }
+                                }
+                            },
+                            "controlled_entity": {
+                                "properties": {
+                                    "offset": {
+                                        "const": "0x620"
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "samples": {
+                        "items": {
+                            "properties": {
+                                "snapshot": {
+                                    "properties": {
+                                        "roster_field_offset": {
+                                            "const": "0x598"
+                                        },
+                                        "controlled_entity": {
+                                            "properties": {
+                                                "field_offset": {
+                                                    "const": "0x620"
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "final_sample": {
+                        "properties": {
+                            "snapshot": {
+                                "properties": {
+                                    "roster_field_offset": {
+                                        "const": "0x598"
+                                    },
+                                    "controlled_entity": {
+                                        "properties": {
+                                            "field_offset": {
+                                                "const": "0x620"
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "else": {
+                "properties": {
+                    "static_semantic_provenance": {
+                        "properties": {
+                            "game_state_flags": {
+                                "properties": {
+                                    "offset": {
+                                        "const": "0x214"
+                                    }
+                                }
+                            },
+                            "entity_roster": {
+                                "properties": {
+                                    "offset": {
+                                        "const": "0x580"
+                                    }
+                                }
+                            },
+                            "controlled_entity": {
+                                "properties": {
+                                    "offset": {
+                                        "const": "0x600"
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "samples": {
+                        "items": {
+                            "properties": {
+                                "snapshot": {
+                                    "properties": {
+                                        "roster_field_offset": {
+                                            "const": "0x580"
+                                        },
+                                        "controlled_entity": {
+                                            "properties": {
+                                                "field_offset": {
+                                                    "const": "0x600"
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "final_sample": {
+                        "properties": {
+                            "snapshot": {
+                                "properties": {
+                                    "roster_field_offset": {
+                                        "const": "0x580"
+                                    },
+                                    "controlled_entity": {
+                                        "properties": {
+                                            "field_offset": {
+                                                "const": "0x600"
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        {
+            "if": {
+                "properties": {
+                    "gameplay_abc_sha256": {
+                        "const": "7d308423eaebcc82dfdda4ecc0e57d3abe78569534023aa7f9d776f626356db9"
+                    }
+                },
+                "required": [
+                    "gameplay_abc_sha256"
+                ]
+            },
+            "then": {
+                "properties": {
+                    "static_semantic_provenance": {
+                        "properties": {
+                            "game_state_flags": {
+                                "properties": {
+                                    "offset": {
+                                        "const": "0x218"
+                                    }
+                                }
+                            },
+                            "entity_identity": {
+                                "properties": {
+                                    "entity_id_offset": {
+                                        "const": "0x260"
+                                    },
+                                    "team_id_offset": {
+                                        "const": "0x1B4"
+                                    }
+                                }
+                            },
+                            "entity_position": {
+                                "properties": {
+                                    "store_offset": {
+                                        "const": "0x430"
+                                    },
+                                    "x_register_offset": {
+                                        "const": "0x2C"
+                                    },
+                                    "y_register_offset": {
+                                        "const": "0x64"
+                                    }
+                                }
+                            },
+                            "movement_state": {
+                                "properties": {
+                                    "velocity_x_register": {
+                                        "const": "build_scoped@0x164 -> position-store Number register"
+                                    },
+                                    "velocity_y_register": {
+                                        "const": "build_scoped@0x38 -> position-store Number register"
+                                    },
+                                    "facing": {
+                                        "const": "build_scoped randomized bool @0x1D8"
+                                    },
+                                    "airborne": {
+                                        "const": "build_scoped randomized bool @0x2D4"
+                                    },
+                                    "air_jump_counter": {
+                                        "const": "encoded@0x2A4 XOR key@0x1F8; max=2"
+                                    },
+                                    "dodge_active": {
+                                        "const": "build_scoped randomized bool @0x238"
+                                    },
+                                    "dodge_direction": {
+                                        "const": "build_scoped@0x278"
+                                    },
+                                    "dodge_type": {
+                                        "const": "build_scoped@0x26C"
+                                    }
+                                }
+                            },
+                            "entity_status": {
+                                "properties": {
+                                    "state_id": {
+                                        "const": "build_scoped@0x25C"
+                                    },
+                                    "stunned": {
+                                        "const": "build_scoped randomized bool @0x1CC"
+                                    },
+                                    "game_stats": {
+                                        "const": "build_scoped@0x448:GameStats"
+                                    },
+                                    "game_settings": {
+                                        "const": "GameType._-d3Y@0x558:_-I3W"
+                                    },
+                                    "starting_lives": {
+                                        "const": "_-I3W._-81d@0x28"
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "entity_layout_profile": {
+                        "properties": {
+                            "name": {
+                                "const": "build_25942757"
+                            },
+                            "gameplay_abc_sha256": {
+                                "const": "7d308423eaebcc82dfdda4ecc0e57d3abe78569534023aa7f9d776f626356db9"
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        {
+            "if": {
+                "properties": {
+                    "gameplay_abc_sha256": {
+                        "const": "8771a9711717d9a3b32afd0c2f6424fd945ae235c012df87752361690d423e82"
+                    }
+                },
+                "required": [
+                    "gameplay_abc_sha256"
+                ]
+            },
+            "then": {
+                "properties": {
+                    "static_semantic_provenance": {
+                        "properties": {
+                            "game_state_flags": {
+                                "properties": {
+                                    "offset": {
+                                        "const": "0x21C"
+                                    }
+                                }
+                            },
+                            "entity_identity": {
+                                "properties": {
+                                    "entity_id_offset": {
+                                        "const": "0x258"
+                                    },
+                                    "team_id_offset": {
+                                        "const": "0x198"
+                                    }
+                                }
+                            },
+                            "entity_position": {
+                                "properties": {
+                                    "store_offset": {
+                                        "const": "0x2E0"
+                                    },
+                                    "x_register_offset": {
+                                        "const": "0x19C"
+                                    },
+                                    "y_register_offset": {
+                                        "const": "0x3C"
+                                    }
+                                }
+                            },
+                            "movement_state": {
+                                "properties": {
+                                    "velocity_x_register": {
+                                        "const": "build_scoped@0x15C -> position-store Number register"
+                                    },
+                                    "velocity_y_register": {
+                                        "const": "build_scoped@0x2CC -> position-store Number register"
+                                    },
+                                    "facing": {
+                                        "const": "build_scoped randomized bool @0x234"
+                                    },
+                                    "airborne": {
+                                        "const": "build_scoped randomized bool @0x20"
+                                    },
+                                    "air_jump_counter": {
+                                        "const": "encoded@0x29C XOR key@0x24; max=2"
+                                    },
+                                    "dodge_active": {
+                                        "const": "build_scoped randomized bool @0x58"
+                                    },
+                                    "dodge_direction": {
+                                        "const": "build_scoped@0x274"
+                                    },
+                                    "dodge_type": {
+                                        "const": "build_scoped@0x268"
+                                    }
+                                }
+                            },
+                            "entity_status": {
+                                "properties": {
+                                    "state_id": {
+                                        "const": "build_scoped@0x254"
+                                    },
+                                    "stunned": {
+                                        "const": "build_scoped randomized bool @0x1F4"
+                                    },
+                                    "game_stats": {
+                                        "const": "build_scoped@0x448:GameStats"
+                                    },
+                                    "game_settings": {
+                                        "const": "GameType._-r1g@0x558:_-r1M"
+                                    },
+                                    "starting_lives": {
+                                        "const": "_-r1M._-U4N@0x28"
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "entity_layout_profile": {
+                        "properties": {
+                            "name": {
+                                "const": "build_8771a971"
+                            },
+                            "gameplay_abc_sha256": {
+                                "const": "8771a9711717d9a3b32afd0c2f6424fd945ae235c012df87752361690d423e82"
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    ]
 }

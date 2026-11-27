@@ -2537,3 +2537,350 @@ fn negative_phase7i_rejects_epoch_address_publication() {
         data,
     );
 }
+
+// Exact-build schema regressions: observed address-free current provenance is
+// combined with the existing synthetic snapshot/epoch fixtures. No live process
+// addresses are committed in these fixtures.
+fn current_schema_fixture() -> serde_json::Value {
+    let mut snapshot: serde_json::Value =
+        serde_json::from_str(include_str!("fixtures/gameplay_snapshot.json")).unwrap();
+    let provenance: serde_json::Value =
+        serde_json::from_str(include_str!("fixtures/current_build_provenance.json")).unwrap();
+    for key in [
+        "gameplay_abc_sha256",
+        "entity_layout_profile",
+        "static_semantic_provenance",
+    ] {
+        snapshot[key] = provenance[key].clone();
+    }
+    fn migrate_roots(value: &mut serde_json::Value) {
+        if let Some(object) = value.as_object_mut() {
+            if object.contains_key("roster_field_offset") {
+                object.insert("roster_field_offset".into(), serde_json::json!("0x598"));
+            }
+            if let Some(controlled) = object
+                .get_mut("controlled_entity")
+                .and_then(serde_json::Value::as_object_mut)
+            {
+                if controlled.contains_key("field_offset") {
+                    controlled.insert("field_offset".into(), serde_json::json!("0x620"));
+                }
+            }
+            for child in object.values_mut() {
+                migrate_roots(child);
+            }
+        } else if let Some(array) = value.as_array_mut() {
+            for child in array {
+                migrate_roots(child);
+            }
+        }
+    }
+    migrate_roots(&mut snapshot);
+    snapshot
+}
+
+#[test]
+fn current_build_snapshot_schema_accepts_current_entity_provenance() {
+    let schema: serde_json::Value =
+        serde_json::from_str(include_str!("../schemas/gameplay_snapshot.schema.json")).unwrap();
+    let compiled = JSONSchema::compile(&schema).unwrap();
+    let snapshot = current_schema_fixture();
+    if let Err(errors) = compiled.validate(&snapshot) {
+        panic!(
+            "current snapshot schema: {}",
+            errors.map(|e| e.to_string()).collect::<Vec<_>>().join("; ")
+        );
+    };
+}
+
+#[test]
+fn current_build_snapshot_schema_rejects_mixed_old_offsets_and_profile() {
+    for (pointer, stale) in [
+        (
+            "/static_semantic_provenance/entity_identity/entity_id_offset",
+            "0x264",
+        ),
+        (
+            "/static_semantic_provenance/entity_position/store_offset",
+            "0x3E0",
+        ),
+        (
+            "/static_semantic_provenance/movement_state/velocity_x_register",
+            "build_scoped@0x258 -> position-store Number register",
+        ),
+        ("/entity_layout_profile/name", "scrambled_ada232"),
+    ] {
+        let mut snapshot = current_schema_fixture();
+        *snapshot.pointer_mut(pointer).unwrap() = serde_json::json!(stale);
+        assert_invalid(
+            "current-build mixed provenance",
+            "schemas/gameplay_snapshot.schema.json",
+            snapshot,
+        );
+    }
+}
+
+fn current_ce_schema_fixture() -> serde_json::Value {
+    let mut manifest: serde_json::Value =
+        serde_json::from_str(include_str!("fixtures/ce_semantic_manifest.json")).unwrap();
+    let stable: serde_json::Value =
+        serde_json::from_str(include_str!("fixtures/current_build_ce_stable.json")).unwrap();
+    for (key, value) in stable.as_object().unwrap() {
+        manifest[key] = value.clone();
+    }
+    manifest["epoch_evidence"]["type_traits"] = serde_json::Value::Array(stable["semantic_types"].as_array().unwrap().iter().enumerate().map(|(i, item)| {
+        serde_json::json!({"qname": item["qname"], "instance_size": item["instance_size"], "epoch_traits_address": format!("0x{:016X}", 0x0000_04A1_8310_0000u64 + i as u64 * 8)})
+    }).collect());
+    manifest
+}
+
+#[test]
+fn current_build_ce_schema_accepts_current_hash_types_and_offsets() {
+    let schema: serde_json::Value =
+        serde_json::from_str(include_str!("../schemas/ce_semantic_manifest.schema.json")).unwrap();
+    let compiled = JSONSchema::compile(&schema).unwrap();
+    let manifest = current_ce_schema_fixture();
+    if let Err(errors) = compiled.validate(&manifest) {
+        panic!(
+            "current CE schema: {}",
+            errors.map(|e| e.to_string()).collect::<Vec<_>>().join("; ")
+        );
+    };
+}
+
+const BUILD_8771A971_SHA256: &str =
+    "8771a9711717d9a3b32afd0c2f6424fd945ae235c012df87752361690d423e82";
+
+// Build 8771a971 provenance as emitted by probe-gameplay-snapshot for the
+// statically derived ENTITY_LAYOUT_8771A971 (address-free).
+fn build_8771a971_schema_fixture() -> serde_json::Value {
+    let mut snapshot = current_schema_fixture();
+    snapshot["gameplay_abc_sha256"] = serde_json::json!(BUILD_8771A971_SHA256);
+    snapshot["entity_layout_profile"] =
+        serde_json::json!({"name": "build_8771a971", "gameplay_abc_sha256": BUILD_8771A971_SHA256});
+    for (pointer, value) in [
+        (
+            "/static_semantic_provenance/game_state_flags/offset",
+            "0x21C",
+        ),
+        (
+            "/static_semantic_provenance/entity_identity/entity_id_offset",
+            "0x258",
+        ),
+        (
+            "/static_semantic_provenance/entity_identity/team_id_offset",
+            "0x198",
+        ),
+        (
+            "/static_semantic_provenance/entity_position/store_offset",
+            "0x2E0",
+        ),
+        (
+            "/static_semantic_provenance/entity_position/x_register_offset",
+            "0x19C",
+        ),
+        (
+            "/static_semantic_provenance/entity_position/y_register_offset",
+            "0x3C",
+        ),
+        (
+            "/static_semantic_provenance/movement_state/velocity_x_register",
+            "build_scoped@0x15C -> position-store Number register",
+        ),
+        (
+            "/static_semantic_provenance/movement_state/velocity_y_register",
+            "build_scoped@0x2CC -> position-store Number register",
+        ),
+        (
+            "/static_semantic_provenance/movement_state/facing",
+            "build_scoped randomized bool @0x234",
+        ),
+        (
+            "/static_semantic_provenance/movement_state/airborne",
+            "build_scoped randomized bool @0x20",
+        ),
+        (
+            "/static_semantic_provenance/movement_state/air_jump_counter",
+            "encoded@0x29C XOR key@0x24; max=2",
+        ),
+        (
+            "/static_semantic_provenance/movement_state/dodge_active",
+            "build_scoped randomized bool @0x58",
+        ),
+        (
+            "/static_semantic_provenance/movement_state/dodge_direction",
+            "build_scoped@0x274",
+        ),
+        (
+            "/static_semantic_provenance/movement_state/dodge_type",
+            "build_scoped@0x268",
+        ),
+        (
+            "/static_semantic_provenance/entity_status/state_id",
+            "build_scoped@0x254",
+        ),
+        (
+            "/static_semantic_provenance/entity_status/stunned",
+            "build_scoped randomized bool @0x1F4",
+        ),
+        (
+            "/static_semantic_provenance/entity_status/game_settings",
+            "GameType._-r1g@0x558:_-r1M",
+        ),
+        (
+            "/static_semantic_provenance/entity_status/starting_lives",
+            "_-r1M._-U4N@0x28",
+        ),
+    ] {
+        *snapshot
+            .pointer_mut(pointer)
+            .unwrap_or_else(|| panic!("fixture missing {pointer}")) = serde_json::json!(value);
+    }
+    snapshot
+}
+
+#[test]
+fn build_8771a971_snapshot_schema_accepts_derived_provenance() {
+    let schema: serde_json::Value =
+        serde_json::from_str(include_str!("../schemas/gameplay_snapshot.schema.json")).unwrap();
+    let compiled = JSONSchema::compile(&schema).unwrap();
+    let snapshot = build_8771a971_schema_fixture();
+    if let Err(errors) = compiled.validate(&snapshot) {
+        panic!(
+            "8771a971 snapshot schema: {}",
+            errors.map(|e| e.to_string()).collect::<Vec<_>>().join("; ")
+        );
+    };
+}
+
+#[test]
+fn build_8771a971_snapshot_schema_rejects_cloned_25942757_offsets() {
+    for (pointer, stale) in [
+        (
+            "/static_semantic_provenance/entity_identity/entity_id_offset",
+            "0x260",
+        ),
+        (
+            "/static_semantic_provenance/entity_position/store_offset",
+            "0x430",
+        ),
+        (
+            "/static_semantic_provenance/game_state_flags/offset",
+            "0x218",
+        ),
+        (
+            "/static_semantic_provenance/entity_status/state_id",
+            "build_scoped@0x25C",
+        ),
+        (
+            "/static_semantic_provenance/movement_state/air_jump_counter",
+            "encoded@0x2A4 XOR key@0x1F8; max=2",
+        ),
+        ("/entity_layout_profile/name", "build_25942757"),
+    ] {
+        let mut snapshot = build_8771a971_schema_fixture();
+        *snapshot.pointer_mut(pointer).unwrap() = serde_json::json!(stale);
+        assert_invalid(
+            "8771a971 snapshot carrying 25942757 provenance",
+            "schemas/gameplay_snapshot.schema.json",
+            snapshot,
+        );
+    }
+}
+
+#[test]
+fn build_25942757_snapshot_schema_rejects_8771a971_offsets() {
+    for (pointer, foreign) in [
+        (
+            "/static_semantic_provenance/entity_identity/entity_id_offset",
+            "0x258",
+        ),
+        (
+            "/static_semantic_provenance/entity_position/store_offset",
+            "0x2E0",
+        ),
+        (
+            "/static_semantic_provenance/game_state_flags/offset",
+            "0x21C",
+        ),
+        ("/entity_layout_profile/name", "build_8771a971"),
+    ] {
+        let mut snapshot = current_schema_fixture();
+        *snapshot.pointer_mut(pointer).unwrap() = serde_json::json!(foreign);
+        assert_invalid(
+            "25942757 snapshot carrying 8771a971 provenance",
+            "schemas/gameplay_snapshot.schema.json",
+            snapshot,
+        );
+    }
+}
+
+#[test]
+fn snapshot_schema_rejects_entity_state_ids_above_nine() {
+    let schema: serde_json::Value =
+        serde_json::from_str(include_str!("../schemas/gameplay_snapshot.schema.json")).unwrap();
+    let state_max =
+        &schema["$defs"]["entity_status"]["properties"]["entity_state_id"]["anyOf"][1]["maximum"];
+    assert_eq!(state_max, &serde_json::json!(9));
+}
+
+fn build_8771a971_ce_schema_fixture() -> serde_json::Value {
+    let mut manifest = current_ce_schema_fixture();
+    manifest["gameplay_abc_sha256"] = serde_json::json!(BUILD_8771A971_SHA256);
+    manifest["entity_layout_profile"] = serde_json::json!("build_8771a971");
+    manifest["root_recovery"]["game_type_qname"] = serde_json::json!("_-63d");
+    manifest["root_recovery"]["camera_qname"] = serde_json::json!("_-t4Q");
+    manifest
+}
+
+#[test]
+fn build_8771a971_ce_schema_accepts_its_roots_and_rejects_25942757_qnames() {
+    let schema: serde_json::Value =
+        serde_json::from_str(include_str!("../schemas/ce_semantic_manifest.schema.json")).unwrap();
+    let compiled = JSONSchema::compile(&schema).unwrap();
+    let manifest = build_8771a971_ce_schema_fixture();
+    if let Err(errors) = compiled.validate(&manifest) {
+        panic!(
+            "8771a971 CE schema: {}",
+            errors.map(|e| e.to_string()).collect::<Vec<_>>().join("; ")
+        );
+    };
+    for (key, stale) in [
+        ("game_type_qname", "_-h3U"),
+        ("camera_qname", "_-Ky"),
+        ("roster_offset", "0x580"),
+    ] {
+        let mut manifest = build_8771a971_ce_schema_fixture();
+        manifest["root_recovery"][key] = serde_json::json!(stale);
+        assert_invalid(
+            "8771a971 CE root with foreign value",
+            "schemas/ce_semantic_manifest.schema.json",
+            manifest,
+        );
+    }
+    let mut manifest = build_8771a971_ce_schema_fixture();
+    manifest["entity_layout_profile"] = serde_json::json!("build_25942757");
+    assert_invalid(
+        "8771a971 CE manifest with 25942757 profile",
+        "schemas/ce_semantic_manifest.schema.json",
+        manifest,
+    );
+}
+
+#[test]
+fn current_build_ce_schema_rejects_mixed_legacy_roots() {
+    for (key, stale) in [
+        ("roster_offset", "0x580"),
+        ("local_entity_offset", "0x600"),
+        ("entity_qname", "_-C1c"),
+        ("camera_qname", "_-W1X"),
+    ] {
+        let mut manifest = current_ce_schema_fixture();
+        manifest["root_recovery"][key] = serde_json::json!(stale);
+        assert_invalid(
+            "current-build mixed CE root",
+            "schemas/ce_semantic_manifest.schema.json",
+            manifest,
+        );
+    }
+}

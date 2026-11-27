@@ -5,8 +5,8 @@
 //! `epoch_evidence` so consumers cannot mistake them for stable offsets.
 
 use crate::live::runtime::entity_layout::{
-    entity_layout_for_abc_sha256, EntityLayout, LEGACY_GAMEPLAY_ABC_SHA256,
-    SCRAMBLED_GAMEPLAY_ABC_SHA256,
+    entity_layout_for_abc_sha256, EntityLayout, BUILD_25942757_GAMEPLAY_ABC_SHA256,
+    LEGACY_GAMEPLAY_ABC_SHA256, SCRAMBLED_GAMEPLAY_ABC_SHA256,
 };
 use jsonschema::JSONSchema;
 use serde_json::{json, Value};
@@ -31,6 +31,13 @@ struct CeBuildProfile {
     game_type_qname: &'static str,
     camera_qname: &'static str,
     power_object_qname: &'static str,
+    /// The PowerHandler class. Recipes are authored against the legacy name
+    /// `_-F5q`, so this is substituted the same way `_-P17` already was.
+    power_handler_qname: &'static str,
+    /// Held item / weapon class. Recipes author it as the legacy `_-s2m`.
+    /// GameSettings class. Recipes author it as the legacy `_-71N`.
+    game_settings_qname: &'static str,
+    held_item_qname: &'static str,
     input_controller_qname: &'static str,
     keyboard_qname: &'static str,
     entity_layout: &'static EntityLayout,
@@ -45,6 +52,9 @@ fn ce_build_profile(abc_sha256: &str) -> Option<CeBuildProfile> {
             game_type_qname: "_-76G",
             camera_qname: "_-W1X",
             power_object_qname: "_-P17",
+            power_handler_qname: "_-F5q",
+            game_settings_qname: "_-71N",
+            held_item_qname: "_-s2m",
             input_controller_qname: "_-c1J",
             keyboard_qname: "_-t3B",
             entity_layout: layout,
@@ -56,8 +66,44 @@ fn ce_build_profile(abc_sha256: &str) -> Option<CeBuildProfile> {
             game_type_qname: "_-P1t",
             camera_qname: "_-H66",
             power_object_qname: "_-g4O",
+            power_handler_qname: "_-F5q",
+            game_settings_qname: "_-71N",
+            held_item_qname: "_-s2m",
             input_controller_qname: "_-X2Z",
             keyboard_qname: "_-t3B",
+            entity_layout: layout,
+        })
+    } else if abc_sha256.eq_ignore_ascii_case(BUILD_25942757_GAMEPLAY_ABC_SHA256) {
+        Some(CeBuildProfile {
+            gameplay_abc_sha256: BUILD_25942757_GAMEPLAY_ABC_SHA256,
+            entity_qname: "Entity",
+            game_type_qname: "_-h3U",
+            camera_qname: "_-Ky",
+            power_object_qname: "_-l4X",
+            power_handler_qname: "_-F5N",
+            game_settings_qname: "_-I3W",
+            held_item_qname: "_-64Z",
+            input_controller_qname: "_-i4Z",
+            keyboard_qname: "_-h5a",
+            entity_layout: layout,
+        })
+    } else if abc_sha256.eq_ignore_ascii_case(
+        crate::live::runtime::entity_layout::BUILD_8771A971_GAMEPLAY_ABC_SHA256,
+    ) {
+        Some(CeBuildProfile {
+            gameplay_abc_sha256:
+                crate::live::runtime::entity_layout::BUILD_8771A971_GAMEPLAY_ABC_SHA256,
+            entity_qname: "Entity",
+            game_type_qname: "_-63d",
+            camera_qname: "_-t4Q",
+            power_object_qname: "_-O4h",
+            power_handler_qname: "_-t2E",
+            game_settings_qname: "_-r1M",
+            held_item_qname: "_-U6E",
+            // Entity +0x388 `_-02v` (0xA8); +0x380 is an unrelated 0x70 `_-I4k`.
+            input_controller_qname: "_-02v",
+            // InputController +0x70 `_-x3N` (0x78), backrefs typed `_-02v`/GameType.
+            keyboard_qname: "_-x3N",
             entity_layout: layout,
         })
     } else {
@@ -154,7 +200,35 @@ fn apply_ce_build_profile_to_symbols(
             .and_then(Value::as_str)
             .unwrap_or("")
             .to_string();
+        let game = l.game_layout();
+        if symbol.get("root").and_then(Value::as_str) == Some("GameType") {
+            if let Some(steps) = symbol.get_mut("steps").and_then(Value::as_array_mut) {
+                for step in steps {
+                    if let Some(raw) = step["value"].as_str() {
+                        let updated = if raw == "0x600" {
+                            format!("0x{:X}", l.local_entity_offset)
+                        } else if raw == "0x580" {
+                            format!("0x{:X}", l.roster_offset)
+                        } else if raw.starts_with("0x540:") {
+                            raw.replacen("0x540:", &format!("0x{:X}:", game.settings), 1)
+                        } else {
+                            raw.to_string()
+                        };
+                        step["value"] = Value::String(updated);
+                    }
+                }
+            }
+        }
         match id.as_str() {
+            "match.simulation_time_ms" => set_symbol_step(symbol, 0, format!("current clock: primary +0x{:X}, alternate +0x{:X}; state +0x{:X}, secondary +0x{:X}, mode +0x{:X}", game.primary_current_time, game.alt_current_time, game.state_flags, game.secondary_state_flags, game.clock_mode))?,
+            "match.simulation_previous_time_ms" => set_symbol_step(symbol, 0, format!("previous clock: primary +0x{:X}, alternate +0x{:X}; same build-scoped branch selector", game.primary_previous_time, game.alt_previous_time))?,
+            "match.remaining_seconds" => {
+                set_symbol_step(symbol, 0, format!("0x{:X}", game.remaining_match_seconds))?
+            }
+            "match.round_remaining_seconds" => {
+                set_symbol_step(symbol, 0, format!("0x{:X}", game.remaining_round_seconds))?
+            }
+            "local.item_id" => set_symbol_step(symbol, 3, format!("0x{:X}", l.item_id_offset()))?,
             "local.entity_id" => set_symbol_step(symbol, 0, format!("0x{:X}", l.entity_id))?,
             "local.team_id" => set_symbol_step(symbol, 0, format!("0x{:X}", l.team_id))?,
             "local.damage" => set_symbol_step(symbol, 0, format!("0x{:X}", l.damage))?,
@@ -238,7 +312,11 @@ fn apply_ce_build_profile_to_symbols(
                             .replace("_-76G", profile.game_type_qname)
                             .replace("_-W1X", profile.camera_qname)
                             .replace("_-P17", profile.power_object_qname)
-                            .replace("_-c1J", profile.input_controller_qname);
+                            .replace("_-F5q", profile.power_handler_qname)
+                            .replace("_-c1J", profile.input_controller_qname)
+                            .replace("_-s2m", profile.held_item_qname)
+                            .replace("_-71N", profile.game_settings_qname)
+                            .replace("_-t3B", profile.keyboard_qname);
                         *value = Value::String(updated);
                     }
                 }
@@ -261,7 +339,11 @@ fn rewrite_profile_text(value: &mut Value, profile: CeBuildProfile) {
                 .replace("_-76G", profile.game_type_qname)
                 .replace("_-W1X", profile.camera_qname)
                 .replace("_-P17", profile.power_object_qname)
-                .replace("_-c1J", profile.input_controller_qname);
+                .replace("_-F5q", profile.power_handler_qname)
+                .replace("_-c1J", profile.input_controller_qname)
+                .replace("_-s2m", profile.held_item_qname)
+                .replace("_-71N", profile.game_settings_qname)
+                .replace("_-t3B", profile.keyboard_qname);
         }
         Value::Array(values) => {
             for value in values {
@@ -275,6 +357,39 @@ fn rewrite_profile_text(value: &mut Value, profile: CeBuildProfile) {
         }
         _ => {}
     }
+}
+
+/// Address-free recipe projection only. This never creates live acceptance.
+pub fn static_offset_template(mut template: Value, hash: &str) -> Result<Value, String> {
+    let profile =
+        ce_build_profile(hash).ok_or_else(|| format!("no exact offset profile for {hash}"))?;
+    // Templates are authored against the legacy recipe vocabulary. A scrambled
+    // template would require reversing its class substitutions first.
+    if template["gameplay_abc_sha256"].as_str() != Some(LEGACY_GAMEPLAY_ABC_SHA256) {
+        return Err("static offset projection requires a legacy recipe template".into());
+    }
+    rewrite_profile_text(&mut template, profile);
+    template["gameplay_abc_sha256"] = json!(profile.gameplay_abc_sha256);
+    template["entity_layout_profile"] = json!(profile.entity_layout.profile_name);
+    template["root_recovery"]["roster_offset"] =
+        json!(format!("0x{:X}", profile.entity_layout.roster_offset));
+    template["root_recovery"]["local_entity_offset"] =
+        json!(format!("0x{:X}", profile.entity_layout.local_entity_offset));
+    let symbols = template["symbols"]
+        .as_array_mut()
+        .ok_or("template missing symbols")?;
+    apply_ce_build_profile_to_symbols(symbols, profile)?;
+    for symbol in symbols {
+        symbol["live_proof"] = json!("static_exact_build_profile_pending_live_validation");
+        symbol["validation"] = json!([
+            "Exact-build profile projection; run ce-rebind to validate the current process."
+        ]);
+    }
+    if let Some(object) = template.as_object_mut() {
+        object.remove("epoch_evidence");
+        object.remove("sources");
+    }
+    Ok(template)
 }
 
 fn run_contains_validated_active_power(snapshot: &Value) -> bool {
@@ -379,15 +494,27 @@ pub fn generate(args: &GenerateCeManifestArgs) -> Result<(), Box<dyn std::error:
 
     let type_specs = [
         (profile.entity_qname, 0x638u64),
-        (profile.game_type_qname, 0x6F0u64),
+        (
+            profile.game_type_qname,
+            profile.entity_layout.game_layout().instance_size,
+        ),
         (profile.camera_qname, 0xD8u64),
-        ("_-F5q", 0x150u64),
+        (profile.power_handler_qname, 0x150u64),
         (profile.power_object_qname, 0x178u64),
         ("PowerType", 0x5B8u64),
-        ("_-s2m", 0x68u64),
+        (profile.held_item_qname, 0x68u64),
         ("ItemType", 0x280u64),
-        ("GameStats", 0x130u64),
-        ("_-71N", 0x68u64),
+        (
+            "GameStats",
+            if profile.gameplay_abc_sha256
+                == crate::live::runtime::entity_layout::BUILD_8771A971_GAMEPLAY_ABC_SHA256
+            {
+                0x120u64
+            } else {
+                0x130u64
+            },
+        ),
+        (profile.game_settings_qname, 0x68u64),
         ("ScoringType", 0x178u64),
     ];
     let mut semantic_types = Vec::new();
@@ -446,7 +573,11 @@ pub fn generate(args: &GenerateCeManifestArgs) -> Result<(), Box<dyn std::error:
         .get("match_life_settings")
         .cloned()
         .unwrap_or(Value::Null);
-    let power_live_proven = CURRENT_BUILD_POWER_ID_LIVE_NONNULL_PROVEN
+    // The compile-time proof only covers the two historical builds it was captured
+    // on; every newer build must carry its own validated active-power evidence.
+    let historical_build = profile.gameplay_abc_sha256 == LEGACY_GAMEPLAY_ABC_SHA256
+        || profile.gameplay_abc_sha256 == SCRAMBLED_GAMEPLAY_ABC_SHA256;
+    let power_live_proven = (historical_build && CURRENT_BUILD_POWER_ID_LIVE_NONNULL_PROVEN)
         || local
             .pointer("/active_power/status")
             .and_then(Value::as_str)
@@ -1946,8 +2077,8 @@ pub fn generate(args: &GenerateCeManifestArgs) -> Result<(), Box<dyn std::error:
             "game_type_qname": profile.game_type_qname,
             "camera_qname": profile.camera_qname,
             "entity_qname": profile.entity_qname,
-            "roster_offset": "0x580",
-            "local_entity_offset": "0x600",
+            "roster_offset": format!("0x{:X}", profile.entity_layout.roster_offset),
+            "local_entity_offset": format!("0x{:X}", profile.entity_layout.local_entity_offset),
             "camera_game_backref_offset": "0x80",
             "entity_game_backref_offset": format!("0x{:X}", profile.entity_layout.game_backref),
         },
@@ -2160,13 +2291,13 @@ pub fn generate_ct(args: &GenerateCeTableArgs) -> Result<(), Box<dyn std::error:
     let game_traits = epoch_traits(&manifest, profile.game_type_qname)?;
     let camera_traits = epoch_traits(&manifest, profile.camera_qname)?;
     let entity_traits = epoch_traits(&manifest, profile.entity_qname)?;
-    let handler_traits = epoch_traits(&manifest, "_-F5q")?;
+    let handler_traits = epoch_traits(&manifest, profile.power_handler_qname)?;
     let power_traits = epoch_traits(&manifest, profile.power_object_qname)?;
     let power_type_traits = epoch_traits(&manifest, "PowerType")?;
-    let held_traits = epoch_traits(&manifest, "_-s2m")?;
+    let held_traits = epoch_traits(&manifest, profile.held_item_qname)?;
     let item_type_traits = epoch_traits(&manifest, "ItemType")?;
     let game_stats_traits = epoch_traits(&manifest, "GameStats")?;
-    let game_settings_traits = epoch_traits(&manifest, "_-71N")?;
+    let game_settings_traits = epoch_traits(&manifest, profile.game_settings_qname)?;
     let scoring_type_traits = epoch_traits(&manifest, "ScoringType")?;
     let input_enabled = manifest
         .get("symbols")
@@ -2250,6 +2381,30 @@ pub fn generate_ct(args: &GenerateCeTableArgs) -> Result<(), Box<dyn std::error:
     let e_input = l.input_controller;
     let e_game_backref = l.game_backref;
 
+    let g = l.game_layout();
+    let gameplay_pool_index = if l.gameplay_abc_sha256
+        == crate::live::runtime::entity_layout::BUILD_8771A971_GAMEPLAY_ABC_SHA256
+    {
+        // 668 is a BattlePass popup pool on this build; gameplay moved to 670.
+        670
+    } else if l.gameplay_abc_sha256 == BUILD_25942757_GAMEPLAY_ABC_SHA256 {
+        668
+    } else {
+        646
+    };
+    let item_id_offset = l.item_id_offset();
+    let g_settings = g.settings;
+    let g_remaining_match_seconds = g.remaining_match_seconds;
+    let g_remaining_round_seconds = g.remaining_round_seconds;
+    let g_alt_current_time = g.alt_current_time;
+    let g_alt_previous_time = g.alt_previous_time;
+    let g_primary_current_time = g.primary_current_time;
+    let g_primary_previous_time = g.primary_previous_time;
+    let g_clock_mode = g.clock_mode;
+    let g_secondary_state_flags = g.secondary_state_flags;
+    let g_state_flags = g.state_flags;
+    let g_roster = l.roster_offset;
+    let g_local = l.local_entity_offset;
     let lua = format!(
         r#"-- Generated by brawlhalla-dumper. READ-ONLY Phase 4C prototype.
 -- Build SHA-256: {air_sha}
@@ -2464,7 +2619,7 @@ local function build_ok(air)
   return true, 'current build structurally matched'
 end
 local function roster_contains(game, entity, air)
-  local vec=rq(game+0x580); if not sane(vec) or rq(vec)~=air+OBJECT_VECTOR_VPTR_RVA then return false end
+  local vec=rq(game+0x{g_roster:X}); if not sane(vec) or rq(vec)~=air+OBJECT_VECTOR_VPTR_RVA then return false end
   local len=u32(ri(vec+0x40)); if len==nil or len>64 then return false end
   local data=rq(vec+0x38); if not sane(data) or rq(data)~=air+TRACED_ATOM_LIST_VPTR_RVA then return false end
   local cookie=u32(ri(data+0x08)); local secret=u32(ri(air+VECTOR_SECRET_RVA))
@@ -2682,15 +2837,15 @@ local function input_state(entity, air)
   return {{controller=ic,mask=mask,committed=committed,device=device,device_name=deviceNames[device+1],source_changed=changed,mirror_horizontal=mirror,direction_tick=directionTick,action_tick=actionTick,directions=table.concat(dirs,'+'),raw_keyboard=raw,keyboard=keyboard,keyboard_status=keyboardStatus,keyboard_down_mask=keyboardDown,keyboard_action_mask=keyboardAction,gamepad=gamepad,replay_device=replay}},nil
 end
 local function simulation_clock()
-  local g=u32(ri(GAME+0x214)); local z=u32(ri(GAME+0x210)); local mode=u32(ri(GAME+0x1A4))
+  local g=u32(ri(GAME+0x{g_state_flags:X})); local z=u32(ri(GAME+0x{g_secondary_state_flags:X})); local mode=u32(ri(GAME+0x{g_clock_mode:X}))
   if g==nil or z==nil or mode==nil then return nil,'simulation clock selector unreadable' end
   local primary=false
   local direct={{2,4,1024,2048,8192,262144,524288,4194304}}
   for _,b in ipairs(direct) do if bit_on(g,b) then primary=true break end end
   if not primary and (bit_on(g,32768) or (bit_on(g,32) and bit_on(z,32768))) then primary=true end
   if not primary and mode==2 and (bit_on(g,16) or (bit_on(g,32) and bit_on(z,16))) then primary=true end
-  local cur=u32(ri(GAME+(primary and 0x168 or 0x124)))
-  local prev=u32(ri(GAME+(primary and 0x174 or 0x134)))
+  local cur=u32(ri(GAME+(primary and 0x{g_primary_current_time:X} or 0x{g_alt_current_time:X})))
+  local prev=u32(ri(GAME+(primary and 0x{g_primary_previous_time:X} or 0x{g_alt_previous_time:X})))
   if cur==nil or prev==nil then return nil,'simulation clock values unreadable' end
   return {{current=cur,previous=prev,source=primary and '_-j3f/_-V3' or '_-on/_-A1g'}},nil
 end
@@ -2849,7 +3004,7 @@ local function entity_status(entity, air)
   local stunned=h3w_bool(ri(entity+E_STUNNED)); if stunned==nil then return nil,'stunned packed bool invalid' end
   local stats=rq(entity+E_GAME_STATS); if not typed(stats,TRAITS_GAME_STATS,air) then return nil,'GameStats identity mismatch' end
   local deaths=u32(ri(stats+0x8C)); if deaths==nil then return nil,'Deaths unreadable' end
-  local settings=rq(GAME+0x540); if not typed(settings,TRAITS_GAME_SETTINGS,air) then return nil,'GameSettings identity mismatch' end
+  local settings=rq(GAME+0x{g_settings:X}); if not typed(settings,TRAITS_GAME_SETTINGS,air) then return nil,'GameSettings identity mismatch' end
   local starting=u32(ri(settings+0x28)); if starting==nil then return nil,'StartingLives unreadable' end
   local remaining=nil
   if starting>0 then
@@ -2859,14 +3014,14 @@ local function entity_status(entity, air)
   return {{state_id=state,stunned=stunned,deaths=deaths,starting_lives=starting,lives_remaining=remaining}},nil
 end
 local function match_context(air)
-  local settings=rq(GAME+0x540); if not typed(settings,TRAITS_GAME_SETTINGS,air) then return nil,'GameSettings identity mismatch' end
+  local settings=rq(GAME+0x{g_settings:X}); if not typed(settings,TRAITS_GAME_SETTINGS,air) then return nil,'GameSettings identity mismatch' end
   local starting=u32(ri(settings+0x28)); local score=u32(ri(settings+0x2C)); local rounddur=u32(ri(settings+0x30))
   local maxp=u32(ri(settings+0x34)); local speed=u32(ri(settings+0x40)); local duration=u32(ri(settings+0x4C)); local damage=u32(ri(settings+0x50))
   if starting==nil or score==nil or rounddur==nil or maxp==nil or speed==nil or duration==nil or damage==nil then return nil,'match settings scalar read failed' end
   local scoring=rq(settings+0x58); if not typed(scoring,TRAITS_SCORING_TYPE,air) then return nil,'ScoringType identity mismatch' end
   local scoringId=u32(ri(scoring+0x8C)); if scoringId==nil or scoringId>=128 then return nil,'ScoringID invalid' end
   local scoringName=tamarin_string(rq(scoring+0xD8))
-  local remain=u32(ri(GAME+0x12C)); local roundremain=u32(ri(GAME+0x18C)); if remain==nil or roundremain==nil then return nil,'match timer read failed' end
+  local remain=u32(ri(GAME+0x{g_remaining_match_seconds:X})); local roundremain=u32(ri(GAME+0x{g_remaining_round_seconds:X})); if remain==nil or roundremain==nil then return nil,'match timer read failed' end
   if duration==0 then
     if remain~=0 then return nil,'zero-duration mode has nonzero match countdown' end
   elseif remain>duration+6 then
@@ -2895,7 +3050,7 @@ local function combat(entity, air)
   if held~=0 then
     if not typed(held,TRAITS_HELD,air) then return nil,nil,nil,'held item invalid' end
     local it=rq(held+0x48); if not typed(it,TRAITS_ITEM_TYPE,air) then return nil,nil,nil,'ItemType invalid' end
-    itemId=u32(ri(it+0xD8)); local weapon=u32(ri(it+0x24)); if itemId==nil or itemId==0 or itemId>4095 or (weapon~=0 and weapon~=1) then return nil,nil,nil,'ItemType values invalid' end
+    itemId=u32(ri(it+0x{item_id_offset:X})); local weapon=u32(ri(it+0x24)); if itemId==nil or itemId==0 or itemId>4095 or (weapon~=0 and weapon~=1) then return nil,nil,nil,'ItemType values invalid' end
     local itemName=tamarin_string(rq(it+0x168))
     itemText=(itemName and (itemName..' (ItemID '..tostring(itemId)..')') or ('ItemID '..tostring(itemId)))..(weapon==1 and ' [weapon]' or '')
   end
@@ -2987,7 +3142,7 @@ local function startRebind(pid)
   rebindWorkerError=nil
   local ok,worker=pcall(createThread,function(t)
     local okRun,out,code=pcall(function()
-      return runCommand(DUMPER_EXE,{{'ce-rebind','--out-dir',REBIND_DIR,'--pool-index','646','--max-scan-mib','1024','--pretty'}},DUMPER_WORKDIR)
+      return runCommand(DUMPER_EXE,{{'ce-rebind','--out-dir',REBIND_DIR,'--pool-index','{gameplay_pool_index}','--max-scan-mib','1024','--pretty'}},DUMPER_WORKDIR)
     end)
     if okRun then
       rebindWorkerExit=code
@@ -3052,7 +3207,7 @@ local function tick()
   if pid~=EXPECTED_PID then startRebind(pid); return end
   local air=getAddressSafe(AIR_MODULE); local ok,why=build_ok(air); if not ok then invalidate(why); return end
   if not typed(GAME,TRAITS_GAME,air) then invalidate('GameType root identity mismatch'); return end
-  local entity=rq(GAME+0x600); if not typed(entity,TRAITS_ENTITY,air) then invalidate('local Entity identity mismatch'); return end
+  local entity=rq(GAME+0x{g_local:X}); if not typed(entity,TRAITS_ENTITY,air) then invalidate('local Entity identity mismatch'); return end
   if rq(entity+E_GAME_BACKREF)~=GAME or not roster_contains(GAME,entity,air) then invalidate('local Entity not in authenticated roster'); return end
   local eid=u32(ri(entity+E_ENTITY_ID)); local team=u32(ri(entity+E_TEAM)); local damage=rd(entity+E_DAMAGE); if eid==nil or team==nil or damage==nil then invalidate('gameplay scalar read failed'); return end
   local wx,wy,perr=position(entity,air); if perr then invalidate(perr); return end
@@ -3542,6 +3697,174 @@ mod ct_tests {
         assert!(!text.contains("entity+0x380"));
         assert!(!text.to_ascii_lowercase().contains("writeinteger("));
         assert!(!text.to_ascii_lowercase().contains("autoassemble("));
+        let _ = fs::remove_file(manifest_path);
+        let _ = fs::remove_file(out);
+    }
+
+    #[test]
+    fn current_build_ct_and_recipes_use_migrated_roots_and_item_id() {
+        let mut manifest: Value = serde_json::from_str(
+            &fs::read_to_string("tests/fixtures/ce_semantic_manifest.json").unwrap(),
+        )
+        .unwrap();
+        let template: Value = serde_json::from_str(include_str!(
+            "../tests/fixtures/readonly_recipe_template.json"
+        ))
+        .unwrap();
+        manifest["symbols"] = template["symbols"].clone();
+        for (qname, size, address) in [
+            ("_-c1J", "0xA8", "0x000004A183000008"),
+            ("_-t3B", "0x78", "0x000004A183000010"),
+        ] {
+            manifest["epoch_evidence"]["type_traits"]
+                .as_array_mut()
+                .unwrap()
+                .push(json!({"qname":qname,"instance_size":size,"epoch_traits_address":address}));
+        }
+        let profile = ce_build_profile(BUILD_25942757_GAMEPLAY_ABC_SHA256).unwrap();
+        rewrite_profile_text(&mut manifest, profile);
+        manifest["gameplay_abc_sha256"] = json!(BUILD_25942757_GAMEPLAY_ABC_SHA256);
+        manifest["entity_layout_profile"] = json!("build_25942757");
+        manifest["root_recovery"]["roster_offset"] = json!("0x598");
+        manifest["root_recovery"]["local_entity_offset"] = json!("0x620");
+        let symbols = manifest["symbols"].as_array_mut().unwrap();
+        apply_ce_build_profile_to_symbols(symbols, profile).unwrap();
+        let value = |id: &str, step: usize| {
+            symbols.iter().find(|s| s["id"] == id).unwrap()["steps"][step]["value"]
+                .as_str()
+                .unwrap()
+                .to_string()
+        };
+        assert_eq!(value("local.entity_ptr", 0), "0x620");
+        assert_eq!(value("local.item_id", 3), "0xDC");
+        assert_eq!(value("match.configured_starting_lives", 0), "0x558:_-I3W");
+        assert_eq!(value("match.remaining_seconds", 0), "0x130");
+        assert_eq!(value("match.round_remaining_seconds", 0), "0x190");
+        let manifest_path = temp_path("current_build_manifest.json");
+        let out = temp_path("current_build.ct");
+        fs::write(
+            &manifest_path,
+            serde_json::to_vec_pretty(&manifest).unwrap(),
+        )
+        .unwrap();
+        generate_ct(&GenerateCeTableArgs {
+            manifest: manifest_path.clone(),
+            out: out.clone(),
+        })
+        .unwrap();
+        let lua = fs::read_to_string(&out).unwrap();
+        for expected in [
+            "game+0x598",
+            "GAME+0x620",
+            "GAME+0x558",
+            "GAME+0x218",
+            "GAME+0x214",
+            "GAME+0x1A8",
+            "primary and 0x16C or 0x128",
+            "primary and 0x178 or 0x138",
+            "it+0xDC",
+            "'--pool-index','668'",
+        ] {
+            assert!(lua.contains(expected), "missing {expected}");
+        }
+        assert!(!lua.contains("GAME+0x540"));
+        assert!(!lua.contains("game+0x580"));
+        let _ = fs::remove_file(manifest_path);
+        let _ = fs::remove_file(out);
+    }
+
+    #[test]
+    fn build_8771a971_profile_pins_corrected_input_and_keyboard_classes() {
+        let profile = ce_build_profile(
+            crate::live::runtime::entity_layout::BUILD_8771A971_GAMEPLAY_ABC_SHA256,
+        )
+        .unwrap();
+        assert_eq!(profile.input_controller_qname, "_-02v");
+        assert_eq!(profile.keyboard_qname, "_-x3N");
+        assert_eq!(profile.game_type_qname, "_-63d");
+        assert_eq!(profile.camera_qname, "_-t4Q");
+        assert_eq!(profile.entity_layout.profile_name, "build_8771a971");
+    }
+
+    #[test]
+    fn build_8771a971_ct_uses_derived_entity_slots_state_flags_and_pool_670() {
+        let mut manifest: Value = serde_json::from_str(
+            &fs::read_to_string("tests/fixtures/ce_semantic_manifest.json").unwrap(),
+        )
+        .unwrap();
+        let template: Value = serde_json::from_str(include_str!(
+            "../tests/fixtures/readonly_recipe_template.json"
+        ))
+        .unwrap();
+        manifest["symbols"] = template["symbols"].clone();
+        for (qname, size, address) in [
+            ("_-c1J", "0xA8", "0x000004A183000008"),
+            ("_-t3B", "0x78", "0x000004A183000010"),
+        ] {
+            manifest["epoch_evidence"]["type_traits"]
+                .as_array_mut()
+                .unwrap()
+                .push(json!({"qname":qname,"instance_size":size,"epoch_traits_address":address}));
+        }
+        let sha = crate::live::runtime::entity_layout::BUILD_8771A971_GAMEPLAY_ABC_SHA256;
+        let profile = ce_build_profile(sha).unwrap();
+        rewrite_profile_text(&mut manifest, profile);
+        manifest["gameplay_abc_sha256"] = json!(sha);
+        manifest["entity_layout_profile"] = json!("build_8771a971");
+        manifest["root_recovery"]["roster_offset"] = json!("0x598");
+        manifest["root_recovery"]["local_entity_offset"] = json!("0x620");
+        let symbols = manifest["symbols"].as_array_mut().unwrap();
+        apply_ce_build_profile_to_symbols(symbols, profile).unwrap();
+        let value = |id: &str, step: usize| {
+            symbols.iter().find(|s| s["id"] == id).unwrap()["steps"][step]["value"]
+                .as_str()
+                .unwrap()
+                .to_string()
+        };
+        assert_eq!(value("local.entity_id", 0), "0x258");
+        assert_eq!(value("local.world_x", 0), "0x2E0");
+        assert_eq!(value("local.world_x", 1), "Entity+0x19C");
+        assert_eq!(value("local.velocity_y", 1), "Entity+0x2CC");
+        assert_eq!(value("local.air_jumps_used", 0), "0x29C");
+        assert_eq!(value("local.air_jumps_used", 1), "0x24");
+        assert_eq!(value("local.entity_state_id", 0), "0x254");
+        assert_eq!(value("local.input_mask", 0), "0x388:_-02v");
+        assert!(value("match.simulation_time_ms", 0).contains("state +0x21C, secondary +0x218"));
+        let manifest_path = temp_path("build_8771a971_manifest.json");
+        let out = temp_path("build_8771a971.ct");
+        fs::write(
+            &manifest_path,
+            serde_json::to_vec_pretty(&manifest).unwrap(),
+        )
+        .unwrap();
+        generate_ct(&GenerateCeTableArgs {
+            manifest: manifest_path.clone(),
+            out: out.clone(),
+        })
+        .unwrap();
+        let lua = fs::read_to_string(&out).unwrap();
+        for expected in [
+            "local E_TEAM = 0x198",
+            "local E_POS_X = 0x19C",
+            "local E_ENTITY_ID = 0x258",
+            "local E_POS_Y = 0x3C",
+            "local E_POS_STORE = 0x2E0",
+            "local E_STATE = 0x254",
+            "local E_VEL_X = 0x15C",
+            "local E_VEL_Y = 0x2CC",
+            "local E_AIR_JUMP_KEY = 0x24",
+            "local E_AIR_JUMPS = 0x29C",
+            "local E_INPUT = 0x388",
+            "local E_GAME_BACKREF = 0x518",
+            "GAME+0x21C",
+            "GAME+0x218",
+            "'--pool-index','670'",
+        ] {
+            assert!(lua.contains(expected), "missing {expected}");
+        }
+        assert!(!lua.contains("local E_POS_STORE = 0x430"));
+        assert!(!lua.contains("'--pool-index','668'"));
+        assert!(!lua.to_ascii_lowercase().contains("writeinteger("));
         let _ = fs::remove_file(manifest_path);
         let _ = fs::remove_file(out);
     }

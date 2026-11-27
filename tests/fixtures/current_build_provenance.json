@@ -1,0 +1,95 @@
+{
+  "gameplay_abc_sha256": "7d308423eaebcc82dfdda4ecc0e57d3abe78569534023aa7f9d776f626356db9",
+  "entity_layout_profile": {
+    "gameplay_abc_sha256": "7d308423eaebcc82dfdda4ecc0e57d3abe78569534023aa7f9d776f626356db9",
+    "name": "build_25942757"
+  },
+  "static_semantic_provenance": {
+    "camera_view": {
+      "current_bounds": "_-m3k@0x68",
+      "evidence": "current CameraController code constructs entity framing bounds, clamps target to level bounds, copies current bounds to world transform, and records screen dimensions",
+      "level_bounds": "_-4A@0x78",
+      "screen_height": "_-K2A@0xA8",
+      "screen_width": "_-X3j@0x98",
+      "shake_offset": "_-E5g@0x48",
+      "target_bounds": "_-V3x@0x50",
+      "tracked_bounds": "_-kI@0x40"
+    },
+    "combat_state": {
+      "active_power": "_-F5q._-x1u@0xE8:_-P17",
+      "entity_handler": "build_scoped_power_handler@0x4C8:_-F5q",
+      "evidence": "current exact ABC parses ItemID into _-L65 and PowerID into _-j4; every non-null live subobject is gated by exact current Traits* identity from the validated class catalog",
+      "held_item": "_-F5q._-83h@0xD0:_-s2m",
+      "held_item_type": "_-s2m._-w5D@0x48:ItemType",
+      "item_id": "ItemType._-32f@0xDC",
+      "item_weapon_flag": "ItemType._-M6V@0x24",
+      "power_id": "PowerType._-j4@0x2C",
+      "power_type": "_-P17._-uM@0xE8:PowerType"
+    },
+    "controlled_entity": {
+      "assignment_site": "GameType::_-i1z(Entity, _-IS)",
+      "control_record": "_-IS{mType,mControllerID}",
+      "declared_type": "Entity",
+      "offset": "0x620",
+      "promotion_rule": "exact Entity identity + GameType backref + membership in validated 0x598 roster",
+      "runtime_field": "build_scoped_controlled_entity"
+    },
+    "entity_damage": {
+      "declared_type": "Number",
+      "evidence": "initialized to zero, incremented by damage input, bounded, consumed by damage-dependent presentation/scoring, direct getter",
+      "offset": "0x5D8",
+      "runtime_field": "build_scoped_damage"
+    },
+    "entity_identity": {
+      "entity_id_field": "build_scoped_entity_id",
+      "entity_id_offset": "0x260",
+      "evidence": "build-scoped source alignment plus exact live roster validation; offsets are selected by gameplay ABC SHA-256",
+      "team_id_field": "build_scoped_team_id",
+      "team_id_offset": "0x1B4"
+    },
+    "entity_position": {
+      "evidence": "current code accesses coordinates through N3m.R63(J13/e2n); live backing Vector.<Number> length 32 validated by native vptr and smash cookie",
+      "store_field": "build_scoped_position_store",
+      "store_offset": "0x430",
+      "store_runtime_class": "build_scoped_number_store",
+      "vector_field": "number_vector",
+      "vector_offset": "0x20",
+      "x_register_field": "build_scoped_position_x_register",
+      "x_register_offset": "0x2C",
+      "y_register_field": "build_scoped_position_y_register",
+      "y_register_offset": "0x64"
+    },
+    "entity_roster": {
+      "declared_type": "Vector.<Entity>",
+      "evidence": "iterated as the main Entity collection; insertion uses push(param1); reset sets length=0",
+      "offset": "0x598",
+      "runtime_field": "build_scoped_game_entity_roster"
+    },
+    "entity_status": {
+      "deaths": "GameStats._-U1G@0x8C",
+      "evidence": "current ABC explicitly diagnoses _-y25 as entity state; combat/training telemetry exports Entity._-II() as Stunned/TargetStunned; GameStats._-U1G is incremented on death and serialized as Deaths; current game code computes livesRemaining as StartingLives - Deaths",
+      "game_settings": "GameType._-d3Y@0x558:_-I3W",
+      "game_stats": "build_scoped@0x448:GameStats",
+      "starting_lives": "_-I3W._-81d@0x28",
+      "state_id": "build_scoped@0x25C",
+      "stunned": "build_scoped randomized bool @0x1CC"
+    },
+    "game_state_flags": {
+      "declared_type": "uint",
+      "note": "raw exact-build state bitfield; value 0x8 is repeatedly assigned by reset/exit/front-end transition paths",
+      "offset": "0x218",
+      "runtime_field": "build_scoped_game_state_flags"
+    },
+    "movement_state": {
+      "air_jump_counter": "encoded@0x2A4 XOR key@0x1F8; max=2",
+      "airborne": "build_scoped randomized bool @0x2D4",
+      "dodge_active": "build_scoped randomized bool @0x238",
+      "dodge_direction": "build_scoped@0x278",
+      "dodge_type": "build_scoped@0x26C",
+      "evidence": "exact gameplay-ABC source alignment plus live randomized-boolean, register, vector-vptr, length, and smash-cookie validation",
+      "facing": "build_scoped randomized bool @0x1D8",
+      "velocity_x_register": "build_scoped@0x164 -> position-store Number register",
+      "velocity_y_register": "build_scoped@0x38 -> position-store Number register"
+    }
+  }
+}

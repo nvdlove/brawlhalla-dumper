@@ -9,19 +9,27 @@ A read-only Brawlhalla reverse-engineering toolkit for deterministic SWF/ABC ana
 
 ## Current status
 
-The current pinned build is fully validated for the modeled offline gameplay snapshot.
+**Build 26796548** (gameplay ABC `8771a971…3e82`) is supported with **statically derived** offsets; its live Training Room `ce-rebind` pass is still pending. See [the build update notes](docs/OFFSET_UPDATE_8771A971.md).
 
-- Adobe AIR SHA-256: `714be535cf0abb294041d354d9d8a57de4f47a414cbeb7a3105ee9798d9669e4`
-- Runtime gameplay classes: `815 / 815`
+- Adobe AIR SHA-256: `714be535cf0abb294041d354d9d8a57de4f47a414cbeb7a3105ee9798d9669e4` (unchanged)
+- Gameplay classes: `860` · live gameplay pool `670`
+- Entity layout: 38 semantics re-derived; three independent alignment chains agree on every field
+- CE recipes cross-checked against the last live-validated build: 102 fields, 26 moved (all Entity), 74 unchanged
 - Self-healing semantic manifest: **112 symbols**
 - Hit-parameter semantics: **19 first-class symbols**
 - Input semantics: **12 first-class symbols**
-- Final `ce-rebind`: **9 / 9 PASS**
-- Rust tests: **369 / 369 PASS**
-- Schema/integration tests: **84 / 84 PASS**
-- Combined tests: **453 / 453 PASS**
-- Passive live soak: **100 / 100 samples, 0 failed checks**
+- Rust tests: **417 / 417 PASS**
+- Schema/integration tests: **173 / 173 PASS**
 - Generated Cheat Engine table: **read-only; no write/freeze/AutoAssembler path**
+
+Every supported build is selected by exact gameplay ABC SHA-256; unknown builds fail closed.
+
+| Build | Gameplay ABC | Status |
+|---|---|---|
+| 26796548 | `8771a971…` | static-derived, live pass pending |
+| 25942757 | `7d308423…` | live-validated: `ce-rebind` 9 / 9, 25-sample passive soak |
+| scrambled | `ada232fb…` | live-validated |
+| legacy | `ee6e68d4…` | live-validated: 100-sample passive soak |
 
 ---
 
@@ -60,7 +68,7 @@ If the expected build identity, runtime relationships, object identities, or sem
 The current read-only runtime pipeline validates and exposes:
 
 - runtime PoolObject / Traits / TraitsBindings / class metadata
-- all 815 gameplay runtime classes
+- every gameplay runtime class (860 on the current build)
 - Entity / GameType / CameraController identity and live roots
 - local player and roster membership
 - world/screen position and velocity
@@ -74,9 +82,9 @@ The current read-only runtime pipeline validates and exposes:
 - current-cast hit parameters
 - damage / impulse / stun / cooldown fields
 - InputController state
-- standard keyboard `_ -t3B` identity
-- raw keyboard down mask (`E50`)
-- action mask (`Q4u`)
+- standard keyboard identity (build-scoped qname)
+- raw keyboard down mask
+- action-this-frame mask
 
 The generated CE dashboard is a viewer over authenticated runtime semantics and does not mutate game memory.
 
@@ -99,25 +107,27 @@ Static SWF/ABC analysis does not require the game to be running.
 ### Build
 
 ```powershell
-cargo build
+cargo build --release --bin brawlhalla-dumper
 ```
+
+Use the release binary for live commands; the debug build can overflow its initial Windows stack.
 
 ### Static SWF analysis
 
 ```powershell
-cargo run -- analyze-swf --input <game-or-test-swf> --out output/abc_dump.json
+cargo run --release --bin brawlhalla-dumper -- analyze-swf --input <game-or-test-swf> --out output/abc_dump.json
 ```
 
 ### Static AS3 analysis
 
 ```powershell
-cargo run -- analyze-as3 --input <decompiled-as3-directory> --out output/as3_dump.json
+cargo run --release --bin brawlhalla-dumper -- analyze-as3 --input <decompiled-as3-directory> --out output/as3_dump.json
 ```
 
 ### Fingerprint the running game
 
 ```powershell
-cargo run -- live fingerprint --out output/live/runtime_fingerprint.json --modules-out output/live/modules.json
+cargo run --release --bin brawlhalla-dumper -- live fingerprint --out output/live/runtime_fingerprint.json --modules-out output/live/modules.json
 ```
 
 ### Build a validated gameplay snapshot
@@ -129,8 +139,10 @@ Runtime roots and classes must first be authenticated for the current process ep
 A complete current-epoch workflow is available through `ce-rebind`:
 
 ```powershell
-cargo run -- ce-rebind --out-dir output/ce/current --pool-index 646 --max-scan-mib 1024 --pretty
+cargo run --release --bin brawlhalla-dumper -- ce-rebind --out-dir output/ce/current --pool-index 670 --max-scan-mib 1024 --pretty
 ```
+
+The gameplay pool index is build-specific: `670` for 26796548, `668` for 25942757, `646` for the older builds.
 
 A successful run performs the full chain:
 
@@ -218,6 +230,19 @@ This reduces reliance on long-lived stale pointers and makes runtime failures ex
 
 ---
 
+## Updating after a game patch
+
+Every patch re-scrambles the gameplay ABC: identifiers rotate and fields are reordered inside each typed pool, so raw offsets rot. `tools/rebind` regenerates them without the game running:
+
+```powershell
+cd tools/rebind
+.\run_rebind.ps1
+```
+
+It extracts the gameplay ABC from `BrawlhallaAir.swf`, analyzes it, decompiles it with FFDec (Java 8+), line-aligns `Entity` against two previously mapped builds and emits `entity_layout_profile.json`. The profile is `static_only_pending_live_validation` until `ce-rebind` passes against the running game. The [26796548 update notes](docs/OFFSET_UPDATE_8771A971.md) walk through a full re-derivation, including a third chain that translates every CE recipe from the last live-validated build.
+
+---
+
 ## Semantic coverage
 
 The current manifest contains **112 first-class semantic symbols** across multiple gameplay groups, including:
@@ -282,7 +307,9 @@ Physical keyboard-transition witnessing is treated separately from passive runti
 ## Current limitations
 
 - Live validation is currently pinned to a known Adobe AIR build.
+- Build 26796548 offsets are statically derived; its live `ce-rebind` pass is pending.
 - Runtime semantics may require rediscovery after a game or AIR update.
+- The `offline-training-esp` overlays carry layouts for the legacy and ada232 builds only.
 - The project does not claim compatibility with every historical or future Brawlhalla build.
 - Some runtime states require those gameplay conditions to be active before they can be witnessed.
 - Physical keyboard-transition validation is separate from passive input-state validation.
@@ -317,23 +344,26 @@ This repository does **not** implement:
 ## Build and test
 
 ```powershell
-cargo fmt --all -- --check
-cargo check
-cargo test
-cargo clippy --all-targets -- -D warnings
-cargo build
+cargo test --offline --release --bin brawlhalla-dumper --test schema_validation
+cargo clippy --release --all-targets
+cargo build --release
 ```
 
-Current validated result:
+Current result:
 
 ```text
-Rust tests:               369 / 369 PASS
-Schema/integration tests:  84 / 84 PASS
-Combined:                 453 / 453 PASS
-Clippy strict:            PASS
-ce-rebind:                  9 / 9 PASS
-Passive live soak:        100 / 100 PASS
+Rust tests:               417 / 417 PASS
+Schema/integration tests: 173 / 173 PASS
+Combined:                 590 / 590 PASS
+Release build:            PASS
+Clippy:                   4 pre-existing lints in the dumper crate
+                          (chunks_exact, question_mark);
+                          f32-fallback / is_multiple_of in the GUI/ESP binaries
+ce-rebind (25942757):     9 / 9 PASS
+ce-rebind (26796548):     pending live Training Room run
 ```
+
+142 of the schema/integration tests validate generated artifacts under `output/`, which are not published. On a fresh clone the Rust tests and the fixture-backed schema tests (31) pass; the rest need those artifacts produced by a local run first.
 
 ---
 
@@ -368,7 +398,11 @@ src/
     ├── swf/
     ├── abc/
     └── semantic_bridge.rs
+
+tools/rebind/               patch-day ABC extraction, decompile and source alignment
 ```
+
+The platform commands (`fingerprint`, `pe`, `classes`, `layouts`, `offsets`, `signatures`, `symbols`, `dump`, `compare`, `builds`, `snapshot`, `verify`, `doctor`) live in their own modules under `src/` and share one build-identity and output envelope (`src/core`).
 
 ---
 

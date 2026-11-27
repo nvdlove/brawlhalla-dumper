@@ -1955,6 +1955,14 @@ mod windows_impl {
             size: attach.air_size,
         };
         let bridge: Value = serde_json::from_str(&std::fs::read_to_string(&args.bridge_path)?)?;
+        let abc_hash = bridge
+            .get("abc_sha256")
+            .and_then(Value::as_str)
+            .ok_or_else(|| LiveError::Other("semantic bridge missing gameplay ABC hash".into()))?;
+        let layout = crate::live::runtime::entity_layout::entity_layout_for_abc_sha256(abc_hash)
+            .ok_or_else(|| {
+                LiveError::Other(format!("no exact instance-root layout for {abc_hash}"))
+            })?;
         let mappings = bridge
             .get("mappings")
             .and_then(|v| v.as_array())
@@ -2088,16 +2096,16 @@ mod windows_impl {
             // sample as terminal. Each non-empty candidate is still validated by
             // inspect_entity_vector(), including Entity identity and +0x518 Game
             // back-reference.
-            let mut entities_vector = mem.read_u64(g + 0x580).ok();
-            let mut scalar_entity = mem.read_u64(g + 0x600).ok();
+            let mut entities_vector = mem.read_u64(g + layout.roster_offset).ok();
+            let mut scalar_entity = mem.read_u64(g + layout.local_entity_offset).ok();
             let mut roster_attempts = 0usize;
             let mut roster = None;
 
             if let (Some(vtable), Some(instance_size)) = (entity_vtable, entity_instance_size) {
                 for attempt in 0..ROSTER_REACQUIRE_ATTEMPTS {
                     roster_attempts = attempt + 1;
-                    entities_vector = mem.read_u64(g + 0x580).ok();
-                    scalar_entity = mem.read_u64(g + 0x600).ok();
+                    entities_vector = mem.read_u64(g + layout.roster_offset).ok();
+                    scalar_entity = mem.read_u64(g + layout.local_entity_offset).ok();
 
                     match entities_vector {
                         Some(vector) if vector != 0 => {
@@ -2151,7 +2159,7 @@ mod windows_impl {
                             "game": hex64(g),
                             "entity": hex64(entity),
                             "entity_game_offset": "0x518",
-                            "game_entities_vector_offset": "0x580",
+                            "game_entities_vector_offset": format!("0x{:X}", layout.roster_offset),
                             "vector_index": entry.index,
                             "storage": "Vector.<Entity> AtomList entry; object tag 0x1",
                             "source": "validated_entity_roster",
@@ -2161,21 +2169,21 @@ mod windows_impl {
                 }
                 entity_rosters.push(json!({
                     "game": hex64(g),
-                    "field_offset": "0x580",
+                    "field_offset": format!("0x{:X}", layout.roster_offset),
                     "reacquire_attempts": roster_attempts,
                     "snapshot": roster
                 }));
             } else if entities_vector == Some(0) {
                 entity_rosters.push(json!({
                     "game": hex64(g),
-                    "field_offset": "0x580",
+                    "field_offset": format!("0x{:X}", layout.roster_offset),
                     "reacquire_attempts": roster_attempts,
                     "status": "null_vector"
                 }));
             } else {
                 entity_rosters.push(json!({
                     "game": hex64(g),
-                    "field_offset": "0x580",
+                    "field_offset": format!("0x{:X}", layout.roster_offset),
                     "reacquire_attempts": roster_attempts,
                     "status": "unavailable"
                 }));
@@ -2202,7 +2210,7 @@ mod windows_impl {
             match (scalar_entity, entity_vtable, entity_instance_size) {
                 (Some(0), _, _) => scalar_entity_relations.push(json!({
                     "game": hex64(g),
-                    "field_offset": "0x600",
+                    "field_offset": format!("0x{:X}", layout.local_entity_offset),
                     "entity": hex64(0),
                     "status": "absent"
                 })),
@@ -2212,7 +2220,7 @@ mod windows_impl {
                     let roster_member = validated_roster_entities.contains(&entity);
                     scalar_entity_relations.push(json!({
                         "game": hex64(g),
-                        "field_offset": "0x600",
+                        "field_offset": format!("0x{:X}", layout.local_entity_offset),
                         "entity": hex64(entity),
                         "object_identity_valid": object_ok,
                         "validated_roster_member": roster_member,
@@ -2223,7 +2231,7 @@ mod windows_impl {
                 }
                 _ => scalar_entity_relations.push(json!({
                     "game": hex64(g),
-                    "field_offset": "0x600",
+                    "field_offset": format!("0x{:X}", layout.local_entity_offset),
                     "status": "unreadable_or_missing_entity_vtable"
                 })),
             }
@@ -2260,8 +2268,8 @@ mod windows_impl {
                 "camera_game_links": camera_game_links,
                 "current_layout_offsets": {
                     "entity_game": "0x518",
-                    "gametype_entities_vector": "0x580",
-                    "gametype_scalar_entity": "0x600",
+                    "gametype_entities_vector": format!("0x{:X}", layout.roster_offset),
+                    "gametype_scalar_entity": format!("0x{:X}", layout.local_entity_offset),
                     "camera_game": "0x80",
                     "vector_debug_created": format!("0x{:X}", VECTOR_DEBUG_CREATED_OFFSET),
                     "vector_atom_list_data": format!("0x{:X}", VECTOR_ATOM_LIST_DATA_OFFSET),
@@ -5768,12 +5776,49 @@ mod windows_impl {
         let power_object_qname = match entity_layout.profile_name {
             "legacy_ee6e68" => "_-P17",
             "scrambled_ada232" => "_-g4O",
+            // Build 25942757: identified structurally by the ActivePower slot
+            // fingerprint (facing_left 0x28, fire_complete 0x50, frames
+            // 0x74/0x7C/0xA0, cast index 0xB4) and confirmed by instance_size
+            // 0x178, which is the size this pin validates against.
+            "build_25942757" => "_-l4X",
+            // Build 8771a971: PowerHandler `_-t2E` +0xE8 is typed `_-O4h` (0x178);
+            // every ActivePower field the pins read kept its 25942757 offset.
+            "build_8771a971" => "_-O4h",
             other => {
                 return Err(LiveError::Other(format!(
                     "no exact combat PowerObject QName for Entity layout profile {other}"
                 )))
             }
         };
+        // The PowerHandler class is authored as the legacy `_-F5q` in the pin code;
+        // this build renamed it. Its instance size (0x150) is unchanged, so only
+        // the name needs substituting.
+        let power_handler_qname = match entity_layout.profile_name {
+            "legacy_ee6e68" => "_-F5q",
+            "scrambled_ada232" => "_-F5q",
+            "build_25942757" => "_-F5N",
+            "build_8771a971" => "_-t2E",
+            other => {
+                return Err(LiveError::Other(format!(
+                    "no exact PowerHandler QName for Entity layout profile {other}"
+                )))
+            }
+        };
+        // Per-build class names for the remaining pins (authored as legacy names).
+        let (held_item_local, game_settings_local, keyboard_local) =
+            match entity_layout.profile_name {
+                "legacy_ee6e68" | "scrambled_ada232" => ("_-s2m", "_-71N", "_-t3B"),
+                "build_25942757" => ("_-64Z", "_-I3W", "_-h5a"),
+                // Keyboard is `_-x3N` (InputController +0x70; its +0x58/+0x70 backrefs
+                // are typed `_-02v`/GameType). `_-x1x` shares the 0x78 size but is unrelated.
+                "build_8771a971" => ("_-U6E", "_-r1M", "_-x3N"),
+                other => {
+                    return Err(LiveError::Other(format!(
+                        "no exact item/settings/keyboard QNames for Entity layout profile {other}"
+                    )))
+                }
+            };
+        let _ = &keyboard_local;
         let class_catalog: Option<Value> = args
             .class_catalog_path
             .as_ref()
@@ -5792,10 +5837,10 @@ mod windows_impl {
                 ));
             }
             Some(CombatTypePins {
-                handler: combat_pin_from_catalog(catalog, "_-F5q", 0x150)?,
+                handler: combat_pin_from_catalog(catalog, power_handler_qname, 0x150)?,
                 power: combat_pin_from_catalog(catalog, power_object_qname, 0x178)?,
                 power_type: combat_pin_from_catalog(catalog, "PowerType", 0x5B8)?,
-                held_item: combat_pin_from_catalog(catalog, "_-s2m", 0x68)?,
+                held_item: combat_pin_from_catalog(catalog, held_item_local, 0x68)?,
                 item_type: combat_pin_from_catalog(catalog, "ItemType", 0x280)?,
             })
         } else {
@@ -5803,8 +5848,16 @@ mod windows_impl {
         };
         let status_pins = if let Some(catalog) = class_catalog.as_ref() {
             Some(StatusTypePins {
-                game_stats: status_pin_from_catalog(catalog, "GameStats", 0x130)?,
-                game_settings: status_pin_from_catalog(catalog, "_-71N", 0x68)?,
+                game_stats: status_pin_from_catalog(
+                    catalog,
+                    "GameStats",
+                    if entity_layout.profile_name == "build_8771a971" {
+                        0x120
+                    } else {
+                        0x130
+                    },
+                )?,
+                game_settings: status_pin_from_catalog(catalog, game_settings_local, 0x68)?,
                 scoring_type: status_pin_from_catalog(catalog, "ScoringType", 0x178)?,
             })
         } else {
@@ -5981,7 +6034,10 @@ mod windows_impl {
                 "_-75s@0x154 via _-II/_-h2n/_-H3w".to_string(),
                 "_-DN@0x448:GameStats".to_string(),
             ),
-            "scrambled_ada232" => (
+            // Build 25942757 shares the generic (layout-driven) provenance wording:
+            // these strings are documentation of where each offset came from, not
+            // inputs to any computation.
+            "scrambled_ada232" | "build_25942757" | "build_8771a971" => (
                 format!(
                     "build_scoped@0x{:X} -> position-store Number register",
                     entity_layout.velocity_x_register
@@ -6046,24 +6102,24 @@ mod windows_impl {
             },
             "static_semantic_provenance": {
                 "game_state_flags": {
-                    "runtime_field": "_-g1R",
-                    "offset": "0x214",
+                    "runtime_field": "build_scoped_game_state_flags",
+                    "offset": format!("0x{:X}", entity_layout.game_layout().state_flags),
                     "declared_type": "uint",
                     "note": "raw exact-build state bitfield; value 0x8 is repeatedly assigned by reset/exit/front-end transition paths"
                 },
                 "entity_roster": {
                     "runtime_field": "build_scoped_game_entity_roster",
-                    "offset": "0x580",
+                    "offset": format!("0x{:X}", entity_layout.roster_offset),
                     "declared_type": "Vector.<Entity>",
                     "evidence": "iterated as the main Entity collection; insertion uses push(param1); reset sets length=0"
                 },
                 "controlled_entity": {
                     "runtime_field": "build_scoped_controlled_entity",
-                    "offset": "0x600",
+                    "offset": format!("0x{:X}", entity_layout.local_entity_offset),
                     "declared_type": "Entity",
                     "assignment_site": "GameType::_-i1z(Entity, _-IS)",
                     "control_record": "_-IS{mType,mControllerID}",
-                    "promotion_rule": "exact Entity identity + GameType backref + membership in validated 0x580 roster"
+                    "promotion_rule": format!("exact Entity identity + GameType backref + membership in validated 0x{:X} roster", entity_layout.roster_offset)
                 },
                 "entity_identity": {
                     "entity_id_field": "build_scoped_entity_id",
@@ -6104,7 +6160,11 @@ mod windows_impl {
                     "entity_handler": format!("build_scoped_power_handler@0x{:X}:_-F5q", entity_layout.power_handler),
                     "held_item": "_-F5q._-83h@0xD0:_-s2m",
                     "held_item_type": "_-s2m._-w5D@0x48:ItemType",
-                    "item_id": "ItemType._-L65@0xD8",
+                    "item_id": match entity_layout.profile_name {
+                        "build_8771a971" => "ItemType._-92Q@0xDC",
+                        "build_25942757" => "ItemType._-32f@0xDC",
+                        _ => "ItemType._-L65@0xD8",
+                    },
                     "item_weapon_flag": "ItemType._-M6V@0x24",
                     "active_power": "_-F5q._-x1u@0xE8:_-P17",
                     "power_type": "_-P17._-uM@0xE8:PowerType",
@@ -6127,8 +6187,16 @@ mod windows_impl {
                     "stunned": status_stunned_provenance,
                     "game_stats": status_game_stats_provenance,
                     "deaths": "GameStats._-U1G@0x8C",
-                    "game_settings": "GameType._-I1j@0x540:_-71N",
-                    "starting_lives": "_-71N._-H50@0x28",
+                    "game_settings": match entity_layout.profile_name {
+                        "build_8771a971" => "GameType._-r1g@0x558:_-r1M",
+                        "build_25942757" => "GameType._-d3Y@0x558:_-I3W",
+                        _ => "GameType._-I1j@0x540:_-71N",
+                    },
+                    "starting_lives": match entity_layout.profile_name {
+                        "build_8771a971" => "_-r1M._-U4N@0x28",
+                        "build_25942757" => "_-I3W._-81d@0x28",
+                        _ => "_-71N._-H50@0x28",
+                    },
                     "evidence": "current ABC explicitly diagnoses _-y25 as entity state; combat/training telemetry exports Entity._-II() as Stunned/TargetStunned; GameStats._-U1G is incremented on death and serialized as Deaths; current game code computes livesRemaining as StartingLives - Deaths"
                 }
             },

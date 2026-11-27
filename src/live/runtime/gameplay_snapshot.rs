@@ -31,15 +31,18 @@ use crate::live::runtime::recovery_fields::{
 };
 use crate::live::runtime::state_fields::{capture_entity_state_with_layout, EntityStateSnapshot};
 use crate::live::runtime::status_fields::{
-    capture_entity_status_with_layout, capture_match_life_settings, EntityStatusSnapshot,
-    MatchLifeSettingsSnapshot, StatusTypePins,
+    capture_entity_status_with_layout, capture_match_life_settings_with_layout,
+    EntityStatusSnapshot, MatchLifeSettingsSnapshot, StatusTypePins,
 };
 use serde::Serialize;
 use std::collections::BTreeSet;
 
+#[cfg(test)]
 pub const GAME_ENTITIES_VECTOR_OFFSET: u64 = 0x580;
+#[cfg(test)]
 pub const GAME_CONTROLLED_ENTITY_OFFSET: u64 = 0x600;
 pub const CAMERA_GAME_OFFSET: u64 = 0x80;
+#[allow(dead_code)]
 pub const GAME_STATE_FLAGS_OFFSET: u64 = 0x214;
 
 #[derive(Debug, Clone)]
@@ -197,14 +200,17 @@ pub fn capture_gameplay_snapshot(
     .into();
 
     let game_state_flags = if game_ok {
-        read_u32(mem, roots.game.object_address + GAME_STATE_FLAGS_OFFSET)
+        read_u32(
+            mem,
+            roots.game.object_address + roots.entity_layout.game_layout().state_flags,
+        )
     } else {
         None
     };
     let game_state_flags_hex = game_state_flags.map(|v| format!("0x{v:08X}"));
 
     let vector_address = if game_ok {
-        mem.read_u64(roots.game.object_address + GAME_ENTITIES_VECTOR_OFFSET)
+        mem.read_u64(roots.game.object_address + roots.entity_layout.roster_offset)
             .ok()
     } else {
         None
@@ -256,14 +262,14 @@ pub fn capture_gameplay_snapshot(
     };
 
     let scalar = if game_ok {
-        mem.read_u64(roots.game.object_address + GAME_CONTROLLED_ENTITY_OFFSET)
+        mem.read_u64(roots.game.object_address + roots.entity_layout.local_entity_offset)
             .ok()
     } else {
         None
     };
     let controlled_entity = match scalar {
         Some(0) => ControlledEntitySnapshot {
-            field_offset: format!("0x{GAME_CONTROLLED_ENTITY_OFFSET:X}"),
+            field_offset: format!("0x{:X}", roots.entity_layout.local_entity_offset),
             object_address: None,
             status: "absent".into(),
             validated_roster_member: false,
@@ -280,7 +286,7 @@ pub fn capture_gameplay_snapshot(
             );
             let roster_member = validated_roster.contains(&object);
             ControlledEntitySnapshot {
-                field_offset: format!("0x{GAME_CONTROLLED_ENTITY_OFFSET:X}"),
+                field_offset: format!("0x{:X}", roots.entity_layout.local_entity_offset),
                 object_address: Some(hex64(object)),
                 status: if object_ok && roster_member {
                     "local_controlled_entity_confirmed_for_build"
@@ -295,14 +301,14 @@ pub fn capture_gameplay_snapshot(
             }
         }
         Some(object) => ControlledEntitySnapshot {
-            field_offset: format!("0x{GAME_CONTROLLED_ENTITY_OFFSET:X}"),
+            field_offset: format!("0x{:X}", roots.entity_layout.local_entity_offset),
             object_address: Some(hex64(object)),
             status: "entity_vtable_binding_invalid".into(),
             validated_roster_member: false,
             checks: Vec::new(),
         },
         None => ControlledEntitySnapshot {
-            field_offset: format!("0x{GAME_CONTROLLED_ENTITY_OFFSET:X}"),
+            field_offset: format!("0x{:X}", roots.entity_layout.local_entity_offset),
             object_address: None,
             status: "unreadable".into(),
             validated_roster_member: false,
@@ -340,10 +346,15 @@ pub fn capture_gameplay_snapshot(
             .find(|projection| &projection.object_address == address)
             .cloned()
     });
-    let match_life_settings = roots
-        .status_pins
-        .as_ref()
-        .map(|pins| capture_match_life_settings(mem, air, roots.game.object_address, pins));
+    let match_life_settings = roots.status_pins.as_ref().map(|pins| {
+        capture_match_life_settings_with_layout(
+            mem,
+            air,
+            roots.game.object_address,
+            pins,
+            roots.entity_layout,
+        )
+    });
     let simulation_time_ms = match_life_settings
         .as_ref()
         .and_then(|settings| settings.simulation_time_ms);
@@ -654,7 +665,7 @@ pub fn capture_gameplay_snapshot(
         entity_vtable_binding,
         game_state_flags,
         game_state_flags_hex,
-        roster_field_offset: format!("0x{GAME_ENTITIES_VECTOR_OFFSET:X}"),
+        roster_field_offset: format!("0x{:X}", roots.entity_layout.roster_offset),
         roster,
         controlled_entity,
         roster_entity_count,

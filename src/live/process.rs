@@ -69,7 +69,10 @@ pub fn normalize_arch(process_machine: u16) -> Option<Arch> {
 /// Whether an executable basename matches Brawlhalla (case-insensitive).
 pub fn is_brawlhalla_name(basename: &str) -> bool {
     let lower = basename.to_ascii_lowercase();
-    lower.contains("brawlhalla") || lower.contains("brawl halla")
+    matches!(
+        lower.as_str(),
+        "brawlhalla.exe" | "brawlhalla" | "brawl halla.exe" | "brawl halla"
+    )
 }
 
 /// A process candidate discovered during automatic selection.
@@ -150,7 +153,9 @@ mod tests {
         assert!(is_brawlhalla_name("Brawlhalla.exe"));
         assert!(is_brawlhalla_name("BRAWLHALLA.EXE"));
         assert!(is_brawlhalla_name("brawlhalla"));
-        assert!(is_brawlhalla_name("BrawlHallaLauncher"));
+        assert!(!is_brawlhalla_name("BrawlHallaLauncher"));
+        assert!(!is_brawlhalla_name("brawlhalla-dumper.exe"));
+        assert!(!is_brawlhalla_name("brawlhalla-dumper-gui.exe"));
         assert!(!is_brawlhalla_name("steam.exe"));
         assert!(!is_brawlhalla_name("Adobe AIR.dll"));
     }

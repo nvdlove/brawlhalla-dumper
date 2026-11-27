@@ -14,6 +14,17 @@ thiserror = "2"
 flate2 = "1"
 jsonschema = "0.18"
 
+# Platform-upgrade foundation (pinned):
+# iced-x86: x86-64 disassembler for the native-analysis wave. std only;
+# the decoder block stays enabled via the crate's own default graph.
+iced-x86 = { version = "=1.21.0", default-features = false, features = ["std", "decoder"] }
+# memmap2: read-only memory-mapped PE/snapshot input for large binaries.
+memmap2 = "=0.9.8"
+# rayon: data-parallel scans (signatures, strings, function catalog).
+rayon = "=1.11.0"
+# toml: optional bh-dumper.toml configuration (read-side settings only).
+toml = "=0.8.23"
+
 # Phase 3B: thin read-only Windows API layer (process/module enumeration,
 # process identity, ReadProcessMemory, VirtualQueryEx). Windows-only.
 [target.'cfg(windows)'.dependencies]

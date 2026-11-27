@@ -10,6 +10,42 @@ use std::path::PathBuf;
 pub struct Cli {
     #[command(subcommand)]
     pub command: Command,
+    #[command(flatten)]
+    pub globals: GlobalArgs,
+}
+
+/// Global flags accepted by every subcommand (clap `global = true`).
+///
+/// Subcommand-local args with the same id (e.g. the legacy `--input` on
+/// `inventory`) shadow the global for that subcommand; the parsed value is
+/// still visible here. Platform-upgrade modules receive these through a
+/// `#[command(flatten)] pub globals: GlobalArgs` field of their own Args
+/// struct.
+#[derive(clap::Args, Debug, Clone, Default)]
+pub struct GlobalArgs {
+    /// Input target (PE binary, artifact, or directory; meaning is
+    /// subcommand-specific).
+    #[arg(long, global = true, value_name = "PATH")]
+    pub input: Option<PathBuf>,
+    /// Output artifact path (meaning is subcommand-specific).
+    #[arg(long, global = true, value_name = "PATH")]
+    pub output: Option<PathBuf>,
+    /// Emit machine-readable JSON on stdout.
+    #[arg(long, global = true)]
+    pub json: bool,
+    /// Suppress non-essential stdout output.
+    #[arg(long, global = true)]
+    pub quiet: bool,
+    /// Increase diagnostic verbosity.
+    #[arg(long, global = true)]
+    pub verbose: bool,
+    /// Expected build id (`brawlhalla-<arch>-<ts>-<sha12>`) for
+    /// build-scoped commands.
+    #[arg(long, global = true, value_name = "BUILD_ID")]
+    pub build_id: Option<String>,
+    /// Explicit `bh-dumper.toml` config path (read-side settings only).
+    #[arg(long, global = true, value_name = "PATH")]
+    pub config: Option<PathBuf>,
 }
 
 #[derive(Subcommand)]
@@ -101,6 +137,9 @@ pub enum Command {
     DumpOffsets {
         #[arg(long)]
         manifest: PathBuf,
+        /// Render recipes for an exact supported build without carrying runtime evidence.
+        #[arg(long)]
+        for_gameplay_abc_sha256: Option<String>,
         #[arg(short, long)]
         out: PathBuf,
     },
@@ -174,6 +213,55 @@ pub enum Command {
         #[command(subcommand)]
         command: LiveCommand,
     },
+    // -- platform upgrade foundation --
+    // Each variant delegates to its owning module's Args struct; all of
+    // them also accept the GlobalArgs flags.
+    /// Compute the deterministic build identity of a PE binary.
+    Fingerprint(crate::core::build_id::FingerprintArgs),
+    /// PE header/section/import intelligence for a target binary.
+    Pe(crate::pe::PeArgs),
+    /// List cataloged classes.
+    Classes(crate::native::ClassesArgs),
+    /// Inspect one class by name.
+    Class(crate::native::ClassArgs),
+    /// List cataloged methods.
+    Methods(crate::native::MethodsArgs),
+    /// Inspect one method by name.
+    Method(crate::native::MethodArgs),
+    /// Build/query the native function catalog.
+    Functions(crate::native::FunctionsArgs),
+    /// String discovery and references.
+    Strings(crate::native::StringsArgs),
+    /// Cross-reference graph over the native catalog.
+    Xrefs(crate::native::XrefsArgs),
+    /// Structure layout inference.
+    Layouts(crate::layout::LayoutsArgs),
+    /// Validate and emit the known-offset table.
+    Offsets(crate::offsets::OffsetsArgs),
+    /// Inspect/validate one known-offset record.
+    Offset(crate::offsets::OffsetArgs),
+    /// Derive/verify AOB signatures for the catalog.
+    Signatures(crate::signatures::SignaturesArgs),
+    /// Derive/verify the signature of one symbol.
+    Signature(crate::signatures::SignatureArgs),
+    /// Emit the unified symbol database.
+    Symbols(crate::symbols::SymbolsArgs),
+    /// Run the full read-only static pipeline.
+    Dump(crate::dump::DumpArgs),
+    /// Compare two builds and classify symbol migrations.
+    Compare(crate::migration::CompareArgs),
+    /// Re-run the pipeline for a new build and reconcile history.
+    Update(crate::dump::UpdateArgs),
+    /// Build-history database operations.
+    Builds(crate::builds::BuildsArgs),
+    /// Read-only runtime snapshot files.
+    Snapshot(crate::snapshot::SnapshotArgs),
+    /// Verify previously accepted artifacts against a build.
+    Verify(crate::migration::VerifyArgs),
+    /// Environment and toolchain self-diagnosis.
+    Doctor(crate::doctor::DoctorArgs),
+    /// Substring search across the unified symbol database.
+    Search(crate::symbols::SearchArgs),
 }
 
 #[derive(Subcommand)]
@@ -471,6 +559,20 @@ pub enum LiveCommand {
         #[arg(long)]
         pretty: bool,
     },
+    // -- platform upgrade foundation --
+    // New platform `live` surface; implemented by the snapshot/live wave
+    // (stubs return NOT_IMPLEMENTED). Existing variants above are
+    // untouched.
+    /// Platform: read-only live status overview.
+    Status(crate::snapshot::LiveStatusArgs),
+    /// Platform: list modules loaded by the live process.
+    Modules(crate::snapshot::LiveModulesArgs),
+    /// Platform: verify the running process matches the expected build.
+    VerifyBuild(crate::snapshot::LiveVerifyBuildArgs),
+    /// Platform: resolve a symbol to a module+RVA in the live process.
+    Resolve(crate::snapshot::LiveResolveArgs),
+    /// Platform: capture a read-only snapshot from the live process.
+    Snapshot(crate::snapshot::LiveSnapshotArgs),
 }
 
 #[derive(Subcommand)]

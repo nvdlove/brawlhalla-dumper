@@ -1,0 +1,2960 @@
+{
+  "access_mode": "read_only",
+  "air_sha256": "714be535cf0abb294041d354d9d8a57de4f47a414cbeb7a3105ee9798d9669e4",
+  "build_gate": {
+    "air_sha256_required": true,
+    "process_name": "Brawlhalla.exe",
+    "stale_pointer_policy": "invalidate_and_rebind",
+    "unknown_build_policy": "fail_closed"
+  },
+  "entity_layout_profile": "build_25942757",
+  "gameplay_abc_sha256": "7d308423eaebcc82dfdda4ecc0e57d3abe78569534023aa7f9d776f626356db9",
+  "healing": {
+    "hard_fail": [
+      "AIR SHA-256 mismatch",
+      "ambiguous semantic type",
+      "root identity mismatch",
+      "typed combat subobject Traits mismatch"
+    ],
+    "root_rebind": [
+      "rediscover current Traits by validated runtime QName",
+      "rediscover AVM VTables from Traits",
+      "rediscover concrete GameType/CameraController ScriptObjects",
+      "rebuild roster and local Entity"
+    ],
+    "soft_refresh": [
+      "revalidate root ScriptObject native vptr",
+      "revalidate AVM VTable->Traits binding",
+      "revalidate roster vector cookie and Entity membership",
+      "re-read local Entity and dynamic subobjects"
+    ]
+  },
+  "kind": "brawlhalla_ce_semantic_manifest",
+  "root_recovery": {
+    "camera_game_backref_offset": "0x80",
+    "camera_qname": "_-Ky",
+    "entity_game_backref_offset": "0x518",
+    "entity_qname": "Entity",
+    "game_type_qname": "_-h3U",
+    "local_entity_offset": "0x620",
+    "roster_offset": "0x598",
+    "strategy": "semantic_traits_to_vtable_to_scriptobject"
+  },
+  "schema_version": "1",
+  "semantic_types": [
+    {
+      "instance_size": "0x638",
+      "qname": "Entity",
+      "resolve_by": "validated_runtime_qname"
+    },
+    {
+      "instance_size": "0x718",
+      "qname": "_-h3U",
+      "resolve_by": "validated_runtime_qname"
+    },
+    {
+      "instance_size": "0xD8",
+      "qname": "_-Ky",
+      "resolve_by": "validated_runtime_qname"
+    },
+    {
+      "instance_size": "0x150",
+      "qname": "_-F5N",
+      "resolve_by": "validated_runtime_qname"
+    },
+    {
+      "instance_size": "0x178",
+      "qname": "_-l4X",
+      "resolve_by": "validated_runtime_qname"
+    },
+    {
+      "instance_size": "0x5B8",
+      "qname": "PowerType",
+      "resolve_by": "validated_runtime_qname"
+    },
+    {
+      "instance_size": "0x68",
+      "qname": "_-64Z",
+      "resolve_by": "validated_runtime_qname"
+    },
+    {
+      "instance_size": "0x280",
+      "qname": "ItemType",
+      "resolve_by": "validated_runtime_qname"
+    },
+    {
+      "instance_size": "0x130",
+      "qname": "GameStats",
+      "resolve_by": "validated_runtime_qname"
+    },
+    {
+      "instance_size": "0x68",
+      "qname": "_-I3W",
+      "resolve_by": "validated_runtime_qname"
+    },
+    {
+      "instance_size": "0x178",
+      "qname": "ScoringType",
+      "resolve_by": "validated_runtime_qname"
+    },
+    {
+      "instance_size": "0xA8",
+      "qname": "_-i4Z",
+      "resolve_by": "validated_runtime_qname"
+    },
+    {
+      "instance_size": "0x78",
+      "qname": "_-h5a",
+      "resolve_by": "validated_runtime_qname"
+    }
+  ],
+  "symbols": [
+    {
+      "access": "read_only",
+      "group": "Local Player",
+      "id": "local.entity_ptr",
+      "live_proof": "confirmed_live",
+      "root": "GameType",
+      "steps": [
+        {
+          "op": "field",
+          "value": "0x620"
+        }
+      ],
+      "validation": [
+        "exact Entity ScriptObject identity",
+        "member of validated GameType+0x580 roster"
+      ],
+      "value_type": "pointer"
+    },
+    {
+      "access": "read_only",
+      "group": "Local Player",
+      "id": "local.entity_id",
+      "live_proof": "confirmed_live",
+      "root": "LocalEntity",
+      "steps": [
+        {
+          "op": "field",
+          "value": "0x260"
+        }
+      ],
+      "validation": [
+        "Entity QName Entity",
+        "current field _-z25"
+      ],
+      "value_type": "u32"
+    },
+    {
+      "access": "read_only",
+      "group": "Local Player",
+      "id": "local.team_id",
+      "live_proof": "confirmed_live",
+      "root": "LocalEntity",
+      "steps": [
+        {
+          "op": "field",
+          "value": "0x1B4"
+        }
+      ],
+      "validation": [
+        "Entity QName Entity",
+        "current field _-G1h"
+      ],
+      "value_type": "u32"
+    },
+    {
+      "access": "read_only",
+      "group": "Local Player",
+      "id": "local.damage",
+      "live_proof": "confirmed_live",
+      "root": "LocalEntity",
+      "steps": [
+        {
+          "op": "field",
+          "value": "0x5D8"
+        }
+      ],
+      "validation": [
+        "finite",
+        "0 <= value <= 10000",
+        "current field _-U4c:Number"
+      ],
+      "value_type": "f64"
+    },
+    {
+      "access": "read_only",
+      "group": "Local Player",
+      "id": "local.world_x",
+      "live_proof": "confirmed_live",
+      "root": "LocalEntity",
+      "steps": [
+        {
+          "op": "field",
+          "value": "0x430"
+        },
+        {
+          "op": "position_register",
+          "value": "Entity+0x2C"
+        },
+        {
+          "op": "vector_field",
+          "value": "0x20"
+        }
+      ],
+      "validation": [
+        "position store exact ScriptObject",
+        "Vector.<Number> length 32",
+        "smash cookie valid",
+        "finite"
+      ],
+      "value_type": "f64_derived"
+    },
+    {
+      "access": "read_only",
+      "group": "Local Player",
+      "id": "local.world_y",
+      "live_proof": "confirmed_live",
+      "root": "LocalEntity",
+      "steps": [
+        {
+          "op": "field",
+          "value": "0x430"
+        },
+        {
+          "op": "position_register",
+          "value": "Entity+0x64"
+        },
+        {
+          "op": "vector_field",
+          "value": "0x20"
+        }
+      ],
+      "validation": [
+        "position store exact ScriptObject",
+        "Vector.<Number> length 32",
+        "smash cookie valid",
+        "finite"
+      ],
+      "value_type": "f64_derived"
+    },
+    {
+      "access": "read_only",
+      "group": "Combat",
+      "id": "local.item_id",
+      "live_proof": "confirmed_live",
+      "root": "LocalEntity",
+      "steps": [
+        {
+          "op": "field_typed",
+          "value": "0x4C8:_-F5N"
+        },
+        {
+          "op": "field_typed",
+          "value": "0xD0:_-64Z"
+        },
+        {
+          "op": "field_typed",
+          "value": "0x48:ItemType"
+        },
+        {
+          "op": "field",
+          "value": "0xDC"
+        }
+      ],
+      "validation": [
+        "exact _-F5N Traits",
+        "exact _-64Z Traits",
+        "exact ItemType Traits",
+        "1 <= ItemID <= 4095"
+      ],
+      "value_type": "u32"
+    },
+    {
+      "access": "read_only",
+      "group": "Combat",
+      "id": "local.item_name",
+      "live_proof": "confirmed_live_name_for_pinned_build",
+      "root": "LocalEntity",
+      "steps": [
+        {
+          "op": "field_typed",
+          "value": "0x4C8:_-F5N"
+        },
+        {
+          "op": "field_typed_optional",
+          "value": "0xD0:_-64Z"
+        },
+        {
+          "op": "field_typed",
+          "value": "0x48:ItemType"
+        },
+        {
+          "op": "field",
+          "value": "0x168"
+        },
+        {
+          "op": "formula",
+          "value": "read_tamarin_string"
+        }
+      ],
+      "validation": [
+        "exact ItemType Traits",
+        "Tamarin dynamic/static/dependent String ABI",
+        "length <= 512",
+        "dependent range bounded by master String"
+      ],
+      "value_type": "string_optional"
+    },
+    {
+      "access": "read_only",
+      "group": "Combat",
+      "id": "local.is_weapon",
+      "live_proof": "confirmed_live",
+      "root": "LocalEntity",
+      "steps": [
+        {
+          "op": "field_typed",
+          "value": "0x4C8:_-F5N"
+        },
+        {
+          "op": "field_typed",
+          "value": "0xD0:_-64Z"
+        },
+        {
+          "op": "field_typed",
+          "value": "0x48:ItemType"
+        },
+        {
+          "op": "field",
+          "value": "0x24"
+        }
+      ],
+      "validation": [
+        "exact ItemType Traits",
+        "value in {0,1}"
+      ],
+      "value_type": "bool32"
+    },
+    {
+      "access": "read_only",
+      "group": "Combat",
+      "id": "local.power_id",
+      "live_proof": "current_build_semantic_chain_confirmed; live_nonnull_pending",
+      "root": "LocalEntity",
+      "steps": [
+        {
+          "op": "field_typed",
+          "value": "0x4C8:_-F5N"
+        },
+        {
+          "op": "field_typed_optional",
+          "value": "0xE8:_-l4X"
+        },
+        {
+          "op": "field_typed",
+          "value": "0xE8:PowerType"
+        },
+        {
+          "op": "field",
+          "value": "0x2C"
+        }
+      ],
+      "validation": [
+        "null means idle",
+        "exact _-l4X Traits when non-null",
+        "exact PowerType Traits",
+        "PowerID != 0"
+      ],
+      "value_type": "u32_optional"
+    },
+    {
+      "access": "read_only",
+      "group": "Combat",
+      "id": "local.power_name",
+      "live_proof": "confirmed_live_name_for_pinned_build",
+      "root": "LocalEntity",
+      "steps": [
+        {
+          "op": "field_typed",
+          "value": "0x4C8:_-F5N"
+        },
+        {
+          "op": "field_typed_optional",
+          "value": "0xE8:_-l4X"
+        },
+        {
+          "op": "field_typed",
+          "value": "0xE8:PowerType"
+        },
+        {
+          "op": "field",
+          "value": "0x340"
+        },
+        {
+          "op": "formula",
+          "value": "read_tamarin_string"
+        }
+      ],
+      "validation": [
+        "null means idle",
+        "exact PowerType Traits when non-null",
+        "Tamarin dynamic/static/dependent String ABI",
+        "length <= 512"
+      ],
+      "value_type": "string_optional"
+    },
+    {
+      "access": "read_only",
+      "group": "Movement",
+      "id": "local.velocity_x",
+      "live_proof": "confirmed_live_transition_for_pinned_build",
+      "root": "LocalEntity",
+      "steps": [
+        {
+          "op": "field",
+          "value": "0x430"
+        },
+        {
+          "op": "position_register",
+          "value": "Entity+0x164"
+        },
+        {
+          "op": "vector_field",
+          "value": "0x20"
+        }
+      ],
+      "validation": [
+        "Phase 4E exact _-A5D register",
+        "Vector.<Number> length 32",
+        "smash cookie valid",
+        "finite"
+      ],
+      "value_type": "f64_derived"
+    },
+    {
+      "access": "read_only",
+      "group": "Movement",
+      "id": "local.velocity_y",
+      "live_proof": "confirmed_live_transition_for_pinned_build",
+      "root": "LocalEntity",
+      "steps": [
+        {
+          "op": "field",
+          "value": "0x430"
+        },
+        {
+          "op": "position_register",
+          "value": "Entity+0x38"
+        },
+        {
+          "op": "vector_field",
+          "value": "0x20"
+        }
+      ],
+      "validation": [
+        "Phase 4E exact _-K1l register",
+        "Vector.<Number> length 32",
+        "smash cookie valid",
+        "finite"
+      ],
+      "value_type": "f64_derived"
+    },
+    {
+      "access": "read_only",
+      "group": "Movement",
+      "id": "local.facing_left",
+      "live_proof": "confirmed_live_bidirectional_facing_transition_for_pinned_build",
+      "root": "LocalEntity",
+      "steps": [
+        {
+          "op": "field",
+          "value": "0x1D8"
+        },
+        {
+          "op": "formula",
+          "value": "decode_h3w_bool"
+        }
+      ],
+      "validation": [
+        "current _-f5j",
+        "selector < 24",
+        "_-V3F/_-j13 behavior"
+      ],
+      "value_type": "bool32"
+    },
+    {
+      "access": "read_only",
+      "group": "Movement",
+      "id": "local.airborne",
+      "live_proof": "confirmed_live_transition_for_pinned_build",
+      "root": "LocalEntity",
+      "steps": [
+        {
+          "op": "field",
+          "value": "0x2D4"
+        },
+        {
+          "op": "formula",
+          "value": "decode_h3w_bool"
+        }
+      ],
+      "validation": [
+        "current _-M1",
+        "selector < 24",
+        "_-X1n(N2F==null) provenance"
+      ],
+      "value_type": "bool32"
+    },
+    {
+      "access": "read_only",
+      "group": "Movement",
+      "id": "local.grounded",
+      "live_proof": "confirmed_live_transition_for_pinned_build",
+      "root": "LocalEntity",
+      "steps": [
+        {
+          "op": "formula",
+          "value": "not(local.airborne)"
+        }
+      ],
+      "validation": [
+        "derived only from validated Phase 4E airborne state"
+      ],
+      "value_type": "bool32"
+    },
+    {
+      "access": "read_only",
+      "group": "Movement",
+      "id": "local.air_jumps_used",
+      "live_proof": "confirmed_live_air_jump_0_1_2_transition_for_pinned_build",
+      "root": "LocalEntity",
+      "steps": [
+        {
+          "op": "field",
+          "value": "0x2A4"
+        },
+        {
+          "op": "field",
+          "value": "0x1F8"
+        },
+        {
+          "op": "formula",
+          "value": "xor_u32"
+        }
+      ],
+      "validation": [
+        "current _-p5P XOR _-c1",
+        "0 <= value <= 2",
+        "jump.Air increments counter"
+      ],
+      "value_type": "u32"
+    },
+    {
+      "access": "read_only",
+      "group": "Movement",
+      "id": "local.dodge_active",
+      "live_proof": "confirmed_live_idle_active_dodge_transition_for_pinned_build",
+      "root": "LocalEntity",
+      "steps": [
+        {
+          "op": "field",
+          "value": "0x238"
+        },
+        {
+          "op": "formula",
+          "value": "decode_h3w_bool"
+        }
+      ],
+      "validation": [
+        "current _-J2N",
+        "_-a48(true) on dodge start",
+        "_-a48(false) on cleanup"
+      ],
+      "value_type": "bool32"
+    },
+    {
+      "access": "read_only",
+      "group": "Movement",
+      "id": "local.dodge_direction_mask",
+      "live_proof": "confirmed_live_active_dodge_values_and_idle_null_suppression_for_pinned_build",
+      "root": "LocalEntity",
+      "steps": [
+        {
+          "op": "field",
+          "value": "0x278"
+        },
+        {
+          "op": "formula",
+          "value": "publish_if(local.dodge_active)"
+        }
+      ],
+      "validation": [
+        "current _-n2v",
+        "valid direction mask",
+        "null when dodge inactive"
+      ],
+      "value_type": "u32_optional"
+    },
+    {
+      "access": "read_only",
+      "group": "Movement",
+      "id": "local.dodge_type_id",
+      "live_proof": "confirmed_live_active_dodge_values_and_idle_null_suppression_for_pinned_build",
+      "root": "LocalEntity",
+      "steps": [
+        {
+          "op": "field",
+          "value": "0x26C"
+        },
+        {
+          "op": "formula",
+          "value": "publish_if(local.dodge_active)"
+        }
+      ],
+      "validation": [
+        "current _-d4O",
+        "assigned selected dodge type _-Y59._-d3J",
+        "null when dodge inactive"
+      ],
+      "value_type": "u32_optional"
+    },
+    {
+      "access": "read_only",
+      "group": "Action",
+      "id": "local.dashing",
+      "live_proof": "confirmed_live_action_transition_for_pinned_build",
+      "root": "LocalEntity",
+      "steps": [
+        {
+          "op": "field",
+          "value": "0xE0"
+        }
+      ],
+      "validation": [
+        "current telemetry Target.Dashing <- Entity._-a1o",
+        "direct AS Boolean slot in {0,1}"
+      ],
+      "value_type": "bool32"
+    },
+    {
+      "access": "read_only",
+      "group": "Action",
+      "id": "local.post_dash",
+      "live_proof": "confirmed_live_action_transition_for_pinned_build",
+      "root": "LocalEntity",
+      "steps": [
+        {
+          "op": "field",
+          "value": "0x8C"
+        }
+      ],
+      "validation": [
+        "current telemetry Target.PostDash <- Entity._-12k",
+        "direct AS Boolean slot in {0,1}"
+      ],
+      "value_type": "bool32"
+    },
+    {
+      "access": "read_only",
+      "group": "Action",
+      "id": "local.dash_jumping",
+      "live_proof": "confirmed_live_action_transition_for_pinned_build",
+      "root": "LocalEntity",
+      "steps": [
+        {
+          "op": "field",
+          "value": "0xE8"
+        }
+      ],
+      "validation": [
+        "current telemetry Target.DashJumping <- Entity._-R5b",
+        "direct AS Boolean slot in {0,1}"
+      ],
+      "value_type": "bool32"
+    },
+    {
+      "access": "read_only",
+      "group": "Action",
+      "id": "local.dash_running",
+      "live_proof": "confirmed_live_action_transition_for_pinned_build",
+      "root": "LocalEntity",
+      "steps": [
+        {
+          "op": "field",
+          "value": "0xE4"
+        }
+      ],
+      "validation": [
+        "current telemetry Target.DashRunning <- Entity._-H4c",
+        "direct AS Boolean slot in {0,1}"
+      ],
+      "value_type": "bool32"
+    },
+    {
+      "access": "read_only",
+      "group": "Action",
+      "id": "local.dash_id",
+      "live_proof": "confirmed_live_dash_id_transition_for_pinned_build",
+      "root": "LocalEntity",
+      "steps": [
+        {
+          "op": "field",
+          "value": "0x298"
+        }
+      ],
+      "validation": [
+        "current telemetry Target.DashID <- Entity._-S4n"
+      ],
+      "value_type": "u32"
+    },
+    {
+      "access": "read_only",
+      "group": "Action",
+      "id": "local.dodge_locked",
+      "live_proof": "confirmed_live_action_transition_for_pinned_build",
+      "root": "LocalEntity",
+      "steps": [
+        {
+          "op": "field",
+          "value": "0x178"
+        },
+        {
+          "op": "formula",
+          "value": "decode_h3w_bool"
+        }
+      ],
+      "validation": [
+        "current telemetry Target.IsDodgeLocked <- Entity._-EX()",
+        "current _-XO packed Boolean"
+      ],
+      "value_type": "bool32"
+    },
+    {
+      "access": "read_only",
+      "group": "Action",
+      "id": "local.wall_sliding",
+      "live_proof": "confirmed_live_action_transition_for_pinned_build",
+      "root": "LocalEntity",
+      "steps": [
+        {
+          "op": "field",
+          "value": "0x15C"
+        },
+        {
+          "op": "formula",
+          "value": "value != 0"
+        }
+      ],
+      "validation": [
+        "current telemetry Target.WallSliding <- Entity._-V5q != 0"
+      ],
+      "value_type": "bool32"
+    },
+    {
+      "access": "read_only",
+      "group": "Action",
+      "id": "local.fast_falling",
+      "live_proof": "confirmed_live_action_transition_for_pinned_build",
+      "root": "LocalEntity",
+      "steps": [
+        {
+          "op": "field",
+          "value": "0x138"
+        },
+        {
+          "op": "formula",
+          "value": "decode_h3w_bool"
+        }
+      ],
+      "validation": [
+        "current telemetry Target.FastFalling <- Entity._-R2T()",
+        "current _-633 packed Boolean"
+      ],
+      "value_type": "bool32"
+    },
+    {
+      "access": "read_only",
+      "group": "Action",
+      "id": "local.active_power_cast_index",
+      "live_proof": "confirmed_live_active_power_transition_for_pinned_build",
+      "root": "LocalEntity",
+      "steps": [
+        {
+          "op": "field_typed",
+          "value": "0x4C8:_-F5N"
+        },
+        {
+          "op": "field_typed_optional",
+          "value": "0xE8:_-l4X"
+        },
+        {
+          "op": "field",
+          "value": "0xB4"
+        }
+      ],
+      "validation": [
+        "null means no active Power",
+        "current telemetry ActivePowerCastIdx <- _-l4X._-ME"
+      ],
+      "value_type": "u32_optional"
+    },
+    {
+      "access": "read_only",
+      "group": "Action",
+      "id": "local.active_power_gcd",
+      "live_proof": "confirmed_live_active_power_transition_for_pinned_build",
+      "root": "LocalEntity",
+      "steps": [
+        {
+          "op": "field_typed",
+          "value": "0x4C8:_-F5N"
+        },
+        {
+          "op": "field_typed_optional",
+          "value": "0xE8:_-l4X"
+        },
+        {
+          "op": "field",
+          "value": "0x8C"
+        },
+        {
+          "op": "formula",
+          "value": "(flags & 2) != 0"
+        }
+      ],
+      "validation": [
+        "null means no active Power",
+        "current telemetry ActivePowerGCd <- (_-l4X._-m3H & 2) != 0"
+      ],
+      "value_type": "bool_optional"
+    },
+    {
+      "access": "read_only",
+      "group": "Recovery",
+      "id": "local.active_source_power_id",
+      "live_proof": "confirmed_live_active_source_power_id_for_pinned_build",
+      "root": "LocalEntity",
+      "steps": [
+        {
+          "op": "field_typed",
+          "value": "0x4C8:_-F5N"
+        },
+        {
+          "op": "field_typed_optional",
+          "value": "0xE8:_-l4X"
+        },
+        {
+          "op": "field_typed",
+          "value": "0xE8:PowerType"
+        },
+        {
+          "op": "formula",
+          "value": "_-F5N._-h53(PowerType).PowerID"
+        }
+      ],
+      "validation": [
+        "null means no active Power",
+        "current _-h53 source-Power semantics",
+        "_-jr/+0x40 chooses handler _-O5T/+0x88 override when nonzero; otherwise typed _-n5X/+0x420 PowerType"
+      ],
+      "value_type": "u32_optional"
+    },
+    {
+      "access": "read_only",
+      "group": "Recovery",
+      "id": "local.active_power_damages",
+      "live_proof": "confirmed_live_true_and_false_active_power_damages_for_pinned_build",
+      "root": "LocalEntity",
+      "steps": [
+        {
+          "op": "field_typed",
+          "value": "0x4C8:_-F5N"
+        },
+        {
+          "op": "field_typed_optional",
+          "value": "0xE8:_-l4X"
+        },
+        {
+          "op": "field_typed",
+          "value": "0xE8:PowerType"
+        },
+        {
+          "op": "formula",
+          "value": "current _-l4X._-zJ() damage-capable predicate"
+        }
+      ],
+      "validation": [
+        "null means no active Power",
+        "checks PowerType +0x5A8/+0x5A0, cast-indexed Vector.<Number> +0x500, then +0x5B0 fallback",
+        "Vector.<Number> native identity and smash cookie validated"
+      ],
+      "value_type": "bool_optional"
+    },
+    {
+      "access": "read_only",
+      "group": "Hit",
+      "id": "local.active_power_base_damage",
+      "live_proof": "confirmed_live_phase4o_current_cast_hit_parameters_for_pinned_build",
+      "root": "LocalEntity",
+      "steps": [
+        {
+          "op": "field_typed",
+          "value": "0x4C8:_-F5N"
+        },
+        {
+          "op": "field_typed_optional",
+          "value": "0xE8:_-l4X"
+        },
+        {
+          "op": "field_typed",
+          "value": "0xE8:PowerType"
+        },
+        {
+          "op": "field",
+          "value": "0x500"
+        },
+        {
+          "op": "formula",
+          "value": "Vector.<Number>[ActivePowerCastIdx] with native identity and smash cookie"
+        }
+      ],
+      "validation": [
+        "null means no active Power",
+        "current PowerType._-M5V cast value",
+        "Phase 4O current-cast hit parameters validated"
+      ],
+      "value_type": "f64_optional"
+    },
+    {
+      "access": "read_only",
+      "group": "Hit",
+      "id": "local.active_power_variable_impulse",
+      "live_proof": "confirmed_live_phase4o_current_cast_hit_parameters_for_pinned_build",
+      "root": "LocalEntity",
+      "steps": [
+        {
+          "op": "field_typed",
+          "value": "0x4C8:_-F5N"
+        },
+        {
+          "op": "field_typed_optional",
+          "value": "0xE8:_-l4X"
+        },
+        {
+          "op": "field_typed",
+          "value": "0xE8:PowerType"
+        },
+        {
+          "op": "field",
+          "value": "0x338"
+        },
+        {
+          "op": "formula",
+          "value": "Vector.<int>[ActivePowerCastIdx]"
+        }
+      ],
+      "validation": [
+        "current PowerType._-01P",
+        "Vector.<int> native identity and smash cookie validated"
+      ],
+      "value_type": "i32_optional"
+    },
+    {
+      "access": "read_only",
+      "group": "Hit",
+      "id": "local.active_power_fixed_impulse",
+      "live_proof": "confirmed_live_phase4o_current_cast_hit_parameters_for_pinned_build",
+      "root": "LocalEntity",
+      "steps": [
+        {
+          "op": "field_typed",
+          "value": "0x4C8:_-F5N"
+        },
+        {
+          "op": "field_typed_optional",
+          "value": "0xE8:_-l4X"
+        },
+        {
+          "op": "field_typed",
+          "value": "0xE8:PowerType"
+        },
+        {
+          "op": "field",
+          "value": "0x4E0"
+        },
+        {
+          "op": "formula",
+          "value": "Vector.<int>[ActivePowerCastIdx]"
+        }
+      ],
+      "validation": [
+        "current PowerType._-A6Z",
+        "Vector.<int> native identity and smash cookie validated"
+      ],
+      "value_type": "i32_optional"
+    },
+    {
+      "access": "read_only",
+      "group": "Hit",
+      "id": "local.active_power_impulse_offset_x",
+      "live_proof": "confirmed_live_phase4o_current_cast_hit_parameters_for_pinned_build",
+      "root": "LocalEntity",
+      "steps": [
+        {
+          "op": "field_typed",
+          "value": "0x4C8:_-F5N"
+        },
+        {
+          "op": "field_typed_optional",
+          "value": "0xE8:_-l4X"
+        },
+        {
+          "op": "field_typed",
+          "value": "0xE8:PowerType"
+        },
+        {
+          "op": "field",
+          "value": "0x4D8"
+        },
+        {
+          "op": "formula",
+          "value": "Vector.<int>[ActivePowerCastIdx]"
+        }
+      ],
+      "validation": [
+        "current PowerType._-f5X",
+        "Phase 4O current-cast vector validated"
+      ],
+      "value_type": "i32_optional"
+    },
+    {
+      "access": "read_only",
+      "group": "Hit",
+      "id": "local.active_power_impulse_offset_y",
+      "live_proof": "confirmed_live_phase4o_current_cast_hit_parameters_for_pinned_build",
+      "root": "LocalEntity",
+      "steps": [
+        {
+          "op": "field_typed",
+          "value": "0x4C8:_-F5N"
+        },
+        {
+          "op": "field_typed_optional",
+          "value": "0xE8:_-l4X"
+        },
+        {
+          "op": "field_typed",
+          "value": "0xE8:PowerType"
+        },
+        {
+          "op": "field",
+          "value": "0x4D0"
+        },
+        {
+          "op": "formula",
+          "value": "Vector.<int>[ActivePowerCastIdx]"
+        }
+      ],
+      "validation": [
+        "current PowerType._-n1G",
+        "Phase 4O current-cast vector validated"
+      ],
+      "value_type": "i32_optional"
+    },
+    {
+      "access": "read_only",
+      "group": "Hit",
+      "id": "local.active_power_fixed_stun_frames",
+      "live_proof": "confirmed_live_phase4o_current_cast_hit_parameters_for_pinned_build",
+      "root": "LocalEntity",
+      "steps": [
+        {
+          "op": "field_typed",
+          "value": "0x4C8:_-F5N"
+        },
+        {
+          "op": "field_typed_optional",
+          "value": "0xE8:_-l4X"
+        },
+        {
+          "op": "field_typed",
+          "value": "0xE8:PowerType"
+        },
+        {
+          "op": "formula",
+          "value": "PowerType._-7g[cast] when present else PowerType._-DE/+0x298"
+        }
+      ],
+      "validation": [
+        "fixed stun must be non-negative",
+        "milliseconds = frames * 16"
+      ],
+      "value_type": "i32_optional"
+    },
+    {
+      "access": "read_only",
+      "group": "Hit",
+      "id": "local.active_power_minimum_impulse",
+      "live_proof": "confirmed_live_phase4o_current_cast_hit_parameters_for_pinned_build",
+      "root": "LocalEntity",
+      "steps": [
+        {
+          "op": "field_typed",
+          "value": "0x4C8:_-F5N"
+        },
+        {
+          "op": "field_typed_optional",
+          "value": "0xE8:_-l4X"
+        },
+        {
+          "op": "field_typed",
+          "value": "0xE8:PowerType"
+        },
+        {
+          "op": "field",
+          "value": "0x25C"
+        }
+      ],
+      "validation": [
+        "current PowerType._-q3 / MinimumImpulse",
+        "null means no active Power"
+      ],
+      "value_type": "u32_optional"
+    },
+    {
+      "access": "read_only",
+      "group": "Hit",
+      "id": "local.active_power_on_hit_cooldown_frames",
+      "live_proof": "confirmed_live_phase4o_current_cast_hit_parameters_for_pinned_build",
+      "root": "LocalEntity",
+      "steps": [
+        {
+          "op": "field_typed",
+          "value": "0x4C8:_-F5N"
+        },
+        {
+          "op": "field_typed_optional",
+          "value": "0xE8:_-l4X"
+        },
+        {
+          "op": "field_typed",
+          "value": "0xE8:PowerType"
+        },
+        {
+          "op": "field",
+          "value": "0x250"
+        }
+      ],
+      "validation": [
+        "current PowerType._-R65 / OnHitCooldownTime",
+        "milliseconds = frames * 16"
+      ],
+      "value_type": "u32_optional"
+    },
+    {
+      "access": "read_only",
+      "group": "Hit",
+      "id": "local.active_power_allow_hit_on_zero_damage",
+      "live_proof": "confirmed_live_phase4o_current_cast_hit_parameters_for_pinned_build",
+      "root": "LocalEntity",
+      "steps": [
+        {
+          "op": "field_typed",
+          "value": "0x4C8:_-F5N"
+        },
+        {
+          "op": "field_typed_optional",
+          "value": "0xE8:_-l4X"
+        },
+        {
+          "op": "field_typed",
+          "value": "0xE8:PowerType"
+        },
+        {
+          "op": "field",
+          "value": "0x204"
+        }
+      ],
+      "validation": [
+        "current PowerType._-H2h / AllowHitOnZeroDamage",
+        "direct Boolean slot in {0,1}"
+      ],
+      "value_type": "bool_optional"
+    },
+    {
+      "access": "read_only",
+      "group": "Hit",
+      "id": "local.active_power_can_damage_everyone",
+      "live_proof": "confirmed_live_phase4o_current_cast_hit_parameters_for_pinned_build",
+      "root": "LocalEntity",
+      "steps": [
+        {
+          "op": "field_typed",
+          "value": "0x4C8:_-F5N"
+        },
+        {
+          "op": "field_typed_optional",
+          "value": "0xE8:_-l4X"
+        },
+        {
+          "op": "field_typed",
+          "value": "0xE8:PowerType"
+        },
+        {
+          "op": "field",
+          "value": "0x32C"
+        }
+      ],
+      "validation": [
+        "current PowerType._-rk / CanDamageEveryone",
+        "direct Boolean slot in {0,1}"
+      ],
+      "value_type": "bool_optional"
+    },
+    {
+      "access": "read_only",
+      "group": "Hit",
+      "id": "local.active_power_fire_impulse_x",
+      "live_proof": "confirmed_live_phase4o_current_cast_hit_parameters_for_pinned_build",
+      "root": "LocalEntity",
+      "steps": [
+        {
+          "op": "field_typed",
+          "value": "0x4C8:_-F5N"
+        },
+        {
+          "op": "field_typed_optional",
+          "value": "0xE8:_-l4X"
+        },
+        {
+          "op": "field_typed",
+          "value": "0xE8:PowerType"
+        },
+        {
+          "op": "field",
+          "value": "0x4F8"
+        },
+        {
+          "op": "formula",
+          "value": "Vector.<int>[ActivePowerCastIdx]; INT_MAX means unset"
+        }
+      ],
+      "validation": [
+        "current PowerType._-l3l / FireImpulseX",
+        "null means absent vector, unset sentinel, or no active Power"
+      ],
+      "value_type": "i32_optional"
+    },
+    {
+      "access": "read_only",
+      "group": "Hit",
+      "id": "local.active_power_fire_impulse_y",
+      "live_proof": "confirmed_live_phase4o_current_cast_hit_parameters_for_pinned_build",
+      "root": "LocalEntity",
+      "steps": [
+        {
+          "op": "field_typed",
+          "value": "0x4C8:_-F5N"
+        },
+        {
+          "op": "field_typed_optional",
+          "value": "0xE8:_-l4X"
+        },
+        {
+          "op": "field_typed",
+          "value": "0xE8:PowerType"
+        },
+        {
+          "op": "field",
+          "value": "0x4F0"
+        },
+        {
+          "op": "formula",
+          "value": "Vector.<int>[ActivePowerCastIdx]; INT_MAX means unset"
+        }
+      ],
+      "validation": [
+        "current PowerType._-Y4R / FireImpulseY",
+        "null means absent vector, unset sentinel, or no active Power"
+      ],
+      "value_type": "i32_optional"
+    },
+    {
+      "access": "read_only",
+      "group": "Hit",
+      "id": "local.active_power_fire_impulse_max_x",
+      "live_proof": "confirmed_live_phase4o_current_cast_hit_parameters_for_pinned_build",
+      "root": "LocalEntity",
+      "steps": [
+        {
+          "op": "field_typed",
+          "value": "0x4C8:_-F5N"
+        },
+        {
+          "op": "field_typed_optional",
+          "value": "0xE8:_-l4X"
+        },
+        {
+          "op": "field_typed",
+          "value": "0xE8:PowerType"
+        },
+        {
+          "op": "field",
+          "value": "0x4E8"
+        },
+        {
+          "op": "formula",
+          "value": "Vector.<int>[ActivePowerCastIdx]; INT_MAX means unset"
+        }
+      ],
+      "validation": [
+        "current PowerType._-V4G / FireImpulseMaxX",
+        "unset sentinel must agree with FireImpulseX source semantics"
+      ],
+      "value_type": "i32_optional"
+    },
+    {
+      "access": "read_only",
+      "group": "Hit",
+      "id": "local.active_power_impulse_offset_max_x",
+      "live_proof": "confirmed_live_phase4o_current_cast_hit_parameters_for_pinned_build",
+      "root": "LocalEntity",
+      "steps": [
+        {
+          "op": "field_typed",
+          "value": "0x4C8:_-F5N"
+        },
+        {
+          "op": "field_typed_optional",
+          "value": "0xE8:_-l4X"
+        },
+        {
+          "op": "field_typed",
+          "value": "0xE8:PowerType"
+        },
+        {
+          "op": "field",
+          "value": "0x4C8"
+        },
+        {
+          "op": "formula",
+          "value": "Vector.<int>[ActivePowerCastIdx]; INT_MAX means unset"
+        }
+      ],
+      "validation": [
+        "current PowerType._-r5z",
+        "Phase 4O current-cast vector validated"
+      ],
+      "value_type": "i32_optional"
+    },
+    {
+      "access": "read_only",
+      "group": "Hit",
+      "id": "local.active_power_min_time_between_hits",
+      "live_proof": "confirmed_live_phase4o_current_cast_hit_parameters_for_pinned_build",
+      "root": "LocalEntity",
+      "steps": [
+        {
+          "op": "field_typed",
+          "value": "0x4C8:_-F5N"
+        },
+        {
+          "op": "field_typed_optional",
+          "value": "0xE8:_-l4X"
+        },
+        {
+          "op": "field_typed",
+          "value": "0xE8:PowerType"
+        },
+        {
+          "op": "field",
+          "value": "0x260"
+        }
+      ],
+      "validation": [
+        "current PowerType._-02e / MinTimeBetweenHits",
+        "null means no active Power"
+      ],
+      "value_type": "u32_optional"
+    },
+    {
+      "access": "read_only",
+      "group": "Hit",
+      "id": "local.active_power_cast_impulse_x",
+      "live_proof": "confirmed_live_phase4o_current_cast_hit_parameters_for_pinned_build",
+      "root": "LocalEntity",
+      "steps": [
+        {
+          "op": "field_typed",
+          "value": "0x4C8:_-F5N"
+        },
+        {
+          "op": "field_typed_optional",
+          "value": "0xE8:_-l4X"
+        },
+        {
+          "op": "field_typed",
+          "value": "0xE8:PowerType"
+        },
+        {
+          "op": "field",
+          "value": "0x2EC"
+        },
+        {
+          "op": "formula",
+          "value": "INT_MAX means unset"
+        }
+      ],
+      "validation": [
+        "current PowerType._-E6F / CastImpulseX",
+        "null means unset or no active Power"
+      ],
+      "value_type": "i32_optional"
+    },
+    {
+      "access": "read_only",
+      "group": "Hit",
+      "id": "local.active_power_cast_impulse_y",
+      "live_proof": "confirmed_live_phase4o_current_cast_hit_parameters_for_pinned_build",
+      "root": "LocalEntity",
+      "steps": [
+        {
+          "op": "field_typed",
+          "value": "0x4C8:_-F5N"
+        },
+        {
+          "op": "field_typed_optional",
+          "value": "0xE8:_-l4X"
+        },
+        {
+          "op": "field_typed",
+          "value": "0xE8:PowerType"
+        },
+        {
+          "op": "field",
+          "value": "0x2E8"
+        },
+        {
+          "op": "formula",
+          "value": "INT_MAX means unset"
+        }
+      ],
+      "validation": [
+        "current PowerType._-e34 / CastImpulseY",
+        "null means unset or no active Power"
+      ],
+      "value_type": "i32_optional"
+    },
+    {
+      "access": "read_only",
+      "group": "Hit",
+      "id": "local.active_power_post_hit_damage_multiplier",
+      "live_proof": "confirmed_live_phase4o_current_cast_hit_parameters_for_pinned_build",
+      "root": "LocalEntity",
+      "steps": [
+        {
+          "op": "field_typed",
+          "value": "0x4C8:_-F5N"
+        },
+        {
+          "op": "field_typed_optional",
+          "value": "0xE8:_-l4X"
+        },
+        {
+          "op": "field_typed",
+          "value": "0xE8:PowerType"
+        },
+        {
+          "op": "field",
+          "value": "0x538"
+        },
+        {
+          "op": "formula",
+          "value": "AS3 NaN means XML field not authored"
+        }
+      ],
+      "validation": [
+        "current PowerType._-H1u / PostHitDamageMultiplier",
+        "NaN is preserved as null/unset; infinity is invalid"
+      ],
+      "value_type": "f64_optional"
+    },
+    {
+      "access": "read_only",
+      "group": "Hit",
+      "id": "local.active_power_post_hit_impulse_multiplier",
+      "live_proof": "confirmed_live_phase4o_current_cast_hit_parameters_for_pinned_build",
+      "root": "LocalEntity",
+      "steps": [
+        {
+          "op": "field_typed",
+          "value": "0x4C8:_-F5N"
+        },
+        {
+          "op": "field_typed_optional",
+          "value": "0xE8:_-l4X"
+        },
+        {
+          "op": "field_typed",
+          "value": "0xE8:PowerType"
+        },
+        {
+          "op": "field",
+          "value": "0x530"
+        },
+        {
+          "op": "formula",
+          "value": "AS3 NaN means XML field not authored"
+        }
+      ],
+      "validation": [
+        "current PowerType._-WJ / PostHitImpulseMultiplier",
+        "NaN is preserved as null/unset; infinity is invalid"
+      ],
+      "value_type": "f64_optional"
+    },
+    {
+      "access": "read_only",
+      "group": "Collision",
+      "id": "local.active_power_cast_fire_complete",
+      "live_proof": "confirmed_live_false_and_true_cast_fire_gate_for_pinned_build",
+      "root": "LocalEntity",
+      "steps": [
+        {
+          "op": "field_typed",
+          "value": "0x4C8:_-F5N"
+        },
+        {
+          "op": "field_typed_optional",
+          "value": "0xE8:_-l4X"
+        },
+        {
+          "op": "field",
+          "value": "0x50"
+        }
+      ],
+      "validation": [
+        "null means no active Power",
+        "current _-l4X._-J4P per-current-cast fire-complete gate; not a generic hitbox-active boolean"
+      ],
+      "value_type": "bool_optional"
+    },
+    {
+      "access": "read_only",
+      "group": "Collision",
+      "id": "local.active_power_collision_geometry_first_slot",
+      "live_proof": "confirmed_live_remapped_collision_geometry_for_pinned_build",
+      "root": "LocalEntity",
+      "steps": [
+        {
+          "op": "field_typed",
+          "value": "0x4C8:_-F5N"
+        },
+        {
+          "op": "field_typed_optional",
+          "value": "0xE8:_-l4X"
+        },
+        {
+          "op": "field_typed",
+          "value": "0xE8:PowerType"
+        },
+        {
+          "op": "formula",
+          "value": "PowerType._-M65(cast): p57 null ? cast : uint(p57[cast]) & 0xFFFF"
+        }
+      ],
+      "validation": [
+        "p57 ArrayObject dense Atom storage and kIntptrType tag are structurally validated"
+      ],
+      "value_type": "u32_optional"
+    },
+    {
+      "access": "read_only",
+      "group": "Collision",
+      "id": "local.active_power_collision_geometry_count",
+      "live_proof": "confirmed_live_remapped_collision_geometry_for_pinned_build",
+      "root": "LocalEntity",
+      "steps": [
+        {
+          "op": "field_typed",
+          "value": "0x4C8:_-F5N"
+        },
+        {
+          "op": "field_typed_optional",
+          "value": "0xE8:_-l4X"
+        },
+        {
+          "op": "field_typed",
+          "value": "0xE8:PowerType"
+        },
+        {
+          "op": "formula",
+          "value": "PowerType._-p9(cast): p57 null ? 1 : uint(p57[cast]) >>> 16"
+        }
+      ],
+      "validation": [
+        "supports simultaneous/reused AoE geometry slots"
+      ],
+      "value_type": "u32_optional"
+    },
+    {
+      "access": "read_only",
+      "group": "Collision",
+      "id": "local.active_power_collision_geometry",
+      "live_proof": "confirmed_live_remapped_collision_geometry_for_pinned_build",
+      "root": "LocalEntity",
+      "steps": [
+        {
+          "op": "field_typed",
+          "value": "0x4C8:_-F5N"
+        },
+        {
+          "op": "field_typed_optional",
+          "value": "0xE8:_-l4X"
+        },
+        {
+          "op": "field_typed",
+          "value": "0xE8:PowerType"
+        },
+        {
+          "op": "vector_field",
+          "value": "AoERadiusX _-U6a/+0x358"
+        },
+        {
+          "op": "vector_field",
+          "value": "AoERadiusY _-H12/+0x350"
+        },
+        {
+          "op": "vector_field",
+          "value": "CenterOffsetX _-c2Y/+0x518"
+        },
+        {
+          "op": "vector_field",
+          "value": "CenterOffsetY _-d4b/+0x510"
+        }
+      ],
+      "validation": [
+        "Vector.<int> current native vptr + length + backing + smash cookie validated",
+        "each entry is local collision geometry: slot, center offset X/Y, radius X/Y"
+      ],
+      "value_type": "string_optional"
+    },
+    {
+      "access": "read_only",
+      "group": "Collision",
+      "id": "local.active_power_collision_target_method",
+      "live_proof": "confirmed_live_entity_origin_and_ranged_aoe_target_method_for_pinned_build",
+      "root": "LocalEntity",
+      "steps": [
+        {
+          "op": "field_typed",
+          "value": "0x4C8:_-F5N"
+        },
+        {
+          "op": "field_typed_optional",
+          "value": "0xE8:_-l4X"
+        },
+        {
+          "op": "field_typed",
+          "value": "0xE8:PowerType"
+        },
+        {
+          "op": "field",
+          "value": "PowerType._-A3W/+0x20"
+        }
+      ],
+      "validation": [
+        "current-build TargetMethod selector used by _-l4X._-L28 collision placement",
+        "entity-origin family 1/6/8/9/10/14; M5t family 3/5/13"
+      ],
+      "value_type": "u32_optional"
+    },
+    {
+      "access": "read_only",
+      "group": "Collision",
+      "id": "local.active_power_attack_facing_left",
+      "live_proof": "confirmed_live_right_and_left_attack_facing_latch_for_pinned_build",
+      "root": "LocalEntity",
+      "steps": [
+        {
+          "op": "field_typed",
+          "value": "0x4C8:_-F5N"
+        },
+        {
+          "op": "field_typed_optional",
+          "value": "0xE8:_-l4X"
+        },
+        {
+          "op": "field",
+          "value": "_-b27/+0x28"
+        }
+      ],
+      "validation": [
+        "attack-start facing latch captured from Entity.Y50(); distinct from later live-facing state",
+        "used to mirror collision center-offset X"
+      ],
+      "value_type": "bool_optional"
+    },
+    {
+      "access": "read_only",
+      "group": "Collision",
+      "id": "local.active_power_collision_origin_x",
+      "live_proof": "confirmed_live_entity_origin_path_ranged_aoe_and_collider_m5t_origin_for_pinned_build",
+      "root": "LocalEntity",
+      "steps": [
+        {
+          "op": "formula",
+          "value": "A3W entity family: Entity._-K2V register via _-N3m; A3W 3/5/13: _-l4X._-M5t.x"
+        }
+      ],
+      "validation": [
+        "Number-register Vector.<Number> identity/length/backing/smash-cookie validated",
+        "M5t Point native identity AIR+0xEDF4D8 validated"
+      ],
+      "value_type": "f64_derived"
+    },
+    {
+      "access": "read_only",
+      "group": "Collision",
+      "id": "local.active_power_collision_origin_y",
+      "live_proof": "confirmed_live_entity_origin_path_ranged_aoe_and_collider_m5t_origin_for_pinned_build",
+      "root": "LocalEntity",
+      "steps": [
+        {
+          "op": "formula",
+          "value": "A3W entity family: Entity._-03N register via _-N3m; A3W 3/5/13: _-l4X._-M5t.y"
+        }
+      ],
+      "validation": [
+        "Number-register Vector.<Number> identity/length/backing/smash-cookie validated",
+        "M5t Point native identity AIR+0xEDF4D8 validated"
+      ],
+      "value_type": "f64_derived"
+    },
+    {
+      "access": "read_only",
+      "group": "Collision",
+      "id": "local.active_power_world_collision_geometry",
+      "live_proof": "confirmed_live_entity_origin_path_ranged_aoe_and_collider_world_collision_geometry_for_pinned_build",
+      "root": "LocalEntity",
+      "steps": [
+        {
+          "op": "formula",
+          "value": "_-l4X._-L28 world-placement branch table over local remapped collision geometry"
+        },
+        {
+          "op": "formula",
+          "value": "A3W 1/6/8/9/10/14: Entity collision origin + b27-mirrored local center"
+        },
+        {
+          "op": "formula",
+          "value": "A3W 3: M5t; A3W 5: M5t + mirrored local center; A3W 13: M5t + current center - first center"
+        }
+      ],
+      "validation": [
+        "entity-origin right/left placement plus A3W=3 Path, A3W=5 RangedAoE and A3W=13 Collider are live-proven",
+        "Path/RangedAoE/Collider M5t placement matches current _-l4X._-L28 source semantics and dedicated frozen-frame live acceptance",
+        "unsupported/malformed anchors remain optional and do not invalidate core gameplay state"
+      ],
+      "value_type": "string_optional"
+    },
+    {
+      "access": "read_only",
+      "group": "Power Propagation",
+      "id": "local.active_power_initial_cast_origin_x",
+      "live_proof": "confirmed_live_phase4n_primary_and_background_source_target_propagation_for_pinned_build",
+      "root": "LocalEntity",
+      "steps": [
+        {
+          "op": "field_typed",
+          "value": "0x4C8:_-F5N"
+        },
+        {
+          "op": "field_typed_optional",
+          "value": "0xE8:_-l4X"
+        },
+        {
+          "op": "field_typed_optional",
+          "value": "0xD8:flash.geom::Point"
+        },
+        {
+          "op": "field",
+          "value": "Point.x/+0x20"
+        }
+      ],
+      "validation": [
+        "_-l4X._-23R initial/source cast origin",
+        "Point native identity AIR+0xEDF4D8 validated before reading x"
+      ],
+      "value_type": "f64_derived"
+    },
+    {
+      "access": "read_only",
+      "group": "Power Propagation",
+      "id": "local.active_power_initial_cast_origin_y",
+      "live_proof": "confirmed_live_phase4n_primary_and_background_source_target_propagation_for_pinned_build",
+      "root": "LocalEntity",
+      "steps": [
+        {
+          "op": "field_typed",
+          "value": "0x4C8:_-F5N"
+        },
+        {
+          "op": "field_typed_optional",
+          "value": "0xE8:_-l4X"
+        },
+        {
+          "op": "field_typed_optional",
+          "value": "0xD8:flash.geom::Point"
+        },
+        {
+          "op": "field",
+          "value": "Point.y/+0x28"
+        }
+      ],
+      "validation": [
+        "_-l4X._-23R initial/source cast origin",
+        "Point native identity AIR+0xEDF4D8 validated before reading y"
+      ],
+      "value_type": "f64_derived"
+    },
+    {
+      "access": "read_only",
+      "group": "Power Propagation",
+      "id": "local.active_power_use_collision_as_target_pos",
+      "live_proof": "confirmed_live_phase4n_thea_wallcheck_use_collision_as_target_pos_4of4",
+      "root": "LocalEntity",
+      "steps": [
+        {
+          "op": "field_typed",
+          "value": "0x4C8:_-F5N"
+        },
+        {
+          "op": "field_typed_optional",
+          "value": "0xE8:_-l4X"
+        },
+        {
+          "op": "field_typed",
+          "value": "0xE8:PowerType"
+        },
+        {
+          "op": "field",
+          "value": "_-22H/+0x68"
+        }
+      ],
+      "validation": [
+        "UseCollisionAsTargetPos; current _-l4X collision-result paths update M5t when enabled"
+      ],
+      "value_type": "bool_optional"
+    },
+    {
+      "access": "read_only",
+      "group": "Power Propagation",
+      "id": "local.active_power_combo_use_target_as_source",
+      "live_proof": "confirmed_live_phase4n_qinghua_background_target_as_source_4of4",
+      "root": "LocalEntity",
+      "steps": [
+        {
+          "op": "field_typed",
+          "value": "0x4C8:_-F5N"
+        },
+        {
+          "op": "field_typed_optional",
+          "value": "0xE8:_-l4X"
+        },
+        {
+          "op": "field_typed",
+          "value": "0xE8:PowerType"
+        },
+        {
+          "op": "field",
+          "value": "_-z4o/+0x1AC"
+        }
+      ],
+      "validation": [
+        "ComboUseTargetAsSource; child _-23R receives the prior target position"
+      ],
+      "value_type": "bool_optional"
+    },
+    {
+      "access": "read_only",
+      "group": "Power Propagation",
+      "id": "local.active_power_combo_use_same_source_pos",
+      "live_proof": "confirmed_live_phase4n_orb_air_side_miss_same_source_4of4",
+      "root": "LocalEntity",
+      "steps": [
+        {
+          "op": "field_typed",
+          "value": "0x4C8:_-F5N"
+        },
+        {
+          "op": "field_typed_optional",
+          "value": "0xE8:_-l4X"
+        },
+        {
+          "op": "field_typed",
+          "value": "0xE8:PowerType"
+        },
+        {
+          "op": "field",
+          "value": "_-w7/+0x1B4"
+        }
+      ],
+      "validation": [
+        "ComboUseSameSourcePos; child _-23R receives the prior source position"
+      ],
+      "value_type": "bool_optional"
+    },
+    {
+      "access": "read_only",
+      "group": "Power Propagation",
+      "id": "local.active_power_combo_use_same_target_pos_mode",
+      "live_proof": "confirmed_live_mode1_and_source_catalog_modes3_4_phase4n_same_target",
+      "root": "LocalEntity",
+      "steps": [
+        {
+          "op": "field_typed",
+          "value": "0x4C8:_-F5N"
+        },
+        {
+          "op": "field_typed_optional",
+          "value": "0xE8:_-l4X"
+        },
+        {
+          "op": "field_typed",
+          "value": "0xE8:PowerType"
+        },
+        {
+          "op": "field",
+          "value": "_-w37/+0x2B4"
+        }
+      ],
+      "validation": [
+        "ComboUseSameTargetPos modes: mode1 live-proven; modes3/4 current-build source+catalog proven; mode2 implemented in source but unused by all authenticated current-build PowerTypes"
+      ],
+      "value_type": "u32_optional"
+    },
+    {
+      "access": "read_only",
+      "group": "Power Propagation",
+      "id": "local.active_power_mirror_impulse_offset",
+      "live_proof": "confirmed_live_phase4n_mirror_impulse_true_4of4",
+      "root": "LocalEntity",
+      "steps": [
+        {
+          "op": "field_typed",
+          "value": "0x4C8:_-F5N"
+        },
+        {
+          "op": "field_typed_optional",
+          "value": "0xE8:_-l4X"
+        },
+        {
+          "op": "field_typed",
+          "value": "0xE8:PowerType"
+        },
+        {
+          "op": "field",
+          "value": "_-yf/+0xC4"
+        }
+      ],
+      "validation": [
+        "MirrorImpulseOffset; current F5q source selects impulse-offset X orientation using target/source relation"
+      ],
+      "value_type": "bool_optional"
+    },
+    {
+      "access": "read_only",
+      "group": "Power Propagation",
+      "id": "local.active_power_mirror_offset_center",
+      "live_proof": "confirmed_live_phase4n_thea_mirror_offset_center_negative_500_4of4",
+      "root": "LocalEntity",
+      "steps": [
+        {
+          "op": "field_typed",
+          "value": "0x4C8:_-F5N"
+        },
+        {
+          "op": "field_typed_optional",
+          "value": "0xE8:_-l4X"
+        },
+        {
+          "op": "field_typed",
+          "value": "0xE8:PowerType"
+        },
+        {
+          "op": "field",
+          "value": "_-p1V/+0x254"
+        }
+      ],
+      "validation": [
+        "MirrorOffsetCenter signed X reference used by MirrorImpulseOffset side-selection logic"
+      ],
+      "value_type": "i32_optional"
+    },
+    {
+      "access": "read_only",
+      "group": "Power Propagation",
+      "id": "local.active_power_force_power_facing",
+      "live_proof": "source_and_exhaustive_current_build_catalog_proven_phase4n_force_power_facing",
+      "root": "LocalEntity",
+      "steps": [
+        {
+          "op": "field_typed",
+          "value": "0x4C8:_-F5N"
+        },
+        {
+          "op": "field_typed_optional",
+          "value": "0xE8:_-l4X"
+        },
+        {
+          "op": "field_typed",
+          "value": "0xE8:PowerType"
+        },
+        {
+          "op": "field",
+          "value": "_-Y3Q/+0x294"
+        }
+      ],
+      "validation": [
+        "ForcePowerFacing signed render scaleX override; current catalog uses only -1/+1 on four Seven wall-helper Powers"
+      ],
+      "value_type": "i32_optional"
+    },
+    {
+      "access": "read_only",
+      "group": "Power Propagation",
+      "id": "local.active_power_source_target_propagation",
+      "live_proof": "confirmed_live_common_and_source_catalog_rare_phase4n_current_build",
+      "root": "LocalEntity",
+      "steps": [
+        {
+          "op": "formula",
+          "value": "validated _-l4X._-23R/+0xD8 and _-M5t/+0xC8 Point coordinates"
+        },
+        {
+          "op": "formula",
+          "value": "PowerType _-22H/+0x68, _-yf/+0xC4, _-z4o/+0x1AC, _-w7/+0x1B4, _-p1V/+0x254, _-Y3Q/+0x294, _-w37/+0x2B4"
+        },
+        {
+          "op": "formula",
+          "value": "_-F5N._-T4J/+0xE0 background P17 vector is authenticated before publishing non-default child propagation"
+        }
+      ],
+      "validation": [
+        "primary and background PowerType/P17 identities are exact current-build Traits matches",
+        "background PowerID 3238 live-proves ComboUseTargetAsSource=true and ComboUseSameTargetPos mode=1"
+      ],
+      "value_type": "string_optional"
+    },
+    {
+      "access": "read_only",
+      "group": "Timing",
+      "id": "local.active_power_current_frame",
+      "live_proof": "confirmed_live_frame_threshold_progression_for_pinned_build",
+      "root": "LocalEntity",
+      "steps": [
+        {
+          "op": "field_typed",
+          "value": "0x4C8:_-F5N"
+        },
+        {
+          "op": "field_typed_optional",
+          "value": "0xE8:_-l4X"
+        },
+        {
+          "op": "formula",
+          "value": "floor(match.simulation_time_ms / 16)"
+        }
+      ],
+      "validation": [
+        "null means no active Power or preinitialization",
+        "current _-l4X update loop quantizes simulation time to 16 ms frames"
+      ],
+      "value_type": "u32_optional"
+    },
+    {
+      "access": "read_only",
+      "group": "Timing",
+      "id": "local.active_power_execution_start_frame",
+      "live_proof": "confirmed_live_frame_threshold_progression_for_pinned_build",
+      "root": "LocalEntity",
+      "steps": [
+        {
+          "op": "field_typed",
+          "value": "0x4C8:_-F5N"
+        },
+        {
+          "op": "field_typed_optional",
+          "value": "0xE8:_-l4X"
+        },
+        {
+          "op": "field",
+          "value": "0x74"
+        }
+      ],
+      "validation": [
+        "current _-l4X._-45o",
+        "initialized from floor(simulation_time_ms / 16)"
+      ],
+      "value_type": "u32_optional"
+    },
+    {
+      "access": "read_only",
+      "group": "Timing",
+      "id": "local.active_power_elapsed_frames",
+      "live_proof": "confirmed_live_frame_threshold_progression_for_pinned_build",
+      "root": "LocalEntity",
+      "steps": [
+        {
+          "op": "formula",
+          "value": "current_frame - execution_start_frame"
+        }
+      ],
+      "validation": [
+        "published only after active-Power timing initialization"
+      ],
+      "value_type": "u32_optional"
+    },
+    {
+      "access": "read_only",
+      "group": "Timing",
+      "id": "local.active_power_next_cast_frame",
+      "live_proof": "confirmed_live_frame_threshold_progression_for_pinned_build",
+      "root": "LocalEntity",
+      "steps": [
+        {
+          "op": "field_typed",
+          "value": "0x4C8:_-F5N"
+        },
+        {
+          "op": "field_typed_optional",
+          "value": "0xE8:_-l4X"
+        },
+        {
+          "op": "field",
+          "value": "0xA0"
+        }
+      ],
+      "validation": [
+        "current _-l4X._-K2K",
+        "cast transition is evaluated at current_frame >= threshold"
+      ],
+      "value_type": "u32_optional"
+    },
+    {
+      "access": "read_only",
+      "group": "Timing",
+      "id": "local.active_power_frames_until_next_cast_threshold",
+      "live_proof": "confirmed_live_frame_threshold_progression_for_pinned_build",
+      "root": "LocalEntity",
+      "steps": [
+        {
+          "op": "formula",
+          "value": "max(0, next_cast_frame - current_frame)"
+        }
+      ],
+      "validation": [
+        "threshold may already be satisfied after the final cast; value then remains zero"
+      ],
+      "value_type": "u32_optional"
+    },
+    {
+      "access": "read_only",
+      "group": "Timing",
+      "id": "local.active_power_execution_end_frame",
+      "live_proof": "confirmed_live_frame_threshold_progression_for_pinned_build",
+      "root": "LocalEntity",
+      "steps": [
+        {
+          "op": "field_typed",
+          "value": "0x4C8:_-F5N"
+        },
+        {
+          "op": "field_typed_optional",
+          "value": "0xE8:_-l4X"
+        },
+        {
+          "op": "field",
+          "value": "0x7C"
+        }
+      ],
+      "validation": [
+        "current _-l4X._-A1h",
+        "includes cast-duration and recover-time terms"
+      ],
+      "value_type": "u32_optional"
+    },
+    {
+      "access": "read_only",
+      "group": "Timing",
+      "id": "local.active_power_frames_until_execution_end",
+      "live_proof": "confirmed_live_frame_threshold_progression_for_pinned_build",
+      "root": "LocalEntity",
+      "steps": [
+        {
+          "op": "formula",
+          "value": "max(0, execution_end_frame - current_frame)"
+        }
+      ],
+      "validation": [
+        "null when active-Power timing is not initialized or end threshold is zero"
+      ],
+      "value_type": "u32_optional"
+    },
+    {
+      "access": "read_only",
+      "group": "Recovery",
+      "id": "match.simulation_time_ms",
+      "live_proof": "confirmed_live_primary_clock_progression_for_pinned_build",
+      "root": "GameType",
+      "steps": [
+        {
+          "op": "formula",
+          "value": "current clock: primary +0x16C, alternate +0x128; state +0x218, secondary +0x214, mode +0x1A8"
+        }
+      ],
+      "validation": [
+        "current clock is +0x168 _-j3f or +0x124 _-on according to _-g1R/+0x214, _-za/+0x210, _-F4i/+0x1A4",
+        "20/20 live baseline advanced monotonically on _-j3f/_-V3 branch"
+      ],
+      "value_type": "u32"
+    },
+    {
+      "access": "read_only",
+      "group": "Recovery",
+      "id": "match.simulation_previous_time_ms",
+      "live_proof": "confirmed_live_primary_clock_progression_for_pinned_build",
+      "root": "GameType",
+      "steps": [
+        {
+          "op": "formula",
+          "value": "previous clock: primary +0x178, alternate +0x138; same build-scoped branch selector"
+        }
+      ],
+      "validation": [
+        "previous clock is +0x174 _-V3 or +0x134 _-A1g using the same branch selector",
+        "paired with validated current simulation clock"
+      ],
+      "value_type": "u32"
+    },
+    {
+      "access": "read_only",
+      "group": "Recovery",
+      "id": "local.stun_start_ms",
+      "live_proof": "confirmed_live_idle_null_and_stun_transition_for_pinned_build",
+      "root": "LocalEntity",
+      "steps": [
+        {
+          "op": "field",
+          "value": "0x1B8"
+        },
+        {
+          "op": "formula",
+          "value": "publish_if(local.stunned)"
+        }
+      ],
+      "validation": [
+        "current Entity._-06I",
+        "null while not stunned"
+      ],
+      "value_type": "u32_optional"
+    },
+    {
+      "access": "read_only",
+      "group": "Recovery",
+      "id": "local.stun_duration_ms",
+      "live_proof": "confirmed_live_idle_null_and_stun_transition_for_pinned_build",
+      "root": "LocalEntity",
+      "steps": [
+        {
+          "op": "field",
+          "value": "0x1BC"
+        },
+        {
+          "op": "formula",
+          "value": "publish_if(local.stunned)"
+        }
+      ],
+      "validation": [
+        "current Entity._-K4i",
+        "null while not stunned"
+      ],
+      "value_type": "u32_optional"
+    },
+    {
+      "access": "read_only",
+      "group": "Recovery",
+      "id": "local.stun_remaining_ms",
+      "live_proof": "confirmed_live_zero_and_positive_stun_remaining_for_pinned_build",
+      "root": "LocalEntity",
+      "steps": [
+        {
+          "op": "formula",
+          "value": "stunned ? max(0, stun_start_ms + stun_duration_ms - simulation_time_ms) : 0"
+        }
+      ],
+      "validation": [
+        "uses exact current simulation clock branch",
+        "20/20 live not-stunned baseline published 0 ms"
+      ],
+      "value_type": "u32"
+    },
+    {
+      "access": "read_only",
+      "group": "Recovery",
+      "id": "local.move_locked",
+      "live_proof": "confirmed_live_true_and_false_move_lock_for_pinned_build",
+      "root": "LocalEntity",
+      "steps": [
+        {
+          "op": "formula",
+          "value": "exact current Entity._-Y1S(simulation_time_ms)"
+        }
+      ],
+      "validation": [
+        "reproduces state/U1z/dodge/stun/D4f/r3S/S61/dashing/post-dash branches",
+        "active-Power _-7u slide-charge exception authenticated through typed combat chain",
+        "20/20 live idle baseline false"
+      ],
+      "value_type": "bool32"
+    },
+    {
+      "access": "read_only",
+      "group": "Status",
+      "id": "local.entity_state_id",
+      "live_proof": "confirmed_live_transition_for_pinned_build",
+      "root": "LocalEntity",
+      "steps": [
+        {
+          "op": "field",
+          "value": "0x25C"
+        }
+      ],
+      "validation": [
+        "current Entity._-y25",
+        "0 <= state ID <= 9",
+        "current ABC explicitly diagnoses _-y25 as entity state"
+      ],
+      "value_type": "u32"
+    },
+    {
+      "access": "read_only",
+      "group": "Status",
+      "id": "local.stunned",
+      "live_proof": "confirmed_live_true_and_false_stunned_for_pinned_build",
+      "root": "LocalEntity",
+      "steps": [
+        {
+          "op": "field",
+          "value": "0x1CC"
+        },
+        {
+          "op": "formula",
+          "value": "decode_h3w_bool"
+        }
+      ],
+      "validation": [
+        "current Entity._-75s",
+        "selector < 24",
+        "Entity._-II() exported as Stunned/TargetStunned"
+      ],
+      "value_type": "bool32"
+    },
+    {
+      "access": "read_only",
+      "group": "Status",
+      "id": "local.deaths",
+      "live_proof": "confirmed_live",
+      "root": "LocalEntity",
+      "steps": [
+        {
+          "op": "field_typed",
+          "value": "0x448:GameStats"
+        },
+        {
+          "op": "field",
+          "value": "0x8C"
+        }
+      ],
+      "validation": [
+        "exact GameStats Traits",
+        "current GameStats._-U1G",
+        "incremented on death and serialized as Deaths"
+      ],
+      "value_type": "u32"
+    },
+    {
+      "access": "read_only",
+      "group": "Match",
+      "id": "match.configured_starting_lives",
+      "live_proof": "current_build_semantics_and_live_zero_training_value_confirmed; live_nonzero_stock_value_pending",
+      "root": "GameType",
+      "steps": [
+        {
+          "op": "field_typed",
+          "value": "0x558:_-I3W"
+        },
+        {
+          "op": "field",
+          "value": "0x28"
+        }
+      ],
+      "validation": [
+        "exact _-I3W Traits",
+        "current _-I3W._-H50 StartingLives"
+      ],
+      "value_type": "u32"
+    },
+    {
+      "access": "read_only",
+      "group": "Status",
+      "id": "local.lives_remaining",
+      "live_proof": "current_build_semantics_and_live_training_null_confirmed; live_nonzero_stock_value_pending",
+      "root": "LocalEntity",
+      "steps": [
+        {
+          "op": "formula",
+          "value": "starting_lives-deaths if starting_lives>0 and deaths<=starting_lives; otherwise null"
+        }
+      ],
+      "validation": [
+        "game computes livesRemaining as StartingLives - Deaths",
+        "training/non-stock zero StartingLives publishes null",
+        "no unsigned underflow permitted"
+      ],
+      "value_type": "u32_optional"
+    },
+    {
+      "access": "read_only",
+      "group": "Match",
+      "id": "match.scoring_id",
+      "live_proof": "confirmed_live",
+      "root": "GameType",
+      "steps": [
+        {
+          "op": "field_typed",
+          "value": "0x558:_-I3W"
+        },
+        {
+          "op": "field_typed",
+          "value": "0x58:ScoringType"
+        },
+        {
+          "op": "field",
+          "value": "0x8C"
+        }
+      ],
+      "validation": [
+        "exact _-I3W Traits",
+        "exact ScoringType Traits",
+        "ScoringID < 128"
+      ],
+      "value_type": "u32"
+    },
+    {
+      "access": "read_only",
+      "group": "Match",
+      "id": "match.scoring_name",
+      "live_proof": "confirmed_live_name_for_pinned_build",
+      "root": "GameType",
+      "steps": [
+        {
+          "op": "field_typed",
+          "value": "0x558:_-I3W"
+        },
+        {
+          "op": "field_typed",
+          "value": "0x58:ScoringType"
+        },
+        {
+          "op": "field",
+          "value": "0xD8"
+        },
+        {
+          "op": "formula",
+          "value": "read_tamarin_string"
+        }
+      ],
+      "validation": [
+        "exact ScoringType Traits",
+        "Tamarin dynamic/static/dependent String ABI",
+        "length <= 512",
+        "dependent range bounded by master String"
+      ],
+      "value_type": "string_optional"
+    },
+    {
+      "access": "read_only",
+      "group": "Match",
+      "id": "match.score_to_win",
+      "live_proof": "current_build_semantics_and_live_training_zero_confirmed",
+      "root": "GameType",
+      "steps": [
+        {
+          "op": "field_typed",
+          "value": "0x558:_-I3W"
+        },
+        {
+          "op": "field",
+          "value": "0x2C"
+        }
+      ],
+      "validation": [
+        "current _-I3W._-B5h",
+        "toString labels field ScoreToWin"
+      ],
+      "value_type": "u32"
+    },
+    {
+      "access": "read_only",
+      "group": "Match",
+      "id": "match.duration_seconds",
+      "live_proof": "current_build_semantics_and_live_training_zero_confirmed; live_nonzero_timed_match_pending",
+      "root": "GameType",
+      "steps": [
+        {
+          "op": "field_typed",
+          "value": "0x558:_-I3W"
+        },
+        {
+          "op": "field",
+          "value": "0x4C"
+        }
+      ],
+      "validation": [
+        "current _-I3W.mDuration",
+        "configured match duration in seconds"
+      ],
+      "value_type": "u32"
+    },
+    {
+      "access": "read_only",
+      "group": "Match",
+      "id": "match.remaining_seconds",
+      "live_proof": "current_build_semantics_and_live_training_zero_confirmed; live_nonzero_timed_match_pending",
+      "root": "GameType",
+      "steps": [
+        {
+          "op": "field",
+          "value": "0x130"
+        }
+      ],
+      "validation": [
+        "current GameType._-z2B",
+        "computed as ceil(remaining configured match ms / 1000)"
+      ],
+      "value_type": "u32"
+    },
+    {
+      "access": "read_only",
+      "group": "Match",
+      "id": "match.round_duration_seconds",
+      "live_proof": "current_build_semantics_and_live_training_zero_confirmed; live_nonzero_round_pending",
+      "root": "GameType",
+      "steps": [
+        {
+          "op": "field_typed",
+          "value": "0x558:_-I3W"
+        },
+        {
+          "op": "field",
+          "value": "0x30"
+        }
+      ],
+      "validation": [
+        "current _-I3W._-13Q",
+        "toString labels field RoundDuration"
+      ],
+      "value_type": "u32"
+    },
+    {
+      "access": "read_only",
+      "group": "Match",
+      "id": "match.round_remaining_seconds",
+      "live_proof": "current_build_semantics_and_live_training_zero_confirmed; live_nonzero_round_pending",
+      "root": "GameType",
+      "steps": [
+        {
+          "op": "field",
+          "value": "0x190"
+        }
+      ],
+      "validation": [
+        "current GameType._-R2S",
+        "derived from configured RoundDuration countdown"
+      ],
+      "value_type": "u32"
+    },
+    {
+      "access": "read_only",
+      "group": "Match",
+      "id": "match.max_players",
+      "live_proof": "confirmed_live",
+      "root": "GameType",
+      "steps": [
+        {
+          "op": "field_typed",
+          "value": "0x558:_-I3W"
+        },
+        {
+          "op": "field",
+          "value": "0x34"
+        }
+      ],
+      "validation": [
+        "current _-I3W._-z1F",
+        "toString labels field mMaxPlayers"
+      ],
+      "value_type": "u32"
+    },
+    {
+      "access": "read_only",
+      "group": "Match",
+      "id": "match.game_speed_percent",
+      "live_proof": "confirmed_live",
+      "root": "GameType",
+      "steps": [
+        {
+          "op": "field_typed",
+          "value": "0x558:_-I3W"
+        },
+        {
+          "op": "field",
+          "value": "0x40"
+        }
+      ],
+      "validation": [
+        "current _-I3W._-Z33",
+        "toString labels field GameSpeed"
+      ],
+      "value_type": "u32"
+    },
+    {
+      "access": "read_only",
+      "group": "Match",
+      "id": "match.damage_ratio_percent",
+      "live_proof": "confirmed_live",
+      "root": "GameType",
+      "steps": [
+        {
+          "op": "field_typed",
+          "value": "0x558:_-I3W"
+        },
+        {
+          "op": "field",
+          "value": "0x50"
+        }
+      ],
+      "validation": [
+        "current _-I3W._-K1U",
+        "toString labels field DamageRatio"
+      ],
+      "value_type": "u32"
+    },
+    {
+      "access": "read_only",
+      "group": "Projection",
+      "id": "local.screen_x",
+      "live_proof": "confirmed_live",
+      "root": "LocalEntity",
+      "steps": [
+        {
+          "op": "formula",
+          "value": "(world_x-current_bounds.x)*scale+shake.x"
+        }
+      ],
+      "validation": [
+        "Phase 3F camera validated",
+        "finite"
+      ],
+      "value_type": "f64_derived"
+    },
+    {
+      "access": "read_only",
+      "group": "Projection",
+      "id": "local.screen_y",
+      "live_proof": "confirmed_live",
+      "root": "LocalEntity",
+      "steps": [
+        {
+          "op": "formula",
+          "value": "(world_y-current_bounds.y)*scale+shake.y"
+        }
+      ],
+      "validation": [
+        "Phase 3F camera validated",
+        "finite"
+      ],
+      "value_type": "f64_derived"
+    },
+    {
+      "access": "read_only",
+      "group": "Input",
+      "id": "local.input_controller_ptr",
+      "live_proof": "confirmed_live_phase4p_current_build_input_controller",
+      "root": "LocalEntity",
+      "steps": [
+        {
+          "op": "field_typed",
+          "value": "0x380:_-i4Z"
+        }
+      ],
+      "validation": [
+        "current Entity._-l2N InputController field",
+        "_-i4Z +0x60 exact LocalEntity backref",
+        "_-i4Z +0xA0 exact GameType backref"
+      ],
+      "value_type": "pointer"
+    },
+    {
+      "access": "read_only",
+      "group": "Input",
+      "id": "local.input_mask",
+      "live_proof": "confirmed_live_phase4p_current_build_input_state",
+      "root": "LocalEntity",
+      "steps": [
+        {
+          "op": "field_typed",
+          "value": "0x380:_-i4Z"
+        },
+        {
+          "op": "field",
+          "value": "0x54"
+        }
+      ],
+      "validation": [
+        "current _-i4Z._-36L cooked gameplay command mask",
+        "bounded to Commands low 14-bit gameplay mask 0x3FFF",
+        "direction bits: UP=1 DOWN=2 LEFT=4 RIGHT=8"
+      ],
+      "value_type": "u32"
+    },
+    {
+      "access": "read_only",
+      "group": "Input",
+      "id": "local.input_last_committed_mask",
+      "live_proof": "confirmed_live_phase4p_current_build_input_state",
+      "root": "LocalEntity",
+      "steps": [
+        {
+          "op": "field_typed",
+          "value": "0x380:_-i4Z"
+        },
+        {
+          "op": "field",
+          "value": "0x3C"
+        }
+      ],
+      "validation": [
+        "current _-i4Z._-z3l committed merged-device mask",
+        "updated when q5J observes a changed generated mask"
+      ],
+      "value_type": "u32"
+    },
+    {
+      "access": "read_only",
+      "group": "Input",
+      "id": "local.input_active_device",
+      "live_proof": "confirmed_live_phase4p_current_build_input_state",
+      "root": "LocalEntity",
+      "steps": [
+        {
+          "op": "field_typed",
+          "value": "0x380:_-i4Z"
+        },
+        {
+          "op": "field",
+          "value": "0x40"
+        }
+      ],
+      "validation": [
+        "current _-i4Z._-z2P source selector",
+        "bounded enum: 0 none, 1 keyboard, 2 gamepad, 3 raw_keyboard"
+      ],
+      "value_type": "u32"
+    },
+    {
+      "access": "read_only",
+      "group": "Input",
+      "id": "local.input_source_changed",
+      "live_proof": "confirmed_live_phase4p_current_build_input_state",
+      "root": "LocalEntity",
+      "steps": [
+        {
+          "op": "field_typed",
+          "value": "0x380:_-i4Z"
+        },
+        {
+          "op": "field",
+          "value": "0x24"
+        }
+      ],
+      "validation": [
+        "current _-i4Z._-aV Boolean latch",
+        "set when active source selector changes"
+      ],
+      "value_type": "bool32"
+    },
+    {
+      "access": "read_only",
+      "group": "Input",
+      "id": "local.input_direction_change_tick",
+      "live_proof": "confirmed_live_phase4p_current_build_input_state",
+      "root": "LocalEntity",
+      "steps": [
+        {
+          "op": "field_typed",
+          "value": "0x380:_-i4Z"
+        },
+        {
+          "op": "field",
+          "value": "0x34"
+        }
+      ],
+      "validation": [
+        "current _-i4Z._-oe",
+        "written when current and prior direction nibbles differ"
+      ],
+      "value_type": "u32"
+    },
+    {
+      "access": "read_only",
+      "group": "Input",
+      "id": "local.input_last_action_tick",
+      "live_proof": "confirmed_live_phase4p_current_build_input_state",
+      "root": "LocalEntity",
+      "steps": [
+        {
+          "op": "field_typed",
+          "value": "0x380:_-i4Z"
+        },
+        {
+          "op": "field",
+          "value": "0x38"
+        }
+      ],
+      "validation": [
+        "current _-i4Z._-k4v action-input timestamp"
+      ],
+      "value_type": "u32"
+    },
+    {
+      "access": "read_only",
+      "group": "Input",
+      "id": "local.input_keyboard_ptr",
+      "live_proof": "confirmed_live_phase4p_current_build_input_state",
+      "root": "LocalEntity",
+      "steps": [
+        {
+          "op": "field_typed",
+          "value": "0x380:_-i4Z"
+        },
+        {
+          "op": "field_typed_optional",
+          "value": "0x70:_-h5a"
+        }
+      ],
+      "validation": [
+        "current _-i4Z._-b1G standard flash.events.KeyboardEvent input object"
+      ],
+      "value_type": "pointer"
+    },
+    {
+      "access": "read_only",
+      "group": "Input",
+      "id": "local.input_keyboard_down_mask",
+      "live_proof": "confirmed_live_phase4p_current_build_standard_keyboard",
+      "root": "LocalEntity",
+      "steps": [
+        {
+          "op": "field_typed",
+          "value": "0x380:_-i4Z"
+        },
+        {
+          "op": "field_typed",
+          "value": "0x70:_-h5a"
+        },
+        {
+          "op": "field",
+          "value": "0x48"
+        }
+      ],
+      "validation": [
+        "current _-h5a._-E50 standard-keyboard down-state command mask",
+        "_-h5a +0x58 exact InputController backref",
+        "_-h5a +0x70 exact GameType backref"
+      ],
+      "value_type": "u32"
+    },
+    {
+      "access": "read_only",
+      "group": "Input",
+      "id": "local.input_keyboard_action_mask",
+      "live_proof": "confirmed_live_phase4p_current_build_standard_keyboard",
+      "root": "LocalEntity",
+      "steps": [
+        {
+          "op": "field_typed",
+          "value": "0x380:_-i4Z"
+        },
+        {
+          "op": "field_typed",
+          "value": "0x70:_-h5a"
+        },
+        {
+          "op": "field",
+          "value": "0x4C"
+        }
+      ],
+      "validation": [
+        "current _-h5a._-Q4u action-this-frame mask",
+        "source assigns transient non-direction actions before InputController merge"
+      ],
+      "value_type": "u32"
+    },
+    {
+      "access": "read_only",
+      "group": "Input",
+      "id": "local.input_gamepad_ptr",
+      "live_proof": "confirmed_live_phase4p_current_build_input_state",
+      "root": "LocalEntity",
+      "steps": [
+        {
+          "op": "field_typed",
+          "value": "0x380:_-i4Z"
+        },
+        {
+          "op": "field_typed_optional",
+          "value": "0x88:_-q5D"
+        }
+      ],
+      "validation": [
+        "current _-i4Z._-X6q gamepad wrapper"
+      ],
+      "value_type": "pointer"
+    },
+    {
+      "access": "read_only",
+      "group": "Input",
+      "id": "local.input_raw_keyboard_ptr",
+      "live_proof": "confirmed_live_phase4p_current_build_input_state",
+      "root": "LocalEntity",
+      "steps": [
+        {
+          "op": "field_typed",
+          "value": "0x380:_-i4Z"
+        },
+        {
+          "op": "field_typed_optional",
+          "value": "0x58:_-Z3O"
+        }
+      ],
+      "validation": [
+        "current _-i4Z._-C5u raw-keyboard wrapper; nullable"
+      ],
+      "value_type": "pointer"
+    }
+  ]
+}

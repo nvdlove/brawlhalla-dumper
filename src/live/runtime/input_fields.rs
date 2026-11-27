@@ -262,8 +262,14 @@ pub fn capture_entity_input_with_layout(
         format!("mirror={mirror_raw:?} source_changed={source_changed_raw:?}"),
     ));
 
-    let active_device_id =
-        input_controller.and_then(|ic| read_u32(mem, ic + INPUT_ACTIVE_DEVICE_OFFSET));
+    // A valid active-device id is 0..=3. When the build-pinned InputController
+    // offsets do not match the running build, this slot reads an out-of-range
+    // value; report the device as unknown (None) rather than emitting a
+    // schema-invalid integer, so the input dimension degrades to a clean
+    // "invalid_or_partial" instead of corrupting the whole snapshot.
+    let active_device_id = input_controller
+        .and_then(|ic| read_u32(mem, ic + INPUT_ACTIVE_DEVICE_OFFSET))
+        .filter(|v| *v <= 3);
     let active_device_name = active_device_name(active_device_id);
     let active_device_ok = active_device_name.is_some();
     checks.push(Check::new(

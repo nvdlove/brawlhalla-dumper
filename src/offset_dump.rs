@@ -12,6 +12,7 @@ use std::path::{Path, PathBuf};
 #[derive(Debug, Clone)]
 pub struct DumpOffsetsArgs {
     pub manifest: PathBuf,
+    pub for_gameplay_abc_sha256: Option<String>,
     pub out: PathBuf,
 }
 
@@ -137,7 +138,11 @@ fn render_markdown(manifest: &Value) -> Result<String, Box<dyn std::error::Error
     }
 
     out.push_str("## Roster / Other Players\n\n");
-    out.push_str("`GameType +0x580` is the validated `Vector<Entity>` roster. Every validated player Entity in that roster (P1/P2/P3/P4/etc.) uses the same Entity field recipes below. There is no separate hard-coded Player 2 X/Y offset; Player 2 X/Y means applying the same World X/World Y recipe to Player 2's validated Entity object.\n\n");
+    let roster = manifest
+        .pointer("/root_recovery/roster_offset")
+        .and_then(Value::as_str)
+        .ok_or("manifest missing roster offset")?;
+    out.push_str(&format!("`GameType +{roster}` is the build-scoped `Vector<Entity>` roster. Every validated player Entity in that roster (P1/P2/P3/P4/etc.) uses the same Entity field recipes below. There is no separate hard-coded Player 2 X/Y offset; Player 2 X/Y means applying the same World X/World Y recipe to Player 2's validated Entity object.\n\n"));
     out.push_str("## Named Semantic Offsets\n\n");
     out.push_str("Each recipe starts from the listed root. Typed steps use `offset:Class`; `?` means nullable/optional.\n\n");
 
@@ -255,7 +260,13 @@ fn render_text(manifest: &Value) -> Result<String, Box<dyn std::error::Error>> {
     }
 
     out.push_str("ROSTER / OTHER PLAYERS\n----------------------\n");
-    out.push_str("GameType +0x580 -> validated Vector<Entity> roster\n");
+    let roster = manifest
+        .pointer("/root_recovery/roster_offset")
+        .and_then(Value::as_str)
+        .ok_or("manifest missing roster offset")?;
+    out.push_str(&format!(
+        "GameType +{roster} -> build-scoped Vector<Entity> roster\n"
+    ));
     out.push_str(
         "Apply the same Entity recipes below to each validated roster Entity (P1/P2/P3/P4/etc.).\n",
     );
@@ -297,7 +308,10 @@ fn render_text(manifest: &Value) -> Result<String, Box<dyn std::error::Error>> {
 }
 
 pub fn generate(args: &DumpOffsetsArgs) -> Result<(), Box<dyn std::error::Error>> {
-    let manifest = manifest_value(&args.manifest)?;
+    let mut manifest = manifest_value(&args.manifest)?;
+    if let Some(hash) = &args.for_gameplay_abc_sha256 {
+        manifest = crate::ce_manifest::static_offset_template(manifest, hash)?;
+    }
     let text = match args
         .out
         .extension()
@@ -333,10 +347,12 @@ pub fn generate_pair(
     let txt = dir.join("OFFSETS.txt");
     generate(&DumpOffsetsArgs {
         manifest: manifest.to_path_buf(),
+        for_gameplay_abc_sha256: None,
         out: md.clone(),
     })?;
     generate(&DumpOffsetsArgs {
         manifest: manifest.to_path_buf(),
+        for_gameplay_abc_sha256: None,
         out: txt.clone(),
     })?;
     Ok((md, txt))
@@ -368,5 +384,31 @@ mod tests {
             human_name("local.active_power_base_damage"),
             "Active Power Base Damage"
         );
+    }
+
+    #[test]
+    fn static_projection_exports_all_current_recipes_without_epoch_or_old_proof() {
+        let template: Value = serde_json::from_str(include_str!(
+            "../tests/fixtures/readonly_recipe_template.json"
+        ))
+        .unwrap();
+        let current = crate::ce_manifest::static_offset_template(
+            template.clone(),
+            crate::live::runtime::entity_layout::BUILD_25942757_GAMEPLAY_ABC_SHA256,
+        )
+        .unwrap();
+        assert!(current.get("epoch_evidence").is_none());
+        assert_eq!(current["symbols"].as_array().unwrap().len(), 112);
+        let markdown = render_markdown(&current).unwrap();
+        let text = render_text(&current).unwrap();
+        for output in [&markdown, &text] {
+            assert!(output.contains("0x598"));
+            assert!(output.contains("0x558:_-I3W"));
+            assert!(output.contains("0xDC"));
+            assert!(!output.contains("GameType +0x580"));
+            assert!(!output.contains("0x540:_-71N"));
+            assert!(!output.contains("confirmed_live"));
+        }
+        assert!(crate::ce_manifest::static_offset_template(template, &"0".repeat(64)).is_err());
     }
 }

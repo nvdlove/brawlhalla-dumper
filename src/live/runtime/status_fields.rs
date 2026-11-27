@@ -34,6 +34,7 @@ pub const ENTITY_STATE_ID_OFFSET: u64 = 0x260; // _-y25
 #[allow(dead_code)]
 pub const ENTITY_GAME_STATS_OFFSET: u64 = 0x448; // _-DN : GameStats
 pub const GAME_STATS_DEATHS_OFFSET: u64 = 0x8C; // _-U1G / "Deaths"
+#[allow(dead_code)]
 pub const GAME_SETTINGS_OFFSET: u64 = 0x540; // GameType._-I1j : _-71N
 pub const GAME_SETTINGS_STARTING_LIVES_OFFSET: u64 = 0x28; // _-71N._-H50
 pub const GAME_SETTINGS_SCORE_TO_WIN_OFFSET: u64 = 0x2C; // _-71N._-B5h
@@ -45,19 +46,30 @@ pub const GAME_SETTINGS_DAMAGE_RATIO_OFFSET: u64 = 0x50; // _-71N._-K1U
 pub const GAME_SETTINGS_SCORING_TYPE_OFFSET: u64 = 0x58; // _-71N._-l1k : ScoringType
 pub const SCORING_TYPE_ID_OFFSET: u64 = 0x8C; // ScoringType._-F4F / ScoringID
 pub const SCORING_TYPE_NAME_STRING_OFFSET: u64 = 0xD8; // ScoringType._-L2a / constructor scoring name
+#[allow(dead_code)]
 pub const GAME_REMAINING_MATCH_SECONDS_OFFSET: u64 = 0x12C; // GameType._-z2B
+#[allow(dead_code)]
 pub const GAME_REMAINING_ROUND_SECONDS_OFFSET: u64 = 0x18C; // GameType._-R2S
+#[allow(dead_code)]
 pub const GAME_ALT_CURRENT_TIME_OFFSET: u64 = 0x124; // GameType._-on
+#[allow(dead_code)]
 pub const GAME_ALT_PREVIOUS_TIME_OFFSET: u64 = 0x134; // GameType._-A1g
+#[allow(dead_code)]
 pub const GAME_PRIMARY_CURRENT_TIME_OFFSET: u64 = 0x168; // GameType._-j3f
+#[allow(dead_code)]
 pub const GAME_PRIMARY_PREVIOUS_TIME_OFFSET: u64 = 0x174; // GameType._-V3
+#[allow(dead_code)]
 pub const GAME_CLOCK_MODE_OFFSET: u64 = 0x1A4; // GameType._-F4i
+#[allow(dead_code)]
 pub const GAME_SECONDARY_STATE_FLAGS_OFFSET: u64 = 0x210; // GameType._-za
+#[allow(dead_code)]
 pub const GAME_STATE_FLAGS_OFFSET: u64 = 0x214; // GameType._-g1R
 #[allow(dead_code)]
 pub const ENTITY_STUN_START_MS_OFFSET: u64 = 0x1CC; // Entity._-06I
 #[allow(dead_code)]
 pub const ENTITY_STUN_DURATION_MS_OFFSET: u64 = 0x1D0; // Entity._-K4i
+                                                       // Every supported build assigns only 0..=9 (8771a971 `_-13d`: literals 0,2,3,6,7,8,9).
+                                                       // Larger values mean the state_id slot is mis-pinned, so they stay rejected.
 pub const CURRENT_ENTITY_STATE_ID_MAX: u32 = 9;
 pub const CURRENT_SCORING_ID_MAX_EXCLUSIVE: u32 = 128;
 
@@ -208,14 +220,26 @@ fn validate_typed_scriptobject(
     (checks, span_ok && native_ok && vtable_ok && traits_ok)
 }
 
+#[allow(dead_code)]
 pub fn capture_match_life_settings(
     mem: &mut dyn LiveMemory,
     air: &ModuleBounds,
     game: u64,
     pins: &StatusTypePins,
 ) -> MatchLifeSettingsSnapshot {
+    capture_match_life_settings_with_layout(mem, air, game, pins, &LEGACY_ENTITY_LAYOUT)
+}
+
+pub fn capture_match_life_settings_with_layout(
+    mem: &mut dyn LiveMemory,
+    air: &ModuleBounds,
+    game: u64,
+    pins: &StatusTypePins,
+    layout: &EntityLayout,
+) -> MatchLifeSettingsSnapshot {
+    let game_layout = layout.game_layout();
     let mut checks = Vec::new();
-    let settings = mem.read_u64(game + GAME_SETTINGS_OFFSET).ok();
+    let settings = mem.read_u64(game + game_layout.settings).ok();
     let settings_ptr_ok = settings.is_some_and(canonical_aligned);
     checks.push(Check::new(
         "phase4f_game_settings_pointer_sane",
@@ -323,12 +347,12 @@ pub fn capture_match_life_settings(
         .map(|result| result.string)
         .filter(|name| !name.is_empty());
 
-    let remaining_match_seconds = read_u32(mem, game + GAME_REMAINING_MATCH_SECONDS_OFFSET);
-    let remaining_round_seconds = read_u32(mem, game + GAME_REMAINING_ROUND_SECONDS_OFFSET);
+    let remaining_match_seconds = read_u32(mem, game + game_layout.remaining_match_seconds);
+    let remaining_round_seconds = read_u32(mem, game + game_layout.remaining_round_seconds);
 
-    let game_state = read_u32(mem, game + GAME_STATE_FLAGS_OFFSET);
-    let secondary_state = read_u32(mem, game + GAME_SECONDARY_STATE_FLAGS_OFFSET);
-    let clock_mode = read_u32(mem, game + GAME_CLOCK_MODE_OFFSET);
+    let game_state = read_u32(mem, game + game_layout.state_flags);
+    let secondary_state = read_u32(mem, game + game_layout.secondary_state_flags);
+    let clock_mode = read_u32(mem, game + game_layout.clock_mode);
     let use_primary_clock =
         game_state
             .zip(secondary_state)
@@ -340,9 +364,9 @@ pub fn capture_match_life_settings(
         read_u32(
             mem,
             game + if primary {
-                GAME_PRIMARY_CURRENT_TIME_OFFSET
+                game_layout.primary_current_time
             } else {
-                GAME_ALT_CURRENT_TIME_OFFSET
+                game_layout.alt_current_time
             },
         )
     });
@@ -350,14 +374,36 @@ pub fn capture_match_life_settings(
         read_u32(
             mem,
             game + if primary {
-                GAME_PRIMARY_PREVIOUS_TIME_OFFSET
+                game_layout.primary_previous_time
             } else {
-                GAME_ALT_PREVIOUS_TIME_OFFSET
+                game_layout.alt_previous_time
             },
         )
     });
-    let simulation_clock_source = use_primary_clock
-        .map(|primary| if primary { "_-j3f/_-V3" } else { "_-on/_-A1g" }.to_string());
+    let simulation_clock_source = use_primary_clock.map(|primary| {
+        if layout.gameplay_abc_sha256
+            == crate::live::runtime::entity_layout::BUILD_8771A971_GAMEPLAY_ABC_SHA256
+        {
+            if primary {
+                "_-36y/_-356"
+            } else {
+                "_-i62/_-X43"
+            }
+        } else if layout.gameplay_abc_sha256
+            == crate::live::runtime::entity_layout::BUILD_25942757_GAMEPLAY_ABC_SHA256
+        {
+            if primary {
+                "_-94N/_-73m"
+            } else {
+                "_-v4J/_-p2O"
+            }
+        } else if primary {
+            "_-j3f/_-V3"
+        } else {
+            "_-on/_-A1g"
+        }
+        .to_string()
+    });
     let clock_ok = simulation_time_ms.is_some()
         && simulation_previous_time_ms.is_some()
         && simulation_clock_source.is_some();
@@ -881,5 +927,49 @@ mod tests {
         assert_eq!(s.status, "invalid_or_partial");
         assert_eq!(s.configured_duration_seconds, Some(180));
         assert_eq!(s.remaining_match_seconds, Some(187));
+    }
+
+    #[test]
+    fn current_build_reads_migrated_settings_timers_and_both_clocks() {
+        use crate::live::runtime::entity_layout::ENTITY_LAYOUT_25942757;
+        let (mut mem, air, pins) = fixture(3, 1);
+        mem.write_u64(GAME + 0x540, 0); // stale root must not work
+        mem.write_u64(GAME + 0x558, SETTINGS);
+        mem.write_u32(GAME + 0x130, 120);
+        mem.write_u32(GAME + 0x190, 30);
+        mem.write_u32(GAME + 0x218, 0x8000);
+        mem.write_u32(GAME + 0x214, 0);
+        mem.write_u32(GAME + 0x1A8, 0);
+        mem.write_u32(GAME + 0x16C, 10_000);
+        mem.write_u32(GAME + 0x178, 9_984);
+        mem.write_u32(GAME + 0x128, 20_000);
+        mem.write_u32(GAME + 0x138, 19_984);
+        let current = capture_match_life_settings_with_layout(
+            &mut mem,
+            &air,
+            GAME,
+            &pins,
+            &ENTITY_LAYOUT_25942757,
+        );
+        assert_eq!(current.status, "validated_current_build_life_settings");
+        assert_eq!(current.configured_starting_lives, Some(3));
+        assert_eq!(current.remaining_match_seconds, Some(120));
+        assert_eq!(current.remaining_round_seconds, Some(30));
+        assert_eq!(current.simulation_time_ms, Some(10_000));
+        assert_eq!(current.simulation_previous_time_ms, Some(9_984));
+        mem.write_u32(GAME + 0x218, 0);
+        let alternate = capture_match_life_settings_with_layout(
+            &mut mem,
+            &air,
+            GAME,
+            &pins,
+            &ENTITY_LAYOUT_25942757,
+        );
+        assert_eq!(alternate.simulation_time_ms, Some(20_000));
+        assert_eq!(alternate.simulation_previous_time_ms, Some(19_984));
+        assert_ne!(
+            capture_match_life_settings(&mut mem, &air, GAME, &pins).status,
+            "validated_current_build_life_settings"
+        );
     }
 }

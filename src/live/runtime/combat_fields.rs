@@ -104,6 +104,7 @@ pub const POWER_FIRE_IMPULSE_X_VECTOR_OFFSET: u64 = 0x4F8; // _-l3l, INT_MAX mea
 pub const POWER_POST_HIT_IMPULSE_MULTIPLIER_OFFSET: u64 = 0x530; // _-WJ
 pub const POWER_POST_HIT_DAMAGE_MULTIPLIER_OFFSET: u64 = 0x538; // _-H1u
 pub const ITEM_IS_WEAPON_OFFSET: u64 = 0x24; // ItemType._-M6V / XML Weapon
+#[allow(dead_code)]
 pub const ITEM_ID_OFFSET: u64 = 0xD8; // ItemType._-L65 / XML ItemID
 pub const ITEM_NAME_STRING_OFFSET: u64 = 0x168; // ItemType._-i3r
 
@@ -1422,7 +1423,7 @@ pub fn capture_entity_combat_with_layout(
 
                 let item_id = item_type
                     .filter(|_| item_type_ok)
-                    .and_then(|v| read_u32(mem, v + ITEM_ID_OFFSET));
+                    .and_then(|v| read_u32(mem, v + layout.item_id_offset()));
                 let item_id_ok = item_id.is_some_and(|v| v != 0 && v <= 4095);
                 item_checks.push(Check::new(
                     "phase4a_item_id_current_build",
@@ -2045,101 +2046,113 @@ mod tests {
 
     #[test]
     fn validates_held_weapon_and_active_power_ids() {
-        let mut m = FakeLiveMemory::new(4 << 20);
-        m.add_rx(AIR_BASE, AIR_SIZE);
-        m.add_rw(HEAP, 0x20_0000);
-        let air = ModuleBounds {
-            base: AIR_BASE,
-            size: AIR_SIZE,
-        };
-        let pins = pins();
-        let entity = HEAP + 0x1000;
-        let handler = HEAP + 0x3000;
-        let held = HEAP + 0x5000;
-        let item_type = HEAP + 0x7000;
-        let power = HEAP + 0x9000;
-        let power_type = HEAP + 0xB000;
-        let source_power_type = HEAP + 0xD000;
-        let item_name = HEAP + 0x16000;
-        let item_name_data = HEAP + 0x17000;
-        let power_name = HEAP + 0x18000;
-        let power_name_data = HEAP + 0x19000;
-        write_typed(&mut m, handler, HEAP + 0x4000, pins.handler.traits_address);
-        write_typed(&mut m, held, HEAP + 0x6000, pins.held_item.traits_address);
-        write_typed(
-            &mut m,
-            item_type,
-            HEAP + 0x8000,
-            pins.item_type.traits_address,
-        );
-        write_typed(&mut m, power, HEAP + 0xA000, pins.power.traits_address);
-        write_typed(
-            &mut m,
-            power_type,
-            HEAP + 0xC000,
-            pins.power_type.traits_address,
-        );
-        write_typed(
-            &mut m,
-            source_power_type,
-            HEAP + 0xE000,
-            pins.power_type.traits_address,
-        );
-        m.write_u64(entity + ENTITY_POWER_HANDLER_OFFSET, handler);
-        m.write_u64(handler + HANDLER_HELD_ITEM_OFFSET, held);
-        m.write_u64(held + HELD_ITEM_TYPE_OFFSET, item_type);
-        m.write_u32(item_type + ITEM_ID_OFFSET, 103);
-        m.write_u32(item_type + ITEM_IS_WEAPON_OFFSET, 1);
-        m.write_u64(item_type + ITEM_NAME_STRING_OFFSET, item_name);
-        m.write_u64(item_name + 0x10, item_name_data);
-        m.write_u32(item_name + 0x20, 5);
-        m.write_u32(item_name + 0x24, 0);
-        m.write(item_name_data, b"Sword");
-        m.write_u64(handler + HANDLER_ACTIVE_POWER_OFFSET, power);
-        m.write_u64(power + POWER_TYPE_OFFSET, power_type);
-        m.write_u32(power_type + POWER_ID_OFFSET, 777);
-        m.write_u32(power_type + POWER_SOURCE_OVERRIDE_BOOL_OFFSET, 0);
-        m.write_u64(power_type + POWER_SOURCE_TYPE_OFFSET, source_power_type);
-        m.write_u32(source_power_type + POWER_ID_OFFSET, 123);
-        m.write_u64(power_type + POWER_DAMAGE_A3E_OFFSET, 1.0f64.to_bits());
-        m.write_u64(power_type + POWER_DAMAGE_Z2G_OFFSET, 0.0f64.to_bits());
-        m.write_u64(power_type + POWER_DAMAGE_FALLBACK_OFFSET, 0.0f64.to_bits());
-        m.write_u64(power_type + POWER_DAMAGE_CAST_VECTOR_OFFSET, 0);
-        m.write_u64(power_type + POWER_NAME_STRING_OFFSET, power_name);
-        m.write_u64(power_name + 0x10, power_name_data);
-        m.write_u32(power_name + 0x20, 9);
-        m.write_u32(power_name + 0x24, 0);
-        m.write(power_name_data, b"SwordSide");
-        m.write_u32(power + ACTIVE_POWER_START_FRAME_OFFSET, 100);
-        m.write_u32(power + ACTIVE_POWER_NEXT_CAST_FRAME_OFFSET, 105);
-        m.write_u32(power + ACTIVE_POWER_END_FRAME_OFFSET, 120);
-        let s = capture_entity_combat(&mut m, &air, entity, Some(103 * 16), &pins);
-        assert_eq!(s.status, "validated_current_build_combat_state");
-        assert_eq!(s.held_item.as_ref().unwrap().item_id, 103);
-        assert!(s.held_item.as_ref().unwrap().is_weapon);
-        assert_eq!(
-            s.held_item.as_ref().unwrap().item_name.as_deref(),
-            Some("Sword")
-        );
-        assert_eq!(s.active_power.as_ref().unwrap().power_id, 777);
-        assert_eq!(s.active_power.as_ref().unwrap().source_power_id, 123);
-        assert!(s.active_power.as_ref().unwrap().damages);
-        let timing = s.active_power.as_ref().unwrap();
-        assert_eq!(
-            timing.timing_status,
-            "validated_current_build_power_timing_thresholds"
-        );
-        assert_eq!(timing.current_frame, Some(103));
-        assert_eq!(timing.execution_start_frame, Some(100));
-        assert_eq!(timing.elapsed_frames, Some(3));
-        assert_eq!(timing.next_cast_frame, Some(105));
-        assert_eq!(timing.frames_until_next_cast, Some(2));
-        assert_eq!(timing.execution_end_frame, Some(120));
-        assert_eq!(timing.frames_until_execution_end, Some(17));
-        assert_eq!(
-            s.active_power.as_ref().unwrap().power_name.as_deref(),
-            Some("SwordSide")
-        );
+        for layout in [
+            &LEGACY_ENTITY_LAYOUT,
+            &crate::live::runtime::entity_layout::ENTITY_LAYOUT_25942757,
+        ] {
+            let mut m = FakeLiveMemory::new(4 << 20);
+            m.add_rx(AIR_BASE, AIR_SIZE);
+            m.add_rw(HEAP, 0x20_0000);
+            let air = ModuleBounds {
+                base: AIR_BASE,
+                size: AIR_SIZE,
+            };
+            let pins = pins();
+            let entity = HEAP + 0x1000;
+            let handler = HEAP + 0x3000;
+            let held = HEAP + 0x5000;
+            let item_type = HEAP + 0x7000;
+            let power = HEAP + 0x9000;
+            let power_type = HEAP + 0xB000;
+            let source_power_type = HEAP + 0xD000;
+            let item_name = HEAP + 0x16000;
+            let item_name_data = HEAP + 0x17000;
+            let power_name = HEAP + 0x18000;
+            let power_name_data = HEAP + 0x19000;
+            write_typed(&mut m, handler, HEAP + 0x4000, pins.handler.traits_address);
+            write_typed(&mut m, held, HEAP + 0x6000, pins.held_item.traits_address);
+            write_typed(
+                &mut m,
+                item_type,
+                HEAP + 0x8000,
+                pins.item_type.traits_address,
+            );
+            write_typed(&mut m, power, HEAP + 0xA000, pins.power.traits_address);
+            write_typed(
+                &mut m,
+                power_type,
+                HEAP + 0xC000,
+                pins.power_type.traits_address,
+            );
+            write_typed(
+                &mut m,
+                source_power_type,
+                HEAP + 0xE000,
+                pins.power_type.traits_address,
+            );
+            m.write_u64(entity + ENTITY_POWER_HANDLER_OFFSET, handler);
+            m.write_u64(handler + HANDLER_HELD_ITEM_OFFSET, held);
+            m.write_u64(held + HELD_ITEM_TYPE_OFFSET, item_type);
+            m.write_u32(item_type + layout.item_id_offset(), 103);
+            m.write_u32(item_type + ITEM_IS_WEAPON_OFFSET, 1);
+            m.write_u64(item_type + ITEM_NAME_STRING_OFFSET, item_name);
+            m.write_u64(item_name + 0x10, item_name_data);
+            m.write_u32(item_name + 0x20, 5);
+            m.write_u32(item_name + 0x24, 0);
+            m.write(item_name_data, b"Sword");
+            m.write_u64(handler + HANDLER_ACTIVE_POWER_OFFSET, power);
+            m.write_u64(power + POWER_TYPE_OFFSET, power_type);
+            m.write_u32(power_type + POWER_ID_OFFSET, 777);
+            m.write_u32(power_type + POWER_SOURCE_OVERRIDE_BOOL_OFFSET, 0);
+            m.write_u64(power_type + POWER_SOURCE_TYPE_OFFSET, source_power_type);
+            m.write_u32(source_power_type + POWER_ID_OFFSET, 123);
+            m.write_u64(power_type + POWER_DAMAGE_A3E_OFFSET, 1.0f64.to_bits());
+            m.write_u64(power_type + POWER_DAMAGE_Z2G_OFFSET, 0.0f64.to_bits());
+            m.write_u64(power_type + POWER_DAMAGE_FALLBACK_OFFSET, 0.0f64.to_bits());
+            m.write_u64(power_type + POWER_DAMAGE_CAST_VECTOR_OFFSET, 0);
+            m.write_u64(power_type + POWER_NAME_STRING_OFFSET, power_name);
+            m.write_u64(power_name + 0x10, power_name_data);
+            m.write_u32(power_name + 0x20, 9);
+            m.write_u32(power_name + 0x24, 0);
+            m.write(power_name_data, b"SwordSide");
+            m.write_u32(power + ACTIVE_POWER_START_FRAME_OFFSET, 100);
+            m.write_u32(power + ACTIVE_POWER_NEXT_CAST_FRAME_OFFSET, 105);
+            m.write_u32(power + ACTIVE_POWER_END_FRAME_OFFSET, 120);
+            let s = capture_entity_combat_with_layout(
+                &mut m,
+                &air,
+                entity,
+                Some(103 * 16),
+                &pins,
+                layout,
+            );
+            assert_eq!(s.status, "validated_current_build_combat_state");
+            assert_eq!(s.held_item.as_ref().unwrap().item_id, 103);
+            assert!(s.held_item.as_ref().unwrap().is_weapon);
+            assert_eq!(
+                s.held_item.as_ref().unwrap().item_name.as_deref(),
+                Some("Sword")
+            );
+            assert_eq!(s.active_power.as_ref().unwrap().power_id, 777);
+            assert_eq!(s.active_power.as_ref().unwrap().source_power_id, 123);
+            assert!(s.active_power.as_ref().unwrap().damages);
+            let timing = s.active_power.as_ref().unwrap();
+            assert_eq!(
+                timing.timing_status,
+                "validated_current_build_power_timing_thresholds"
+            );
+            assert_eq!(timing.current_frame, Some(103));
+            assert_eq!(timing.execution_start_frame, Some(100));
+            assert_eq!(timing.elapsed_frames, Some(3));
+            assert_eq!(timing.next_cast_frame, Some(105));
+            assert_eq!(timing.frames_until_next_cast, Some(2));
+            assert_eq!(timing.execution_end_frame, Some(120));
+            assert_eq!(timing.frames_until_execution_end, Some(17));
+            assert_eq!(
+                s.active_power.as_ref().unwrap().power_name.as_deref(),
+                Some("SwordSide")
+            );
+        }
     }
 
     #[test]

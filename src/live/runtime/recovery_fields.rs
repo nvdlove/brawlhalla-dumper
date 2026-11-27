@@ -38,6 +38,8 @@ pub const POWER_TYPE_KIND_OFFSET: u64 = 0x20; // _-A3W
 pub const POWER_TYPE_SLIDE_CHARGE_FLAG_OFFSET: u64 = 0x6C; // _-I6e:Boolean
 pub const POWER_TYPE_HARD_BLOCK_FLAG_OFFSET: u64 = 0xDC; // _-I1k:Boolean
 pub const ACTIVE_POWER_ENTITY_OFFSET: u64 = 0xF8; // _-q3a : Entity; constructor param3
+                                                  // Every supported build assigns only 0..=9 (8771a971 `_-13d`: literals 0,2,3,6,7,8,9).
+                                                  // Larger values mean the state_id slot is mis-pinned, so they stay rejected.
 pub const CURRENT_ENTITY_STATE_ID_MAX: u32 = 9;
 
 #[derive(Debug, Clone, Serialize)]
