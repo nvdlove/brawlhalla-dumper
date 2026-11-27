@@ -16,8 +16,8 @@ pub const BUILD_25942757_GAMEPLAY_ABC_SHA256: &str =
 /// 25942757 offsets do not carry over. Offsets below were derived statically by
 /// line-aligning the decompiled Entity source against three independently
 /// aligned builds (25942757, ada232, legacy ee6e68) and reading the new slot
-/// packing from this ABC; all three chains agree on every field. They still need
-/// a live Training Room pass before they can be called live-validated.
+/// packing from this ABC; all three chains agree on every field. Live-validated
+/// in Training Room: `ce-rebind` 9/9 and a 25-sample passive soak, 0 failed checks.
 pub const BUILD_8771A971_GAMEPLAY_ABC_SHA256: &str =
     "8771a9711717d9a3b32afd0c2f6424fd945ae235c012df87752361690d423e82";
 

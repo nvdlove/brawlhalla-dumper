@@ -9,7 +9,7 @@ A read-only Brawlhalla reverse-engineering toolkit for deterministic SWF/ABC ana
 
 ## Current status
 
-**Build 26796548** (gameplay ABC `8771a971…3e82`) is supported with **statically derived** offsets; its live Training Room `ce-rebind` pass is still pending. See [the build update notes](docs/OFFSET_UPDATE_8771A971.md).
+**Build 26796548** (gameplay ABC `8771a971…3e82`) is **live-validated**: offsets statically re-derived, then `ce-rebind` 9 / 9 and a 25-sample passive soak in Training Room with 0 failed checks. See [the build update notes](docs/OFFSET_UPDATE_8771A971.md).
 
 - Adobe AIR SHA-256: `714be535cf0abb294041d354d9d8a57de4f47a414cbeb7a3105ee9798d9669e4` (unchanged)
 - Gameplay classes: `860` · live gameplay pool `670`
@@ -26,7 +26,7 @@ Every supported build is selected by exact gameplay ABC SHA-256; unknown builds 
 
 | Build | Gameplay ABC | Status |
 |---|---|---|
-| 26796548 | `8771a971…` | static-derived, live pass pending |
+| 26796548 | `8771a971…` | live-validated: `ce-rebind` 9 / 9, 25-sample passive soak |
 | 25942757 | `7d308423…` | live-validated: `ce-rebind` 9 / 9, 25-sample passive soak |
 | scrambled | `ada232fb…` | live-validated |
 | legacy | `ee6e68d4…` | live-validated: 100-sample passive soak |
@@ -307,7 +307,7 @@ Physical keyboard-transition witnessing is treated separately from passive runti
 ## Current limitations
 
 - Live validation is currently pinned to a known Adobe AIR build.
-- Build 26796548 offsets are statically derived; its live `ce-rebind` pass is pending.
+- Active Power was idle during the 26796548 live captures, so nonnull attack telemetry is not newly certified.
 - Runtime semantics may require rediscovery after a game or AIR update.
 - The `offline-training-esp` overlays carry layouts for the legacy and ada232 builds only.
 - The project does not claim compatibility with every historical or future Brawlhalla build.
@@ -360,7 +360,8 @@ Clippy:                   4 pre-existing lints in the dumper crate
                           (chunks_exact, question_mark);
                           f32-fallback / is_multiple_of in the GUI/ESP binaries
 ce-rebind (25942757):     9 / 9 PASS
-ce-rebind (26796548):     pending live Training Room run
+ce-rebind (26796548):     9 / 9 PASS
+Passive soak (26796548):  25 / 25 PASS, 0 failed checks
 ```
 
 142 of the schema/integration tests validate generated artifacts under `output/`, which are not published. On a fresh clone the Rust tests and the fixture-backed schema tests (31) pass; the rest need those artifacts produced by a local run first.

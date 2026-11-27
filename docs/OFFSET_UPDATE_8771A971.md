@@ -1,9 +1,9 @@
 # Build 26796548 offset update (gameplay ABC `8771a971`)
 
-Status: **statically derived, pending a live Training Room pass.** Every offset
-below was recovered from the shipped gameplay ABC and agrees across three
-independent alignment chains. None of them is marked live-validated until
-`ce-rebind` passes against the running game.
+Status: **live-validated.** Every offset below was recovered statically from the
+shipped gameplay ABC, agrees across three independent alignment chains, and then
+passed `ce-rebind` 9/9 plus a 25-sample passive soak against the running game in
+Training Room with 0 failed checks.
 
 ## Build identity
 
@@ -103,13 +103,27 @@ derived Entity slots, slot uniqueness and pool bounds, the moved GameType flags,
 the corrected InputController/keyboard classes, pool 670 in the generated CT,
 and both directions of cross-build schema rejection.
 
-## Remaining live step
+## Live validation
 
-Start Brawlhalla in Training Room and run:
+Run from Training Room against the exact build (Brawlhalla.exe and Adobe AIR
+hashes above, `profile=exact_known_build`):
 
 ```powershell
 cargo run --release --bin brawlhalla-dumper -- ce-rebind --out-dir output/ce/current --pool-index 670 --max-scan-mib 1024 --pretty
 ```
 
-The pipeline is fail-closed: any offset above that does not hold in the running
-process is rejected rather than published.
+- `ce-rebind`: **9 / 9 PASS** — 860/860 runtime classes from pool 670, live ABC
+  hash matched, profile `build_8771a971` selected, 112-symbol manifest and
+  read-only CT generated.
+- Snapshot: every dimension validated with 0 failed checks — gameplay, position
+  (vector vptr, length 32, smash cookie), screen projection, movement, action,
+  entity status, recovery, combat/held item, input (keyboard device, backrefs),
+  camera and match settings, for both roster entities.
+- Passive soak: **25 / 25 samples, 0 failed checks**.
+
+The registers that moved were exercised across captures: position, velocity,
+facing, airborne, air-jump count and input mask all changed between the first
+snapshot (airborne, moving right, RIGHT held) and the soak (grounded, idle,
+facing left) while every check stayed valid. Active Power was idle during both
+captures, so nonnull attack telemetry is not newly certified — the same boundary
+as 25942757.
