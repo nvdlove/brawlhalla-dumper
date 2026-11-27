@@ -5,6 +5,7 @@ mod ce_rebind;
 mod cli;
 mod embedded_schemas;
 mod error;
+mod launcher;
 mod live;
 mod live_design;
 mod live_design_check;
@@ -70,7 +71,16 @@ fn platform_as_live(result: Result<(), error::BhError>) -> Result<(), live::erro
 }
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
-    let cli = cli::Cli::parse();
+    if launcher::is_double_click_launch() {
+        launcher::print_banner();
+        let result = dispatch(cli::Cli::parse_from(launcher::default_args()));
+        launcher::finish(&result);
+        return result;
+    }
+    dispatch(cli::Cli::parse())
+}
+
+fn dispatch(cli: cli::Cli) -> Result<(), Box<dyn std::error::Error>> {
     match cli.command {
         cli::Command::Inventory { input, out } => cmd_inventory(&input, &out),
         cli::Command::AnalyzeAs3 {
