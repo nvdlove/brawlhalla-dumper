@@ -307,7 +307,7 @@ Physical keyboard-transition witnessing is treated separately from passive runti
 ## Current limitations
 
 - Live validation is currently pinned to a known Adobe AIR build.
-- Active Power was idle during the 26796548 live captures, so nonnull attack telemetry is not newly certified.
+- World-space collision is modeled for collision target methods 1/3/5/6/8/9/10/13/14; others (e.g. 2, 12) are rejected as `unsupported_anchor_family`.
 - Runtime semantics may require rediscovery after a game or AIR update.
 - The `offline-training-esp` overlays carry layouts for the legacy and ada232 builds only.
 - The project does not claim compatibility with every historical or future Brawlhalla build.
@@ -362,6 +362,8 @@ Clippy:                   4 pre-existing lints in the dumper crate
 ce-rebind (25942757):     9 / 9 PASS
 ce-rebind (26796548):     9 / 9 PASS
 Passive soak (26796548):  25 / 25 PASS, 0 failed checks
+Attack capture (26796548): active Power validated in 49 / 80 samples,
+                          11 distinct PowerTypes, power_live_nonnull=true
 ```
 
 142 of the schema/integration tests validate generated artifacts under `output/`, which are not published. On a fresh clone the Rust tests and the fixture-backed schema tests (31) pass; the rest need those artifacts produced by a local run first.

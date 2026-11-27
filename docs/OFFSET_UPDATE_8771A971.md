@@ -124,6 +124,16 @@ cargo run --release --bin brawlhalla-dumper -- ce-rebind --out-dir output/ce/cur
 The registers that moved were exercised across captures: position, velocity,
 facing, airborne, air-jump count and input mask all changed between the first
 snapshot (airborne, moving right, RIGHT held) and the soak (grounded, idle,
-facing left) while every check stayed valid. Active Power was idle during both
-captures, so nonnull attack telemetry is not newly certified — the same boundary
-as 25942757.
+facing left) while every check stayed valid.
+
+Attack capture (80 samples at 75 ms while attacking with Scythe): active Power
+validated in 49 samples across 11 distinct PowerTypes with consistent IDs and
+names (1144 ScytheSideHit … 1181 ScytheAirUpHeavyMiss), plus cast index, frame
+timing, hit parameters and cast collision geometry. For target method 1 (35
+samples) world collision validated, and the collision origin read from the moved
+`0x2C`/`0x54` registers sat within ±20 px of the fighter horizontally and
+53–112 px above the feet — consistent with the 120 px body box. Target methods
+2 and 12 (14 samples) are anchor families the pipeline has never modeled and
+are rejected as `unsupported_anchor_family`, a pre-existing coverage boundary
+rather than an offset fault. Regenerating the manifest from this capture yields
+`power_live_nonnull=true`.
