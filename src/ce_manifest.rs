@@ -2118,8 +2118,8 @@ pub fn generate(args: &GenerateCeManifestArgs) -> Result<(), Box<dyn std::error:
         }
     });
 
-    let schema_value: Value = serde_json::from_str(&fs::read_to_string(
-        "schemas/ce_semantic_manifest.schema.json",
+    let schema_value: Value = serde_json::from_str(&crate::embedded_schemas::read(
+        std::path::Path::new("schemas/ce_semantic_manifest.schema.json"),
     )?)?;
     let compiled =
         JSONSchema::compile(&schema_value).map_err(|e| format!("schema compile: {e}"))?;

@@ -307,7 +307,7 @@ mod windows_impl {
     /// the committed schemas. Makes the CLI fail structurally if its output
     /// drifts from the documented contract.
     fn validate_json_schema(data: &Value, schema_path: &Path) -> Result<(), LiveError> {
-        let schema_text = std::fs::read_to_string(schema_path).map_err(LiveError::Io)?;
+        let schema_text = crate::embedded_schemas::read(schema_path).map_err(LiveError::Io)?;
         let schema: Value = serde_json::from_str(&schema_text).map_err(LiveError::Json)?;
         let compiled = jsonschema::JSONSchema::compile(&schema).map_err(|e| LiveError::Schema {
             path: schema_path.display().to_string(),
@@ -981,9 +981,7 @@ mod windows_impl {
     pub fn cmd_repin_runtime(args: RepinArgs) -> Result<(), LiveError> {
         let start = Instant::now();
         let attach = attach_runtime(&args.fingerprint_path)?;
-        let anchors = crate::live::runtime::anchors::AnchorSet::load(Path::new(
-            "output/runtime_structure_anchor_subset.json",
-        ))?;
+        let anchors = crate::live::runtime::anchors::AnchorSet::load_default()?;
         if anchors.is_empty() {
             return Err(LiveError::RuntimeBlocker {
                 code: crate::live::error::EXIT_RUNTIME_ANCHORS_INSUFFICIENT,
@@ -1067,9 +1065,7 @@ mod windows_impl {
     pub fn cmd_inspect_avm_runtime(args: InspectArgs) -> Result<(), LiveError> {
         let start = Instant::now();
         let attach = attach_runtime(&args.fingerprint_path)?;
-        let anchors = crate::live::runtime::anchors::AnchorSet::load(Path::new(
-            "output/runtime_structure_anchor_subset.json",
-        ))?;
+        let anchors = crate::live::runtime::anchors::AnchorSet::load_default()?;
         let bounds = crate::live::runtime::probe::ModuleBounds {
             base: attach.air_base,
             size: attach.air_size,
@@ -1780,9 +1776,7 @@ mod windows_impl {
     pub fn cmd_walk_runtime_classes(args: WalkClassesArgs) -> Result<(), LiveError> {
         let start = Instant::now();
         let attach = attach_runtime(&args.fingerprint_path)?;
-        let anchors = crate::live::runtime::anchors::AnchorSet::load(Path::new(
-            "output/runtime_structure_anchor_subset.json",
-        ))?;
+        let anchors = crate::live::runtime::anchors::AnchorSet::load_default()?;
         let bounds = crate::live::runtime::probe::ModuleBounds {
             base: attach.air_base,
             size: attach.air_size,

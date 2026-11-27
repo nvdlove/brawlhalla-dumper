@@ -102,6 +102,20 @@ Static SWF/ABC analysis does not require the game to be running.
 
 ---
 
+## Download
+
+Grab `brawlhalla-dumper.exe` from [Releases](https://github.com/nvdlove/brawlhalla-dumper/releases). It is a single standalone executable: the JSON schemas and the AIR runtime anchor set are compiled in, so no repository checkout is needed.
+
+Start Brawlhalla in Training Room, then from any folder:
+
+```powershell
+.\brawlhalla-dumper.exe ce-rebind --out-dir out --pool-index 670 --max-scan-mib 1024 --pretty
+```
+
+The validated snapshot, semantic manifest, `OFFSETS.md` and the read-only `table.ct` land in `out\`.
+
+---
+
 ## Quick start
 
 ### Build

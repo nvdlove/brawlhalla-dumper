@@ -3,6 +3,7 @@
 mod ce_manifest;
 mod ce_rebind;
 mod cli;
+mod embedded_schemas;
 mod error;
 mod live;
 mod live_design;

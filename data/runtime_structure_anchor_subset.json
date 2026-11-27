@@ -1,0 +1,3626 @@
+{
+  "schema_version": "1",
+  "source": "output/runtime_anchor_catalog.json",
+  "source_sha256": "acd12fdc3def68f4d9e70fbd4b6c52dd929395f0a4ced976f7b477e4eaf2f3f5",
+  "scopes": [
+    "playeravmcore",
+    "playertoplevel",
+    "codecontext",
+    "scriptplayer",
+    "poolobject",
+    "abcenv",
+    "domain",
+    "domainenv",
+    "traits",
+    "traitsbindings",
+    "classclosure",
+    "vtable",
+    "scriptobject",
+    "namespace",
+    "multiname",
+    "constantpool",
+    "string",
+    "heap_hashtable",
+    "namespace_set",
+    "hashtable_bucket",
+    "avmcore",
+    "scope_chain",
+    "traits_v2",
+    "traits_v3",
+    "vector",
+    "multiname_traits_hashtable",
+    "multiname_traits_quad"
+  ],
+  "anchors": [
+    {
+      "qualified_symbol": "stratum::bot::dumper::tamarin_structs::AVMCORE_SLOT_RVA",
+      "module_path": "stratum::bot::dumper::tamarin_structs",
+      "symbol": "AVMCORE_SLOT_RVA",
+      "value": 18976736,
+      "hex": "0x1218FE0",
+      "category": "slot_rva",
+      "source_line": 59,
+      "comment": "/ SHA256 of Adobe AIR.dll the offsets below were pinned against. / Pinned 2026-05-11 via IDA Pro MCP traversal of the AIRRuntime/PlayerAvmCore/PlayerToplevel chain. / Legacy static slot CE-verified GREEN at runtime. IDA static analysis (2026-05-11) / reveals this is actually `AIRRuntime[+0x10]` = the MMgc GC context (8960-byte arena), / not AvmCore directly. CE may have observed AvmCore here via runtime-only addressing. / Kept for back-compat with existing walker probes; prefer PLAYERAVMCORE_SLOT_RVA.",
+      "status": "pinned_reference",
+      "build_scope": "AIR.dll | 2026-05-11",
+      "validation_requirements": [
+        "RVA within module bounds",
+        "target page readable",
+        "pointer canonicality",
+        "independent cross-check"
+      ],
+      "conflicts": []
+    },
+    {
+      "qualified_symbol": "stratum::bot::dumper::tamarin_structs::avmcore::EMPTY_PUBLIC_SINGLETON_OFFSET",
+      "module_path": "stratum::bot::dumper::tamarin_structs::avmcore",
+      "symbol": "EMPTY_PUBLIC_SINGLETON_OFFSET",
+      "value": 1048,
+      "hex": "0x418",
+      "category": "field_offset",
+      "source_line": 3491,
+      "comment": "/ Singleton \"empty string\" / \"public namespace\" reference. Returned when / `AvmCore_internStringOrEmpty` is called with NULL. Verified at `+0x418` (1048).",
+      "status": "pinned_reference",
+      "build_scope": "",
+      "validation_requirements": [
+        "object span readable",
+        "object relationship validation"
+      ],
+      "conflicts": []
+    },
+    {
+      "qualified_symbol": "stratum::bot::dumper::tamarin_structs::avmcore::ERROR_CLASS_TABLE_OFFSET",
+      "module_path": "stratum::bot::dumper::tamarin_structs::avmcore",
+      "symbol": "ERROR_CLASS_TABLE_OFFSET",
+      "value": 64,
+      "hex": "0x40",
+      "category": "field_offset",
+      "source_line": 3473,
+      "comment": "/ Error/well-known-class lazy-resolve table pointer. Each entry at / `*(avmcore+0x40) + 8*idx + 24` is a cached `ClassClosure*` (zero-init, / resolved on first access via `sub_1800C13C4`). Used heavily for error / instantiation: error codes like 1008, 1010, 2007, 2131 index into this.",
+      "status": "reference_only",
+      "build_scope": "",
+      "validation_requirements": [
+        "object span readable",
+        "object relationship validation"
+      ],
+      "conflicts": []
+    },
+    {
+      "qualified_symbol": "stratum::bot::dumper::tamarin_structs::avmcore::GC_ALLOCATOR_OFFSET",
+      "module_path": "stratum::bot::dumper::tamarin_structs::avmcore",
+      "symbol": "GC_ALLOCATOR_OFFSET",
+      "value": 8,
+      "hex": "0x8",
+      "category": "field_offset",
+      "source_line": 3465,
+      "comment": "/ GC allocator / pool pointer. Used as `*(avmcore+8)` for sub-allocations. / Verified via `PlayerToplevel::create` accessing `a2[+8]` where `a2=AvmCore`.",
+      "status": "pinned_reference",
+      "build_scope": "",
+      "validation_requirements": [
+        "object span readable",
+        "object relationship validation"
+      ],
+      "conflicts": [
+        "stratum::bot::dumper::tamarin_structs::scope_chain::GC_ALLOCATOR_OFFSET"
+      ]
+    },
+    {
+      "qualified_symbol": "stratum::bot::dumper::tamarin_structs::avmcore::REGISTRY_BACKREF_VIA_GC",
+      "module_path": "stratum::bot::dumper::tamarin_structs::avmcore",
+      "symbol": "REGISTRY_BACKREF_VIA_GC",
+      "value": 8,
+      "hex": "0x8",
+      "category": "constant",
+      "source_line": 3476,
+      "comment": "/ Reverse chain: `*(avmcore+8)+8 \u2192 reg_root[+0x10] \u2192 cls[+0x08] \u2192 AvmCore` / (observed in `PlayerAvmCore_getOrCreate_AS3_Toplevel` field traversal).",
+      "status": "reference_only",
+      "build_scope": "",
+      "validation_requirements": [],
+      "conflicts": []
+    },
+    {
+      "qualified_symbol": "stratum::bot::dumper::tamarin_structs::avmcore::REGISTRY_ROOT_OFFSET",
+      "module_path": "stratum::bot::dumper::tamarin_structs::avmcore",
+      "symbol": "REGISTRY_ROOT_OFFSET",
+      "value": 16,
+      "hex": "0x10",
+      "category": "field_offset",
+      "source_line": 3468,
+      "comment": "/ \"Class registry root\" \u2014 used by `sub_1800C13C4` as `*(avmcore+16)`. Holds / the well-known-class registration table at +0x18, then a chain of refinements.",
+      "status": "reference_only",
+      "build_scope": "",
+      "validation_requirements": [
+        "object span readable",
+        "object relationship validation"
+      ],
+      "conflicts": []
+    },
+    {
+      "qualified_symbol": "stratum::bot::dumper::tamarin_structs::avmcore::TOPLEVEL_OFFSET",
+      "module_path": "stratum::bot::dumper::tamarin_structs::avmcore",
+      "symbol": "TOPLEVEL_OFFSET",
+      "value": 0,
+      "hex": "0x0",
+      "category": "field_offset",
+      "source_line": 3461,
+      "comment": "/ In classic Tamarin and this Adobe AIR build, AvmCore does NOT have a single / Toplevel slot \u2014 Toplevels are per-script-domain. Reach the active Toplevel via: /   *(uint64_t*)(air_base + PLAYERTOPLEVEL_SLOT_RVA) / or for a stale-slot fallback, walk ScriptPlayer[+0x9B0] (the per-script cache). / Kept as 0 sentinel so `first_unpinned` still flags it for callers that expect / the field; the actual semantics is \"use the static slot instead\".",
+      "status": "pin_required",
+      "build_scope": "",
+      "validation_requirements": [
+        "object span readable",
+        "object relationship validation"
+      ],
+      "conflicts": []
+    },
+    {
+      "qualified_symbol": "stratum::bot::dumper::tamarin_structs::classclosure::FIRST_ATOM_STATIC_OFFSET",
+      "module_path": "stratum::bot::dumper::tamarin_structs::classclosure",
+      "symbol": "FIRST_ATOM_STATIC_OFFSET",
+      "value": 64,
+      "hex": "0x40",
+      "category": "field_offset",
+      "source_line": 3449,
+      "comment": "/ First atom-static slot. \u2605 CE-verified at AIR + 0xB9908 reads `[rbx+0x40]`.",
+      "status": "pinned_reference",
+      "build_scope": "",
+      "validation_requirements": [
+        "object span readable",
+        "object relationship validation"
+      ],
+      "conflicts": []
+    },
+    {
+      "qualified_symbol": "stratum::bot::dumper::tamarin_structs::classclosure::STRIDE",
+      "module_path": "stratum::bot::dumper::tamarin_structs::classclosure",
+      "symbol": "STRIDE",
+      "value": 104,
+      "hex": "0x68",
+      "category": "constant",
+      "source_line": 3451,
+      "comment": "/ Heap stride between adjacent ClassClosure allocations. \u2605 CE-observed.",
+      "status": "reference_only",
+      "build_scope": "",
+      "validation_requirements": [],
+      "conflicts": [
+        "stratum::bot::dumper::tamarin_structs::methodinfo::STRIDE",
+        "stratum::bot::dumper::tamarin_structs::slot::STRIDE"
+      ]
+    },
+    {
+      "qualified_symbol": "stratum::bot::dumper::tamarin_structs::classclosure::VTABLE_OFFSET",
+      "module_path": "stratum::bot::dumper::tamarin_structs::classclosure",
+      "symbol": "VTABLE_OFFSET",
+      "value": 0,
+      "hex": "0x0",
+      "category": "vtable_rva",
+      "source_line": 3445,
+      "comment": "/ vtable pointer (standard ScriptObject layout).",
+      "status": "pin_required",
+      "build_scope": "",
+      "validation_requirements": [
+        "RVA within module bounds",
+        "first vtable entries point into executable module regions",
+        "historical vtable RVA is supporting evidence only"
+      ],
+      "conflicts": [
+        "stratum::bot::dumper::tamarin_structs::avmglue_class_manifest::VTABLE_OFFSET",
+        "stratum::bot::dumper::tamarin_structs::component_factory::VTABLE_OFFSET",
+        "stratum::bot::dumper::tamarin_structs::constantpool::VTABLE_OFFSET",
+        "stratum::bot::dumper::tamarin_structs::heap_hashtable::VTABLE_OFFSET",
+        "stratum::bot::dumper::tamarin_structs::playeravmcore::VTABLE_OFFSET",
+        "stratum::bot::dumper::tamarin_structs::playertoplevel::VTABLE_OFFSET",
+        "stratum::bot::dumper::tamarin_structs::scope_chain::VTABLE_OFFSET",
+        "stratum::bot::dumper::tamarin_structs::script_object::VTABLE_OFFSET",
+        "stratum::bot::dumper::tamarin_structs::scriptplayer::VTABLE_OFFSET",
+        "stratum::bot::dumper::tamarin_structs::vector_unpinned::VTABLE_OFFSET"
+      ]
+    },
+    {
+      "qualified_symbol": "stratum::bot::dumper::tamarin_structs::classclosure_vtable::CLASSCLOSURE_BCD_RVA",
+      "module_path": "stratum::bot::dumper::tamarin_structs::classclosure_vtable",
+      "symbol": "CLASSCLOSURE_BCD_RVA",
+      "value": 17100160,
+      "hex": "0x104ED80",
+      "category": "module_rva",
+      "source_line": 4006,
+      "comment": "/ BCD address for ClassClosure (the abstract base \u2014 referenced from concrete subclasses' CHDs).",
+      "status": "reference_only",
+      "build_scope": "",
+      "validation_requirements": [],
+      "conflicts": []
+    },
+    {
+      "qualified_symbol": "stratum::bot::dumper::tamarin_structs::classclosure_vtable::PLAYERCLASSCLOSURE_BCD_RVA",
+      "module_path": "stratum::bot::dumper::tamarin_structs::classclosure_vtable",
+      "symbol": "PLAYERCLASSCLOSURE_BCD_RVA",
+      "value": 17118288,
+      "hex": "0x1053450",
+      "category": "module_rva",
+      "source_line": 4008,
+      "comment": "/ BCD address for PlayerClassClosure.",
+      "status": "reference_only",
+      "build_scope": "",
+      "validation_requirements": [],
+      "conflicts": []
+    },
+    {
+      "qualified_symbol": "stratum::bot::dumper::tamarin_structs::classclosure_vtable::SCRIPTOBJECT_BCD_RVA",
+      "module_path": "stratum::bot::dumper::tamarin_structs::classclosure_vtable",
+      "symbol": "SCRIPTOBJECT_BCD_RVA",
+      "value": 17099944,
+      "hex": "0x104ECA8",
+      "category": "module_rva",
+      "source_line": 4010,
+      "comment": "/ BCD address for ScriptObject.",
+      "status": "reference_only",
+      "build_scope": "",
+      "validation_requirements": [],
+      "conflicts": []
+    },
+    {
+      "qualified_symbol": "stratum::bot::dumper::tamarin_structs::classclosure_vtable::TOATOM_VTABLE_SLOT",
+      "module_path": "stratum::bot::dumper::tamarin_structs::classclosure_vtable",
+      "symbol": "TOATOM_VTABLE_SLOT",
+      "value": 2,
+      "hex": "0x2",
+      "category": "vtable_rva",
+      "source_line": 4012,
+      "comment": "/ Vtable slot index of `ScriptObject::toAtom`.",
+      "status": "reference_only",
+      "build_scope": "",
+      "validation_requirements": [
+        "RVA within module bounds",
+        "first vtable entries point into executable module regions",
+        "historical vtable RVA is supporting evidence only"
+      ],
+      "conflicts": []
+    },
+    {
+      "qualified_symbol": "stratum::bot::dumper::tamarin_structs::CODECONTEXT_SLOT_RVA",
+      "module_path": "stratum::bot::dumper::tamarin_structs",
+      "symbol": "CODECONTEXT_SLOT_RVA",
+      "value": 18976800,
+      "hex": "0x1219020",
+      "category": "slot_rva",
+      "source_line": 83,
+      "comment": "/ IDA-verified (2026-05-11) static slot holding the cached CodeContext pointer / (32-byte object that also lives at `PlayerToplevel + 0x120`). `AIRRuntime[+0x50]`.",
+      "status": "pinned_reference",
+      "build_scope": "2026-05-11",
+      "validation_requirements": [
+        "RVA within module bounds",
+        "target page readable",
+        "pointer canonicality",
+        "independent cross-check"
+      ],
+      "conflicts": []
+    },
+    {
+      "qualified_symbol": "stratum::bot::dumper::tamarin_structs::constantpool::COUNT_OFFSET",
+      "module_path": "stratum::bot::dumper::tamarin_structs::constantpool",
+      "symbol": "COUNT_OFFSET",
+      "value": 16,
+      "hex": "0x10",
+      "category": "field_offset",
+      "source_line": 3745,
+      "comment": "/ uint32 entry count.",
+      "status": "reference_only",
+      "build_scope": "",
+      "validation_requirements": [
+        "object span readable",
+        "object relationship validation"
+      ],
+      "conflicts": [
+        "stratum::bot::dumper::tamarin_structs::namespace_set::COUNT_OFFSET"
+      ]
+    },
+    {
+      "qualified_symbol": "stratum::bot::dumper::tamarin_structs::constantpool::ENTRIES_OFFSET",
+      "module_path": "stratum::bot::dumper::tamarin_structs::constantpool",
+      "symbol": "ENTRIES_OFFSET",
+      "value": 24,
+      "hex": "0x18",
+      "category": "field_offset",
+      "source_line": 3747,
+      "comment": "/ Entries array start \u2014 pointers to each decoded constant, 8-byte stride.",
+      "status": "reference_only",
+      "build_scope": "",
+      "validation_requirements": [
+        "object span readable",
+        "object relationship validation"
+      ],
+      "conflicts": []
+    },
+    {
+      "qualified_symbol": "stratum::bot::dumper::tamarin_structs::constantpool::ENTRY_STRIDE",
+      "module_path": "stratum::bot::dumper::tamarin_structs::constantpool",
+      "symbol": "ENTRY_STRIDE",
+      "value": 8,
+      "hex": "0x8",
+      "category": "constant",
+      "source_line": 3748,
+      "comment": "",
+      "status": "reference_only",
+      "build_scope": "",
+      "validation_requirements": [],
+      "conflicts": []
+    },
+    {
+      "qualified_symbol": "stratum::bot::dumper::tamarin_structs::constantpool::SOURCE_BYTES_OFFSET",
+      "module_path": "stratum::bot::dumper::tamarin_structs::constantpool",
+      "symbol": "SOURCE_BYTES_OFFSET",
+      "value": 8,
+      "hex": "0x8",
+      "category": "field_offset",
+      "source_line": 3743,
+      "comment": "/ Source bytes pointer (the raw constants blob).",
+      "status": "reference_only",
+      "build_scope": "",
+      "validation_requirements": [
+        "object span readable",
+        "object relationship validation"
+      ],
+      "conflicts": []
+    },
+    {
+      "qualified_symbol": "stratum::bot::dumper::tamarin_structs::class_sizes::APPLICATION_DOMAIN_OBJECT",
+      "module_path": "stratum::bot::dumper::tamarin_structs::class_sizes",
+      "symbol": "APPLICATION_DOMAIN_OBJECT",
+      "value": 64,
+      "hex": "0x40",
+      "category": "constant",
+      "source_line": 1742,
+      "comment": "",
+      "status": "reference_only",
+      "build_scope": "",
+      "validation_requirements": [],
+      "conflicts": []
+    },
+    {
+      "qualified_symbol": "stratum::bot::dumper::tamarin_structs::class_sizes::SECURITY_DOMAIN_OBJECT",
+      "module_path": "stratum::bot::dumper::tamarin_structs::class_sizes",
+      "symbol": "SECURITY_DOMAIN_OBJECT",
+      "value": 40,
+      "hex": "0x28",
+      "category": "constant",
+      "source_line": 1743,
+      "comment": "",
+      "status": "reference_only",
+      "build_scope": "",
+      "validation_requirements": [],
+      "conflicts": []
+    },
+    {
+      "qualified_symbol": "stratum::bot::dumper::tamarin_structs::class_sizes::WORKER_DOMAIN_OBJECT",
+      "module_path": "stratum::bot::dumper::tamarin_structs::class_sizes",
+      "symbol": "WORKER_DOMAIN_OBJECT",
+      "value": 40,
+      "hex": "0x28",
+      "category": "constant",
+      "source_line": 1744,
+      "comment": "",
+      "status": "reference_only",
+      "build_scope": "",
+      "validation_requirements": [],
+      "conflicts": []
+    },
+    {
+      "qualified_symbol": "stratum::bot::dumper::tamarin_structs::classclosure_vtable::APPLICATIONDOMAINCLASS_CHD_RVA",
+      "module_path": "stratum::bot::dumper::tamarin_structs::classclosure_vtable",
+      "symbol": "APPLICATIONDOMAINCLASS_CHD_RVA",
+      "value": 17335696,
+      "hex": "0x1088590",
+      "category": "module_rva",
+      "source_line": 4004,
+      "comment": "/ CHD address (the class hierarchy descriptor for ApplicationDomainClass).",
+      "status": "reference_only",
+      "build_scope": "",
+      "validation_requirements": [],
+      "conflicts": []
+    },
+    {
+      "qualified_symbol": "stratum::bot::dumper::tamarin_structs::classclosure_vtable::APPLICATIONDOMAINCLASS_VTABLE_RVA",
+      "module_path": "stratum::bot::dumper::tamarin_structs::classclosure_vtable",
+      "symbol": "APPLICATIONDOMAINCLASS_VTABLE_RVA",
+      "value": 15522304,
+      "hex": "0xECDA00",
+      "category": "vtable_rva",
+      "source_line": 4002,
+      "comment": "/ Reference vtable address (use ApplicationDomainClass for ClassClosure-compatible probing).",
+      "status": "reference_only",
+      "build_scope": "",
+      "validation_requirements": [
+        "RVA within module bounds",
+        "first vtable entries point into executable module regions",
+        "historical vtable RVA is supporting evidence only"
+      ],
+      "conflicts": []
+    },
+    {
+      "qualified_symbol": "stratum::bot::dumper::tamarin_structs::domain::CLASS_REGISTRY_OFFSET",
+      "module_path": "stratum::bot::dumper::tamarin_structs::domain",
+      "symbol": "CLASS_REGISTRY_OFFSET",
+      "value": 0,
+      "hex": "0x0",
+      "category": "field_offset",
+      "source_line": 3773,
+      "comment": "/ Offset from Domain to its class registry (typically a Hashtable<Stringp, ClassClosure*>). / PIN_REQUIRED.",
+      "status": "pin_required",
+      "build_scope": "",
+      "validation_requirements": [
+        "/ offset from domain to its class registry (typically a hashtable<stringp, classclosure*>). / pin_required.",
+        "object span readable",
+        "object relationship validation"
+      ],
+      "conflicts": []
+    },
+    {
+      "qualified_symbol": "stratum::bot::dumper::tamarin_structs::domain::HASHTABLE_CAPACITY_OFFSET",
+      "module_path": "stratum::bot::dumper::tamarin_structs::domain",
+      "symbol": "HASHTABLE_CAPACITY_OFFSET",
+      "value": 0,
+      "hex": "0x0",
+      "category": "field_offset",
+      "source_line": 3776,
+      "comment": "/ Tamarin Hashtable layout \u2014 capacity (u32) inside the class-registry Hashtable. / PIN_REQUIRED \u2014 currently tentative at 0x08 from Tamarin source. CE-verify in Task 13.",
+      "status": "pin_required",
+      "build_scope": "",
+      "validation_requirements": [
+        "/ tamarin hashtable layout \u2014 capacity (u32) inside the class-registry hashtable. / pin_required \u2014 currently tentative at 0x08 from tamarin source. ce-verify in task 13.",
+        "object span readable",
+        "object relationship validation"
+      ],
+      "conflicts": []
+    },
+    {
+      "qualified_symbol": "stratum::bot::dumper::tamarin_structs::domain::HASHTABLE_ENTRIES_OFFSET",
+      "module_path": "stratum::bot::dumper::tamarin_structs::domain",
+      "symbol": "HASHTABLE_ENTRIES_OFFSET",
+      "value": 0,
+      "hex": "0x0",
+      "category": "field_offset",
+      "source_line": 3782,
+      "comment": "/ Tamarin Hashtable layout \u2014 entries pointer (u64) inside the class-registry Hashtable. / PIN_REQUIRED \u2014 tentative at 0x18. CE-verify.",
+      "status": "pin_required",
+      "build_scope": "",
+      "validation_requirements": [
+        "/ tamarin hashtable layout \u2014 entries pointer (u64) inside the class-registry hashtable. / pin_required \u2014 tentative at 0x18. ce-verify.",
+        "object span readable",
+        "object relationship validation"
+      ],
+      "conflicts": []
+    },
+    {
+      "qualified_symbol": "stratum::bot::dumper::tamarin_structs::domain::HASHTABLE_SIZE_OFFSET",
+      "module_path": "stratum::bot::dumper::tamarin_structs::domain",
+      "symbol": "HASHTABLE_SIZE_OFFSET",
+      "value": 0,
+      "hex": "0x0",
+      "category": "field_offset",
+      "source_line": 3779,
+      "comment": "/ Tamarin Hashtable layout \u2014 size (u32) inside the class-registry Hashtable. / PIN_REQUIRED \u2014 tentative at 0x10. CE-verify.",
+      "status": "pin_required",
+      "build_scope": "",
+      "validation_requirements": [
+        "/ tamarin hashtable layout \u2014 size (u32) inside the class-registry hashtable. / pin_required \u2014 tentative at 0x10. ce-verify.",
+        "object span readable",
+        "object relationship validation"
+      ],
+      "conflicts": []
+    },
+    {
+      "qualified_symbol": "stratum::bot::dumper::tamarin_structs::domainenv::CHAIN_TO_AVMCORE_OFFSET",
+      "module_path": "stratum::bot::dumper::tamarin_structs::domainenv",
+      "symbol": "CHAIN_TO_AVMCORE_OFFSET",
+      "value": 144,
+      "hex": "0x90",
+      "category": "field_offset",
+      "source_line": 3597,
+      "comment": "/ Pointer at +0x90 (144) \u2014 chains via [+0x20][+0x8] to reach PlayerAvmCore.",
+      "status": "reference_only",
+      "build_scope": "",
+      "validation_requirements": [
+        "object span readable",
+        "object relationship validation"
+      ],
+      "conflicts": []
+    },
+    {
+      "qualified_symbol": "stratum::bot::dumper::tamarin_structs::domainenv::ERROR_CACHE_OFFSET",
+      "module_path": "stratum::bot::dumper::tamarin_structs::domainenv",
+      "symbol": "ERROR_CACHE_OFFSET",
+      "value": 224,
+      "hex": "0xE0",
+      "category": "field_offset",
+      "source_line": 3605,
+      "comment": "/ Error/cache Hashtable pointer at +0xE0 (224).",
+      "status": "reference_only",
+      "build_scope": "",
+      "validation_requirements": [
+        "object span readable",
+        "object relationship validation"
+      ],
+      "conflicts": []
+    },
+    {
+      "qualified_symbol": "stratum::bot::dumper::tamarin_structs::domainenv::FLAG_5A_OFFSET",
+      "module_path": "stratum::bot::dumper::tamarin_structs::domainenv",
+      "symbol": "FLAG_5A_OFFSET",
+      "value": 90,
+      "hex": "0x5A",
+      "category": "field_offset",
+      "source_line": 3593,
+      "comment": "/ Byte flag at +0x5A (90) \u2014 toggled during access check.",
+      "status": "reference_only",
+      "build_scope": "",
+      "validation_requirements": [
+        "/ byte flag at +0x5a (90) \u2014 toggled during access check.",
+        "object span readable",
+        "object relationship validation"
+      ],
+      "conflicts": []
+    },
+    {
+      "qualified_symbol": "stratum::bot::dumper::tamarin_structs::domainenv::FLAG_5B_OFFSET",
+      "module_path": "stratum::bot::dumper::tamarin_structs::domainenv",
+      "symbol": "FLAG_5B_OFFSET",
+      "value": 91,
+      "hex": "0x5B",
+      "category": "field_offset",
+      "source_line": 3595,
+      "comment": "/ Byte flag at +0x5B (91).",
+      "status": "reference_only",
+      "build_scope": "",
+      "validation_requirements": [
+        "object span readable",
+        "object relationship validation"
+      ],
+      "conflicts": []
+    },
+    {
+      "qualified_symbol": "stratum::bot::dumper::tamarin_structs::domainenv::LEVEL_OFFSET",
+      "module_path": "stratum::bot::dumper::tamarin_structs::domainenv",
+      "symbol": "LEVEL_OFFSET",
+      "value": 96,
+      "hex": "0x60",
+      "category": "field_offset",
+      "source_line": 3591,
+      "comment": "/ \"level\" int. If \u2265 7, force-select primary Domain.",
+      "status": "reference_only",
+      "build_scope": "",
+      "validation_requirements": [
+        "object span readable",
+        "object relationship validation"
+      ],
+      "conflicts": []
+    },
+    {
+      "qualified_symbol": "stratum::bot::dumper::tamarin_structs::domainenv::POLICY_REF_OFFSET",
+      "module_path": "stratum::bot::dumper::tamarin_structs::domainenv",
+      "symbol": "POLICY_REF_OFFSET",
+      "value": 264,
+      "hex": "0x108",
+      "category": "field_offset",
+      "source_line": 3607,
+      "comment": "/ Generic ptr at +0x108 (264) \u2014 used as element of allow-policy array.",
+      "status": "reference_only",
+      "build_scope": "",
+      "validation_requirements": [
+        "object span readable",
+        "object relationship validation"
+      ],
+      "conflicts": []
+    },
+    {
+      "qualified_symbol": "stratum::bot::dumper::tamarin_structs::domainenv::PRIMARY_DOMAIN_OFFSET",
+      "module_path": "stratum::bot::dumper::tamarin_structs::domainenv",
+      "symbol": "PRIMARY_DOMAIN_OFFSET",
+      "value": 208,
+      "hex": "0xD0",
+      "category": "field_offset",
+      "source_line": 3601,
+      "comment": "/ Primary Domain pointer (mode=2 in `get_domain_by_mode`).",
+      "status": "reference_only",
+      "build_scope": "",
+      "validation_requirements": [
+        "object span readable",
+        "object relationship validation"
+      ],
+      "conflicts": []
+    },
+    {
+      "qualified_symbol": "stratum::bot::dumper::tamarin_structs::domainenv::SECONDARY_DOMAIN_OFFSET",
+      "module_path": "stratum::bot::dumper::tamarin_structs::domainenv",
+      "symbol": "SECONDARY_DOMAIN_OFFSET",
+      "value": 216,
+      "hex": "0xD8",
+      "category": "field_offset",
+      "source_line": 3603,
+      "comment": "/ Secondary Domain pointer (mode=1 in `get_domain_by_mode`).",
+      "status": "reference_only",
+      "build_scope": "",
+      "validation_requirements": [
+        "object span readable",
+        "object relationship validation"
+      ],
+      "conflicts": []
+    },
+    {
+      "qualified_symbol": "stratum::bot::dumper::tamarin_structs::domainenv::TYPE_TAG_OFFSET",
+      "module_path": "stratum::bot::dumper::tamarin_structs::domainenv",
+      "symbol": "TYPE_TAG_OFFSET",
+      "value": 192,
+      "hex": "0xC0",
+      "category": "field_offset",
+      "source_line": 3599,
+      "comment": "/ int type-tag at +0xC0 (192) \u2014 switch values 0-5 in access checks.",
+      "status": "reference_only",
+      "build_scope": "",
+      "validation_requirements": [
+        "/ int type-tag at +0xc0 (192) \u2014 switch values 0-5 in access checks.",
+        "object span readable",
+        "object relationship validation"
+      ],
+      "conflicts": []
+    },
+    {
+      "qualified_symbol": "stratum::bot::dumper::tamarin_structs::securitydomain::ERROR_REPORTER_OFFSET",
+      "module_path": "stratum::bot::dumper::tamarin_structs::securitydomain",
+      "symbol": "ERROR_REPORTER_OFFSET",
+      "value": 120,
+      "hex": "0x78",
+      "category": "field_offset",
+      "source_line": 3632,
+      "comment": "/ Error-reporter sub-object pointer at +0x78 (120).",
+      "status": "reference_only",
+      "build_scope": "",
+      "validation_requirements": [
+        "object span readable",
+        "object relationship validation"
+      ],
+      "conflicts": []
+    },
+    {
+      "qualified_symbol": "stratum::bot::dumper::tamarin_structs::securitydomain::FLAG_58_OFFSET",
+      "module_path": "stratum::bot::dumper::tamarin_structs::securitydomain",
+      "symbol": "FLAG_58_OFFSET",
+      "value": 88,
+      "hex": "0x58",
+      "category": "field_offset",
+      "source_line": 3622,
+      "comment": "/ Byte flag at +0x58 (88).",
+      "status": "reference_only",
+      "build_scope": "",
+      "validation_requirements": [
+        "object span readable",
+        "object relationship validation"
+      ],
+      "conflicts": []
+    },
+    {
+      "qualified_symbol": "stratum::bot::dumper::tamarin_structs::securitydomain::FLAG_60_OFFSET",
+      "module_path": "stratum::bot::dumper::tamarin_structs::securitydomain",
+      "symbol": "FLAG_60_OFFSET",
+      "value": 96,
+      "hex": "0x60",
+      "category": "field_offset",
+      "source_line": 3624,
+      "comment": "/ Byte flag at +0x60 (96) \u2014 generic.",
+      "status": "reference_only",
+      "build_scope": "",
+      "validation_requirements": [
+        "object span readable",
+        "object relationship validation"
+      ],
+      "conflicts": []
+    },
+    {
+      "qualified_symbol": "stratum::bot::dumper::tamarin_structs::securitydomain::ORIGIN_URL_OFFSET",
+      "module_path": "stratum::bot::dumper::tamarin_structs::securitydomain",
+      "symbol": "ORIGIN_URL_OFFSET",
+      "value": 16,
+      "hex": "0x10",
+      "category": "field_offset",
+      "source_line": 3620,
+      "comment": "/ Origin URL string at +0x10 (16).",
+      "status": "reference_only",
+      "build_scope": "",
+      "validation_requirements": [
+        "object span readable",
+        "object relationship validation"
+      ],
+      "conflicts": []
+    },
+    {
+      "qualified_symbol": "stratum::bot::dumper::tamarin_structs::securitydomain::STATE_OFFSET",
+      "module_path": "stratum::bot::dumper::tamarin_structs::securitydomain",
+      "symbol": "STATE_OFFSET",
+      "value": 8,
+      "hex": "0x8",
+      "category": "field_offset",
+      "source_line": 3618,
+      "comment": "/ State int at +0x08 (8).",
+      "status": "reference_only",
+      "build_scope": "",
+      "validation_requirements": [
+        "object span readable",
+        "object relationship validation"
+      ],
+      "conflicts": []
+    },
+    {
+      "qualified_symbol": "stratum::bot::dumper::tamarin_structs::securitydomain::TRUSTED_FLAG_OFFSET",
+      "module_path": "stratum::bot::dumper::tamarin_structs::securitydomain",
+      "symbol": "TRUSTED_FLAG_OFFSET",
+      "value": 97,
+      "hex": "0x61",
+      "category": "field_offset",
+      "source_line": 3627,
+      "comment": "/ Byte flag at +0x61 (97) \u2014 \"trusted\" / \"system\" indicator (when set, / access checks short-circuit to allow).",
+      "status": "reference_only",
+      "build_scope": "",
+      "validation_requirements": [
+        "/ byte flag at +0x61 (97) \u2014 \"trusted\" / \"system\" indicator (when set, / access checks short-circuit to allow).",
+        "object span readable",
+        "object relationship validation"
+      ],
+      "conflicts": []
+    },
+    {
+      "qualified_symbol": "stratum::bot::dumper::tamarin_structs::securitydomain::URL_PARSER_OFFSET",
+      "module_path": "stratum::bot::dumper::tamarin_structs::securitydomain",
+      "symbol": "URL_PARSER_OFFSET",
+      "value": 104,
+      "hex": "0x68",
+      "category": "field_offset",
+      "source_line": 3630,
+      "comment": "/ URL-parser sub-object pointer at +0x68 (104), with vtable methods at / vtable+48 and vtable+56 (callable from access-check code).",
+      "status": "reference_only",
+      "build_scope": "",
+      "validation_requirements": [
+        "/ url-parser sub-object pointer at +0x68 (104), with vtable methods at / vtable+48 and vtable+56 (callable from access-check code).",
+        "object span readable",
+        "object relationship validation"
+      ],
+      "conflicts": []
+    },
+    {
+      "qualified_symbol": "stratum::bot::dumper::tamarin_structs::toplevel::DOMAIN_OFFSET",
+      "module_path": "stratum::bot::dumper::tamarin_structs::toplevel",
+      "symbol": "DOMAIN_OFFSET",
+      "value": 0,
+      "hex": "0x0",
+      "category": "field_offset",
+      "source_line": 3767,
+      "comment": "/ Offset from Toplevel to its Domain pointer. / PIN_REQUIRED. Note: in this AIR build the per-Toplevel \"Domain\" is reached / indirectly via the Toplevel\u2192ScriptPlayer\u2192SwfPlayer\u2192DomainEnv\u2192Domain chain / rather than a direct field. The CodeContext (`PlayerToplevel + 0x120`) may / also carry a domain ref but layout is not yet confirmed.",
+      "status": "pin_required",
+      "build_scope": "",
+      "validation_requirements": [
+        "/ offset from toplevel to its domain pointer. / pin_required. note: in this air build the per-toplevel \"domain\" is reached / indirectly via the toplevel\u2192scriptplayer\u2192swfplayer\u2192domainenv\u2192domain chain / rather than a direct field. the codecontext (`playertoplevel + 0x120`) may / also carry a domain ref but layout is not yet confirmed.",
+        "object span readable",
+        "object relationship validation"
+      ],
+      "conflicts": []
+    },
+    {
+      "qualified_symbol": "stratum::bot::dumper::tamarin_structs::hashtable_bucket::FLAGS_OFFSET",
+      "module_path": "stratum::bot::dumper::tamarin_structs::hashtable_bucket",
+      "symbol": "FLAGS_OFFSET",
+      "value": 24,
+      "hex": "0x18",
+      "category": "field_offset",
+      "source_line": 3931,
+      "comment": "/ Flags / collision-chain indicator (byte at +0x18; low bit = \"chain continues\").",
+      "status": "reference_only",
+      "build_scope": "",
+      "validation_requirements": [
+        "object span readable",
+        "object relationship validation"
+      ],
+      "conflicts": [
+        "stratum::bot::dumper::tamarin_structs::nav_node::FLAGS_OFFSET",
+        "stratum::bot::dumper::tamarin_structs::string::FLAGS_OFFSET",
+        "stratum::bot::dumper::tamarin_structs::traits_v2::FLAGS_OFFSET"
+      ]
+    },
+    {
+      "qualified_symbol": "stratum::bot::dumper::tamarin_structs::hashtable_bucket::PRIMARY_KEY_OFFSET",
+      "module_path": "stratum::bot::dumper::tamarin_structs::hashtable_bucket",
+      "symbol": "PRIMARY_KEY_OFFSET",
+      "value": 0,
+      "hex": "0x0",
+      "category": "field_offset",
+      "source_line": 3925,
+      "comment": "/ Primary key \u2014 for Traits Hashtables: Multiname.name (Stringp).",
+      "status": "pin_required",
+      "build_scope": "",
+      "validation_requirements": [
+        "object span readable",
+        "object relationship validation"
+      ],
+      "conflicts": []
+    },
+    {
+      "qualified_symbol": "stratum::bot::dumper::tamarin_structs::hashtable_bucket::SECONDARY_KEY_OFFSET",
+      "module_path": "stratum::bot::dumper::tamarin_structs::hashtable_bucket",
+      "symbol": "SECONDARY_KEY_OFFSET",
+      "value": 8,
+      "hex": "0x8",
+      "category": "field_offset",
+      "source_line": 3927,
+      "comment": "/ Secondary key \u2014 for qname-mode: Namespace*. For simple mode: zero/unused.",
+      "status": "reference_only",
+      "build_scope": "",
+      "validation_requirements": [
+        "object span readable",
+        "object relationship validation"
+      ],
+      "conflicts": []
+    },
+    {
+      "qualified_symbol": "stratum::bot::dumper::tamarin_structs::hashtable_bucket::VALUE_OFFSET",
+      "module_path": "stratum::bot::dumper::tamarin_structs::hashtable_bucket",
+      "symbol": "VALUE_OFFSET",
+      "value": 16,
+      "hex": "0x10",
+      "category": "field_offset",
+      "source_line": 3929,
+      "comment": "/ Stored value \u2014 slot index (atom), Traits ptr, ClassClosure ptr, etc.",
+      "status": "reference_only",
+      "build_scope": "",
+      "validation_requirements": [
+        "object span readable",
+        "object relationship validation"
+      ],
+      "conflicts": [
+        "stratum::bot::dumper::tamarin_structs::hashtable_entry::VALUE_OFFSET"
+      ]
+    },
+    {
+      "qualified_symbol": "stratum::bot::dumper::tamarin_structs::heap_hashtable::CAPACITY_OFFSET",
+      "module_path": "stratum::bot::dumper::tamarin_structs::heap_hashtable",
+      "symbol": "CAPACITY_OFFSET",
+      "value": 20,
+      "hex": "0x14",
+      "category": "field_offset",
+      "source_line": 3955,
+      "comment": "/ Current capacity (uint32, power of 2 after first grow).",
+      "status": "reference_only",
+      "build_scope": "",
+      "validation_requirements": [
+        "object span readable",
+        "object relationship validation"
+      ],
+      "conflicts": [
+        "stratum::bot::dumper::tamarin_structs::hashtable::CAPACITY_OFFSET"
+      ]
+    },
+    {
+      "qualified_symbol": "stratum::bot::dumper::tamarin_structs::heap_hashtable::ENTRIES_BUFFER_OFFSET",
+      "module_path": "stratum::bot::dumper::tamarin_structs::heap_hashtable",
+      "symbol": "ENTRIES_BUFFER_OFFSET",
+      "value": 8,
+      "hex": "0x8",
+      "category": "field_offset",
+      "source_line": 3951,
+      "comment": "/ Entries buffer pointer (lazily initialized via `HeapHashtable_initEntries_with_capacity` / with default capacity 2). Buckets are at `*entries + 0x10`.",
+      "status": "reference_only",
+      "build_scope": "",
+      "validation_requirements": [
+        "object span readable",
+        "object relationship validation"
+      ],
+      "conflicts": [
+        "stratum::bot::dumper::tamarin_structs::hashtable::ENTRIES_BUFFER_OFFSET"
+      ]
+    },
+    {
+      "qualified_symbol": "stratum::bot::dumper::tamarin_structs::heap_hashtable::SIZE_OFFSET",
+      "module_path": "stratum::bot::dumper::tamarin_structs::heap_hashtable",
+      "symbol": "SIZE_OFFSET",
+      "value": 16,
+      "hex": "0x10",
+      "category": "field_offset",
+      "source_line": 3953,
+      "comment": "/ Current size (uint32).",
+      "status": "reference_only",
+      "build_scope": "",
+      "validation_requirements": [
+        "object span readable",
+        "object relationship validation"
+      ],
+      "conflicts": [
+        "stratum::bot::dumper::tamarin_structs::hashtable::SIZE_OFFSET"
+      ]
+    },
+    {
+      "qualified_symbol": "stratum::bot::dumper::tamarin_structs::heap_hashtable::TOTAL_SIZE",
+      "module_path": "stratum::bot::dumper::tamarin_structs::heap_hashtable",
+      "symbol": "TOTAL_SIZE",
+      "value": 24,
+      "hex": "0x18",
+      "category": "size",
+      "source_line": 3956,
+      "comment": "",
+      "status": "reference_only",
+      "build_scope": "",
+      "validation_requirements": [],
+      "conflicts": [
+        "stratum::bot::dumper::tamarin_structs::ai_controller::TOTAL_SIZE",
+        "stratum::bot::dumper::tamarin_structs::anim_callback::TOTAL_SIZE",
+        "stratum::bot::dumper::tamarin_structs::anim_controller::TOTAL_SIZE",
+        "stratum::bot::dumper::tamarin_structs::anim_root::TOTAL_SIZE",
+        "stratum::bot::dumper::tamarin_structs::avmglue_class_manifest::TOTAL_SIZE",
+        "stratum::bot::dumper::tamarin_structs::bone_color::TOTAL_SIZE",
+        "stratum::bot::dumper::tamarin_structs::collision_rect::TOTAL_SIZE",
+        "stratum::bot::dumper::tamarin_structs::collision_system::TOTAL_SIZE",
+        "stratum::bot::dumper::tamarin_structs::color_swap::TOTAL_SIZE",
+        "stratum::bot::dumper::tamarin_structs::color_xform::TOTAL_SIZE",
+        "stratum::bot::dumper::tamarin_structs::companion::TOTAL_SIZE",
+        "stratum::bot::dumper::tamarin_structs::component_factory::TOTAL_SIZE",
+        "stratum::bot::dumper::tamarin_structs::costumetype::TOTAL_SIZE",
+        "stratum::bot::dumper::tamarin_structs::display_object_3d::TOTAL_SIZE",
+        "stratum::bot::dumper::tamarin_structs::do3d_wrapper::TOTAL_SIZE",
+        "stratum::bot::dumper::tamarin_structs::float3::TOTAL_SIZE",
+        "stratum::bot::dumper::tamarin_structs::force::TOTAL_SIZE",
+        "stratum::bot::dumper::tamarin_structs::frame::TOTAL_SIZE",
+        "stratum::bot::dumper::tamarin_structs::gamemode::TOTAL_SIZE",
+        "stratum::bot::dumper::tamarin_structs::gamesession::TOTAL_SIZE",
+        "stratum::bot::dumper::tamarin_structs::gamestats::TOTAL_SIZE",
+        "stratum::bot::dumper::tamarin_structs::hero::TOTAL_SIZE",
+        "stratum::bot::dumper::tamarin_structs::herotype::TOTAL_SIZE",
+        "stratum::bot::dumper::tamarin_structs::hitevent::TOTAL_SIZE",
+        "stratum::bot::dumper::tamarin_structs::input_device_gamepad::TOTAL_SIZE",
+        "stratum::bot::dumper::tamarin_structs::input_device_keyboard::TOTAL_SIZE",
+        "stratum::bot::dumper::tamarin_structs::inputcontroller::TOTAL_SIZE",
+        "stratum::bot::dumper::tamarin_structs::item_def::TOTAL_SIZE",
+        "stratum::bot::dumper::tamarin_structs::item_entity::TOTAL_SIZE",
+        "stratum::bot::dumper::tamarin_structs::item_manager::TOTAL_SIZE",
+        "stratum::bot::dumper::tamarin_structs::itemtype::TOTAL_SIZE",
+        "stratum::bot::dumper::tamarin_structs::moving_platform::TOTAL_SIZE",
+        "stratum::bot::dumper::tamarin_structs::namespace_v2::TOTAL_SIZE",
+        "stratum::bot::dumper::tamarin_structs::nav_node::TOTAL_SIZE",
+        "stratum::bot::dumper::tamarin_structs::power::TOTAL_SIZE",
+        "stratum::bot::dumper::tamarin_structs::powertype::TOTAL_SIZE",
+        "stratum::bot::dumper::tamarin_structs::render_3d_handle::TOTAL_SIZE",
+        "stratum::bot::dumper::tamarin_structs::shadow_renderer::TOTAL_SIZE",
+        "stratum::bot::dumper::tamarin_structs::spawnbot::TOTAL_SIZE",
+        "stratum::bot::dumper::tamarin_structs::sprite3d::TOTAL_SIZE",
+        "stratum::bot::dumper::tamarin_structs::sprite_asset::TOTAL_SIZE",
+        "stratum::bot::dumper::tamarin_structs::texture_cache_3d::TOTAL_SIZE",
+        "stratum::bot::dumper::tamarin_structs::weapon::TOTAL_SIZE",
+        "stratum::bot::dumper::tamarin_structs::weaponskintype::TOTAL_SIZE"
+      ]
+    },
+    {
+      "qualified_symbol": "stratum::bot::dumper::tamarin_structs::methodinfo::NAME_MULTINAME_OFFSET",
+      "module_path": "stratum::bot::dumper::tamarin_structs::methodinfo",
+      "symbol": "NAME_MULTINAME_OFFSET",
+      "value": 0,
+      "hex": "0x0",
+      "category": "field_offset",
+      "source_line": 3817,
+      "comment": "",
+      "status": "pin_required",
+      "build_scope": "",
+      "validation_requirements": [
+        "object span readable",
+        "object relationship validation"
+      ],
+      "conflicts": [
+        "stratum::bot::dumper::tamarin_structs::slot::NAME_MULTINAME_OFFSET",
+        "stratum::bot::dumper::tamarin_structs::traits::NAME_MULTINAME_OFFSET"
+      ]
+    },
+    {
+      "qualified_symbol": "stratum::bot::dumper::tamarin_structs::multiname::NAME_STRING_OFFSET",
+      "module_path": "stratum::bot::dumper::tamarin_structs::multiname",
+      "symbol": "NAME_STRING_OFFSET",
+      "value": 8,
+      "hex": "0x8",
+      "category": "field_offset",
+      "source_line": 3640,
+      "comment": "/ Name (Stringp) pointer at +0x08 (8). May be null for any-name multinames.",
+      "status": "reference_only",
+      "build_scope": "",
+      "validation_requirements": [
+        "object span readable",
+        "object relationship validation"
+      ],
+      "conflicts": [
+        "stratum::bot::dumper::tamarin_structs::force::NAME_STRING_OFFSET",
+        "stratum::bot::dumper::tamarin_structs::moving_platform::NAME_STRING_OFFSET",
+        "stratum::bot::dumper::tamarin_structs::multiname_v2::NAME_STRING_OFFSET",
+        "stratum::bot::dumper::tamarin_structs::powertype::NAME_STRING_OFFSET"
+      ]
+    },
+    {
+      "qualified_symbol": "stratum::bot::dumper::tamarin_structs::multiname_v2::COMPOUND_NS_ARRAY_BASE",
+      "module_path": "stratum::bot::dumper::tamarin_structs::multiname_v2",
+      "symbol": "COMPOUND_NS_ARRAY_BASE",
+      "value": 16,
+      "hex": "0x10",
+      "category": "constant",
+      "source_line": 3868,
+      "comment": "/ When in NamespaceSet mode: `NamespaceSet[+0x10 + 8*idx]` accesses individual / Namespace pointers (stride 0x08, starts at +0x10, no count prefix in this view). / Different access pattern than `namespace_set` module (which has count at +0x30).",
+      "status": "reference_only",
+      "build_scope": "",
+      "validation_requirements": [],
+      "conflicts": []
+    },
+    {
+      "qualified_symbol": "stratum::bot::dumper::tamarin_structs::multiname_v2::COMPOUND_NS_STRIDE",
+      "module_path": "stratum::bot::dumper::tamarin_structs::multiname_v2",
+      "symbol": "COMPOUND_NS_STRIDE",
+      "value": 8,
+      "hex": "0x8",
+      "category": "constant",
+      "source_line": 3869,
+      "comment": "",
+      "status": "reference_only",
+      "build_scope": "",
+      "validation_requirements": [],
+      "conflicts": []
+    },
+    {
+      "qualified_symbol": "stratum::bot::dumper::tamarin_structs::multiname_v2::FLAG_BYTE_OFFSET",
+      "module_path": "stratum::bot::dumper::tamarin_structs::multiname_v2",
+      "symbol": "FLAG_BYTE_OFFSET",
+      "value": 16,
+      "hex": "0x10",
+      "category": "field_offset",
+      "source_line": 3864,
+      "comment": "/ Flag byte \u2014 bit `0x10` selects compound (NamespaceSet) vs simple (Namespace).",
+      "status": "reference_only",
+      "build_scope": "",
+      "validation_requirements": [
+        "object span readable",
+        "object relationship validation"
+      ],
+      "conflicts": []
+    },
+    {
+      "qualified_symbol": "stratum::bot::dumper::tamarin_structs::multiname_v2::NAME_STRING_OFFSET",
+      "module_path": "stratum::bot::dumper::tamarin_structs::multiname_v2",
+      "symbol": "NAME_STRING_OFFSET",
+      "value": 0,
+      "hex": "0x0",
+      "category": "field_offset",
+      "source_line": 3860,
+      "comment": "/ Name (Stringp) pointer.",
+      "status": "pin_required",
+      "build_scope": "",
+      "validation_requirements": [
+        "object span readable",
+        "object relationship validation"
+      ],
+      "conflicts": [
+        "stratum::bot::dumper::tamarin_structs::force::NAME_STRING_OFFSET",
+        "stratum::bot::dumper::tamarin_structs::moving_platform::NAME_STRING_OFFSET",
+        "stratum::bot::dumper::tamarin_structs::multiname::NAME_STRING_OFFSET",
+        "stratum::bot::dumper::tamarin_structs::powertype::NAME_STRING_OFFSET"
+      ]
+    },
+    {
+      "qualified_symbol": "stratum::bot::dumper::tamarin_structs::slot::NAME_MULTINAME_OFFSET",
+      "module_path": "stratum::bot::dumper::tamarin_structs::slot",
+      "symbol": "NAME_MULTINAME_OFFSET",
+      "value": 0,
+      "hex": "0x0",
+      "category": "field_offset",
+      "source_line": 3808,
+      "comment": "",
+      "status": "pin_required",
+      "build_scope": "",
+      "validation_requirements": [
+        "object span readable",
+        "object relationship validation"
+      ],
+      "conflicts": [
+        "stratum::bot::dumper::tamarin_structs::methodinfo::NAME_MULTINAME_OFFSET",
+        "stratum::bot::dumper::tamarin_structs::traits::NAME_MULTINAME_OFFSET"
+      ]
+    },
+    {
+      "qualified_symbol": "stratum::bot::dumper::tamarin_structs::slot::TYPE_MULTINAME_OFFSET",
+      "module_path": "stratum::bot::dumper::tamarin_structs::slot",
+      "symbol": "TYPE_MULTINAME_OFFSET",
+      "value": 0,
+      "hex": "0x0",
+      "category": "field_offset",
+      "source_line": 3809,
+      "comment": "",
+      "status": "pin_required",
+      "build_scope": "",
+      "validation_requirements": [
+        "object span readable",
+        "object relationship validation"
+      ],
+      "conflicts": []
+    },
+    {
+      "qualified_symbol": "stratum::bot::dumper::tamarin_structs::avmcore::INTERN_NAMESPACES_TABLE_OFFSET",
+      "module_path": "stratum::bot::dumper::tamarin_structs::avmcore",
+      "symbol": "INTERN_NAMESPACES_TABLE_OFFSET",
+      "value": 424,
+      "hex": "0x1A8",
+      "category": "field_offset",
+      "source_line": 3488,
+      "comment": "/ Interned namespaces hash bucket array. Verified at `+0x1A8` (424).",
+      "status": "pinned_reference",
+      "build_scope": "",
+      "validation_requirements": [
+        "object span readable",
+        "object relationship validation"
+      ],
+      "conflicts": []
+    },
+    {
+      "qualified_symbol": "stratum::bot::dumper::tamarin_structs::avmcore::INTERN_NAMESPACE_COUNT_OFFSET",
+      "module_path": "stratum::bot::dumper::tamarin_structs::avmcore",
+      "symbol": "INTERN_NAMESPACE_COUNT_OFFSET",
+      "value": 136,
+      "hex": "0x88",
+      "category": "field_offset",
+      "source_line": 3483,
+      "comment": "/ Interned namespace count (uint32). Incremented by `AvmCore_internNamespace`.",
+      "status": "reference_only",
+      "build_scope": "",
+      "validation_requirements": [
+        "object span readable",
+        "object relationship validation"
+      ],
+      "conflicts": []
+    },
+    {
+      "qualified_symbol": "stratum::bot::dumper::tamarin_structs::multiname::NAMESPACE_SET_OFFSET",
+      "module_path": "stratum::bot::dumper::tamarin_structs::multiname",
+      "symbol": "NAMESPACE_SET_OFFSET",
+      "value": 16,
+      "hex": "0x10",
+      "category": "field_offset",
+      "source_line": 3643,
+      "comment": "/ NamespaceSet pointer at +0x10 (16) \u2014 set of candidate namespaces searched / for this name during resolveTraits.",
+      "status": "candidate",
+      "build_scope": "",
+      "validation_requirements": [
+        "object span readable",
+        "object relationship validation"
+      ],
+      "conflicts": []
+    },
+    {
+      "qualified_symbol": "stratum::bot::dumper::tamarin_structs::multiname_v2::NAMESPACE_OR_SET_OFFSET",
+      "module_path": "stratum::bot::dumper::tamarin_structs::multiname_v2",
+      "symbol": "NAMESPACE_OR_SET_OFFSET",
+      "value": 8,
+      "hex": "0x8",
+      "category": "field_offset",
+      "source_line": 3862,
+      "comment": "/ `Namespace*` (when flag bit 0x10 clear) or `NamespaceSet*` (when set).",
+      "status": "reference_only",
+      "build_scope": "",
+      "validation_requirements": [
+        "object span readable",
+        "object relationship validation"
+      ],
+      "conflicts": []
+    },
+    {
+      "qualified_symbol": "stratum::bot::dumper::tamarin_structs::namespace::CACHE_SLOT_OFFSET",
+      "module_path": "stratum::bot::dumper::tamarin_structs::namespace",
+      "symbol": "CACHE_SLOT_OFFSET",
+      "value": 32,
+      "hex": "0x20",
+      "category": "slot_rva",
+      "source_line": 3666,
+      "comment": "/ Cache slot at +0x20 (32) \u2014 most-recent lookup cached here for fast re-find.",
+      "status": "reference_only",
+      "build_scope": "",
+      "validation_requirements": [
+        "RVA within module bounds",
+        "target page readable",
+        "pointer canonicality",
+        "independent cross-check"
+      ],
+      "conflicts": [
+        "stratum::bot::dumper::tamarin_structs::namespace_v2::CACHE_SLOT_OFFSET"
+      ]
+    },
+    {
+      "qualified_symbol": "stratum::bot::dumper::tamarin_structs::namespace::URI_OFFSET",
+      "module_path": "stratum::bot::dumper::tamarin_structs::namespace",
+      "symbol": "URI_OFFSET",
+      "value": 0,
+      "hex": "0x0",
+      "category": "field_offset",
+      "source_line": 3661,
+      "comment": "/ Offset from Namespacep to its uri-string pointer. / PIN_REQUIRED \u2014 not directly observed yet; deferred. URI is likely at +0x08.",
+      "status": "pin_required",
+      "build_scope": "",
+      "validation_requirements": [
+        "/ offset from namespacep to its uri-string pointer. / pin_required \u2014 not directly observed yet; deferred. uri is likely at +0x08.",
+        "object span readable",
+        "object relationship validation"
+      ],
+      "conflicts": []
+    },
+    {
+      "qualified_symbol": "stratum::bot::dumper::tamarin_structs::namespace_set::COUNT_OFFSET",
+      "module_path": "stratum::bot::dumper::tamarin_structs::namespace_set",
+      "symbol": "COUNT_OFFSET",
+      "value": 48,
+      "hex": "0x30",
+      "category": "field_offset",
+      "source_line": 3651,
+      "comment": "/ uint32 count of namespaces in the set at +0x30 (48).",
+      "status": "reference_only",
+      "build_scope": "",
+      "validation_requirements": [
+        "object span readable",
+        "object relationship validation"
+      ],
+      "conflicts": [
+        "stratum::bot::dumper::tamarin_structs::constantpool::COUNT_OFFSET"
+      ]
+    },
+    {
+      "qualified_symbol": "stratum::bot::dumper::tamarin_structs::namespace_set::FIRST_NAMESPACE_OFFSET",
+      "module_path": "stratum::bot::dumper::tamarin_structs::namespace_set",
+      "symbol": "FIRST_NAMESPACE_OFFSET",
+      "value": 56,
+      "hex": "0x38",
+      "category": "field_offset",
+      "source_line": 3653,
+      "comment": "/ First Namespace pointer at +0x38 (56). Subsequent at +0x40, +0x48, etc.",
+      "status": "reference_only",
+      "build_scope": "",
+      "validation_requirements": [
+        "object span readable",
+        "object relationship validation"
+      ],
+      "conflicts": []
+    },
+    {
+      "qualified_symbol": "stratum::bot::dumper::tamarin_structs::namespace_set::NAMESPACE_PTR_STRIDE",
+      "module_path": "stratum::bot::dumper::tamarin_structs::namespace_set",
+      "symbol": "NAMESPACE_PTR_STRIDE",
+      "value": 8,
+      "hex": "0x8",
+      "category": "constant",
+      "source_line": 3655,
+      "comment": "/ Stride between consecutive Namespace pointers.",
+      "status": "reference_only",
+      "build_scope": "",
+      "validation_requirements": [],
+      "conflicts": []
+    },
+    {
+      "qualified_symbol": "stratum::bot::dumper::tamarin_structs::namespace_v2::CACHE_SLOT_OFFSET",
+      "module_path": "stratum::bot::dumper::tamarin_structs::namespace_v2",
+      "symbol": "CACHE_SLOT_OFFSET",
+      "value": 32,
+      "hex": "0x20",
+      "category": "slot_rva",
+      "source_line": 3508,
+      "comment": "/ Cache slot for last-found Traits (fast re-lookup).",
+      "status": "reference_only",
+      "build_scope": "",
+      "validation_requirements": [
+        "RVA within module bounds",
+        "target page readable",
+        "pointer canonicality",
+        "independent cross-check"
+      ],
+      "conflicts": [
+        "stratum::bot::dumper::tamarin_structs::namespace::CACHE_SLOT_OFFSET"
+      ]
+    },
+    {
+      "qualified_symbol": "stratum::bot::dumper::tamarin_structs::namespace_v2::KIND_INFO_OFFSET",
+      "module_path": "stratum::bot::dumper::tamarin_structs::namespace_v2",
+      "symbol": "KIND_INFO_OFFSET",
+      "value": 16,
+      "hex": "0x10",
+      "category": "field_offset",
+      "source_line": 3503,
+      "comment": "/ Type-info / namespace-kind word (private, public, package-internal, etc.).",
+      "status": "reference_only",
+      "build_scope": "",
+      "validation_requirements": [
+        "object span readable",
+        "object relationship validation"
+      ],
+      "conflicts": []
+    },
+    {
+      "qualified_symbol": "stratum::bot::dumper::tamarin_structs::namespace_v2::TOTAL_SIZE",
+      "module_path": "stratum::bot::dumper::tamarin_structs::namespace_v2",
+      "symbol": "TOTAL_SIZE",
+      "value": 40,
+      "hex": "0x28",
+      "category": "size",
+      "source_line": 3509,
+      "comment": "",
+      "status": "reference_only",
+      "build_scope": "",
+      "validation_requirements": [],
+      "conflicts": [
+        "stratum::bot::dumper::tamarin_structs::ai_controller::TOTAL_SIZE",
+        "stratum::bot::dumper::tamarin_structs::anim_callback::TOTAL_SIZE",
+        "stratum::bot::dumper::tamarin_structs::anim_controller::TOTAL_SIZE",
+        "stratum::bot::dumper::tamarin_structs::anim_root::TOTAL_SIZE",
+        "stratum::bot::dumper::tamarin_structs::avmglue_class_manifest::TOTAL_SIZE",
+        "stratum::bot::dumper::tamarin_structs::bone_color::TOTAL_SIZE",
+        "stratum::bot::dumper::tamarin_structs::collision_rect::TOTAL_SIZE",
+        "stratum::bot::dumper::tamarin_structs::collision_system::TOTAL_SIZE",
+        "stratum::bot::dumper::tamarin_structs::color_swap::TOTAL_SIZE",
+        "stratum::bot::dumper::tamarin_structs::color_xform::TOTAL_SIZE",
+        "stratum::bot::dumper::tamarin_structs::companion::TOTAL_SIZE",
+        "stratum::bot::dumper::tamarin_structs::component_factory::TOTAL_SIZE",
+        "stratum::bot::dumper::tamarin_structs::costumetype::TOTAL_SIZE",
+        "stratum::bot::dumper::tamarin_structs::display_object_3d::TOTAL_SIZE",
+        "stratum::bot::dumper::tamarin_structs::do3d_wrapper::TOTAL_SIZE",
+        "stratum::bot::dumper::tamarin_structs::float3::TOTAL_SIZE",
+        "stratum::bot::dumper::tamarin_structs::force::TOTAL_SIZE",
+        "stratum::bot::dumper::tamarin_structs::frame::TOTAL_SIZE",
+        "stratum::bot::dumper::tamarin_structs::gamemode::TOTAL_SIZE",
+        "stratum::bot::dumper::tamarin_structs::gamesession::TOTAL_SIZE",
+        "stratum::bot::dumper::tamarin_structs::gamestats::TOTAL_SIZE",
+        "stratum::bot::dumper::tamarin_structs::heap_hashtable::TOTAL_SIZE",
+        "stratum::bot::dumper::tamarin_structs::hero::TOTAL_SIZE",
+        "stratum::bot::dumper::tamarin_structs::herotype::TOTAL_SIZE",
+        "stratum::bot::dumper::tamarin_structs::hitevent::TOTAL_SIZE",
+        "stratum::bot::dumper::tamarin_structs::input_device_gamepad::TOTAL_SIZE",
+        "stratum::bot::dumper::tamarin_structs::input_device_keyboard::TOTAL_SIZE",
+        "stratum::bot::dumper::tamarin_structs::inputcontroller::TOTAL_SIZE",
+        "stratum::bot::dumper::tamarin_structs::item_def::TOTAL_SIZE",
+        "stratum::bot::dumper::tamarin_structs::item_entity::TOTAL_SIZE",
+        "stratum::bot::dumper::tamarin_structs::item_manager::TOTAL_SIZE",
+        "stratum::bot::dumper::tamarin_structs::itemtype::TOTAL_SIZE",
+        "stratum::bot::dumper::tamarin_structs::moving_platform::TOTAL_SIZE",
+        "stratum::bot::dumper::tamarin_structs::nav_node::TOTAL_SIZE",
+        "stratum::bot::dumper::tamarin_structs::power::TOTAL_SIZE",
+        "stratum::bot::dumper::tamarin_structs::powertype::TOTAL_SIZE",
+        "stratum::bot::dumper::tamarin_structs::render_3d_handle::TOTAL_SIZE",
+        "stratum::bot::dumper::tamarin_structs::shadow_renderer::TOTAL_SIZE",
+        "stratum::bot::dumper::tamarin_structs::spawnbot::TOTAL_SIZE",
+        "stratum::bot::dumper::tamarin_structs::sprite3d::TOTAL_SIZE",
+        "stratum::bot::dumper::tamarin_structs::sprite_asset::TOTAL_SIZE",
+        "stratum::bot::dumper::tamarin_structs::texture_cache_3d::TOTAL_SIZE",
+        "stratum::bot::dumper::tamarin_structs::weapon::TOTAL_SIZE",
+        "stratum::bot::dumper::tamarin_structs::weaponskintype::TOTAL_SIZE"
+      ]
+    },
+    {
+      "qualified_symbol": "stratum::bot::dumper::tamarin_structs::namespace_v2::TRAITS_HASHTABLE_OFFSET",
+      "module_path": "stratum::bot::dumper::tamarin_structs::namespace_v2",
+      "symbol": "TRAITS_HASHTABLE_OFFSET",
+      "value": 24,
+      "hex": "0x18",
+      "category": "field_offset",
+      "source_line": 3506,
+      "comment": "/ Traits Hashtable pointer \u2014 classes registered in this namespace. Walked by / `NamespaceSet_iterate_resolveTraits`.",
+      "status": "reference_only",
+      "build_scope": "",
+      "validation_requirements": [
+        "object span readable",
+        "object relationship validation"
+      ],
+      "conflicts": [
+        "stratum::bot::dumper::tamarin_structs::namespace::TRAITS_HASHTABLE_OFFSET"
+      ]
+    },
+    {
+      "qualified_symbol": "stratum::bot::dumper::tamarin_structs::namespace_v2::URI_STRING_OFFSET",
+      "module_path": "stratum::bot::dumper::tamarin_structs::namespace_v2",
+      "symbol": "URI_STRING_OFFSET",
+      "value": 8,
+      "hex": "0x8",
+      "category": "field_offset",
+      "source_line": 3501,
+      "comment": "/ URI Stringp pointer.",
+      "status": "reference_only",
+      "build_scope": "",
+      "validation_requirements": [
+        "object span readable",
+        "object relationship validation"
+      ],
+      "conflicts": []
+    },
+    {
+      "qualified_symbol": "stratum::bot::dumper::tamarin_structs::namespace_v2::VTABLE_OR_TAG_OFFSET",
+      "module_path": "stratum::bot::dumper::tamarin_structs::namespace_v2",
+      "symbol": "VTABLE_OR_TAG_OFFSET",
+      "value": 0,
+      "hex": "0x0",
+      "category": "vtable_rva",
+      "source_line": 3499,
+      "comment": "/ Vtable / type-tag word.",
+      "status": "pin_required",
+      "build_scope": "",
+      "validation_requirements": [
+        "RVA within module bounds",
+        "first vtable entries point into executable module regions",
+        "historical vtable RVA is supporting evidence only"
+      ],
+      "conflicts": []
+    },
+    {
+      "qualified_symbol": "stratum::bot::dumper::tamarin_structs::PLAYERAVMCORE_SLOT_RVA",
+      "module_path": "stratum::bot::dumper::tamarin_structs",
+      "symbol": "PLAYERAVMCORE_SLOT_RVA",
+      "value": 18976832,
+      "hex": "0x1219040",
+      "category": "slot_rva",
+      "source_line": 64,
+      "comment": "/ IDA-verified (2026-05-11) static slot in AIR.dll's .data holding the cached / `avmplus::PlayerAvmCore *`. Slot is `AIRRuntime[+0x70]`. Set by / `runtime_AIRRuntime_bootstrapVM_construct_PlayerAvmCore` at `AIR + 0x20044D`.",
+      "status": "pinned_reference",
+      "build_scope": "2026-05-11",
+      "validation_requirements": [
+        "RVA within module bounds",
+        "target page readable",
+        "pointer canonicality",
+        "independent cross-check"
+      ],
+      "conflicts": []
+    },
+    {
+      "qualified_symbol": "stratum::bot::dumper::tamarin_structs::PLAYERAVMCORE_VTABLE_RVA",
+      "module_path": "stratum::bot::dumper::tamarin_structs",
+      "symbol": "PLAYERAVMCORE_VTABLE_RVA",
+      "value": 14952576,
+      "hex": "0xE42880",
+      "category": "vtable_rva",
+      "source_line": 96,
+      "comment": "/ PlayerAvmCore vtable RVA inside AIR.dll. IDA-verified (2026-05-11) via MSVC x64 RTTI / COL at `AIR + 0x106EC08`. Used to identify the live PlayerAvmCore object.",
+      "status": "pinned_reference",
+      "build_scope": "AIR.dll",
+      "validation_requirements": [
+        "RVA within module bounds",
+        "first vtable entries point into executable module regions",
+        "historical vtable RVA is supporting evidence only"
+      ],
+      "conflicts": []
+    },
+    {
+      "qualified_symbol": "stratum::bot::dumper::tamarin_structs::playeravmcore::ABC_ENV_OFFSET",
+      "module_path": "stratum::bot::dumper::tamarin_structs::playeravmcore",
+      "symbol": "ABC_ENV_OFFSET",
+      "value": 2776,
+      "hex": "0xAD8",
+      "category": "field_offset",
+      "source_line": 3525,
+      "comment": "/ AbcEnv-family sub-object with vtable (dtor calls `(*[vt+8])(this, 1)`).",
+      "status": "reference_only",
+      "build_scope": "",
+      "validation_requirements": [
+        "object span readable",
+        "object relationship validation"
+      ],
+      "conflicts": []
+    },
+    {
+      "qualified_symbol": "stratum::bot::dumper::tamarin_structs::playeravmcore::ACTIVE_POOL_OFFSET",
+      "module_path": "stratum::bot::dumper::tamarin_structs::playeravmcore",
+      "symbol": "ACTIVE_POOL_OFFSET",
+      "value": 2792,
+      "hex": "0xAE8",
+      "category": "field_offset",
+      "source_line": 3528,
+      "comment": "/ Currently-active PoolObject (the builtins pool unless overridden). / Used as 2nd arg to `PlayerToplevel::create`.",
+      "status": "reference_only",
+      "build_scope": "",
+      "validation_requirements": [
+        "object span readable",
+        "object relationship validation"
+      ],
+      "conflicts": []
+    },
+    {
+      "qualified_symbol": "stratum::bot::dumper::tamarin_structs::playeravmcore::HASHTABLE_128_OFFSET",
+      "module_path": "stratum::bot::dumper::tamarin_structs::playeravmcore",
+      "symbol": "HASHTABLE_128_OFFSET",
+      "value": 3312,
+      "hex": "0xCF0",
+      "category": "field_offset",
+      "source_line": 3530,
+      "comment": "/ 128-entry Hashtable allocated via `sub_1800CA124(self+0xCF0, gc, 128, 0)`.",
+      "status": "reference_only",
+      "build_scope": "",
+      "validation_requirements": [
+        "object span readable",
+        "object relationship validation"
+      ],
+      "conflicts": []
+    },
+    {
+      "qualified_symbol": "stratum::bot::dumper::tamarin_structs::playeravmcore::HOST_BACKREF_OFFSET",
+      "module_path": "stratum::bot::dumper::tamarin_structs::playeravmcore",
+      "symbol": "HOST_BACKREF_OFFSET",
+      "value": 2752,
+      "hex": "0xAC0",
+      "category": "field_offset",
+      "source_line": 3523,
+      "comment": "/ Back-reference to AvmPlayerHost (the object also reachable from HOST_SLOT_RVA).",
+      "status": "reference_only",
+      "build_scope": "",
+      "validation_requirements": [
+        "object span readable",
+        "object relationship validation"
+      ],
+      "conflicts": [
+        "stratum::bot::dumper::tamarin_structs::scriptplayer::HOST_BACKREF_OFFSET"
+      ]
+    },
+    {
+      "qualified_symbol": "stratum::bot::dumper::tamarin_structs::playeravmcore::INTERNED_STRINGS_HASHTABLE_OFFSET",
+      "module_path": "stratum::bot::dumper::tamarin_structs::playeravmcore",
+      "symbol": "INTERNED_STRINGS_HASHTABLE_OFFSET",
+      "value": 3344,
+      "hex": "0xD10",
+      "category": "field_offset",
+      "source_line": 3533,
+      "comment": "/ 595-entry interned-strings Hashtable. Loaded from the static names table / `off_180DFB6A0` during ctor. Stable RE signpost \u2014 the ctor loop iterates 0x253 times.",
+      "status": "reference_only",
+      "build_scope": "",
+      "validation_requirements": [
+        "object span readable",
+        "object relationship validation"
+      ],
+      "conflicts": []
+    },
+    {
+      "qualified_symbol": "stratum::bot::dumper::tamarin_structs::playeravmcore::MMGC_CONTEXT_OFFSET",
+      "module_path": "stratum::bot::dumper::tamarin_structs::playeravmcore",
+      "symbol": "MMGC_CONTEXT_OFFSET",
+      "value": 192,
+      "hex": "0xC0",
+      "category": "field_offset",
+      "source_line": 3521,
+      "comment": "/ MMgc context / per-AvmCore allocator pool. Used for all ctor sub-allocations.",
+      "status": "reference_only",
+      "build_scope": "",
+      "validation_requirements": [
+        "object span readable",
+        "object relationship validation"
+      ],
+      "conflicts": []
+    },
+    {
+      "qualified_symbol": "stratum::bot::dumper::tamarin_structs::playeravmcore::SUBALLOCATOR_OFFSET",
+      "module_path": "stratum::bot::dumper::tamarin_structs::playeravmcore",
+      "symbol": "SUBALLOCATOR_OFFSET",
+      "value": 8,
+      "hex": "0x8",
+      "category": "field_offset",
+      "source_line": 3519,
+      "comment": "/ Sub-allocator pointer (used in `sub_1801A5804(*(self+8), ...)`).",
+      "status": "reference_only",
+      "build_scope": "",
+      "validation_requirements": [
+        "object span readable",
+        "object relationship validation"
+      ],
+      "conflicts": []
+    },
+    {
+      "qualified_symbol": "stratum::bot::dumper::tamarin_structs::playeravmcore::VTABLE_OFFSET",
+      "module_path": "stratum::bot::dumper::tamarin_structs::playeravmcore",
+      "symbol": "VTABLE_OFFSET",
+      "value": 0,
+      "hex": "0x0",
+      "category": "vtable_rva",
+      "source_line": 3517,
+      "comment": "/ Vtable pointer. Matches PLAYERAVMCORE_VTABLE_RVA.",
+      "status": "pin_required",
+      "build_scope": "",
+      "validation_requirements": [
+        "RVA within module bounds",
+        "first vtable entries point into executable module regions",
+        "historical vtable RVA is supporting evidence only"
+      ],
+      "conflicts": [
+        "stratum::bot::dumper::tamarin_structs::avmglue_class_manifest::VTABLE_OFFSET",
+        "stratum::bot::dumper::tamarin_structs::classclosure::VTABLE_OFFSET",
+        "stratum::bot::dumper::tamarin_structs::component_factory::VTABLE_OFFSET",
+        "stratum::bot::dumper::tamarin_structs::constantpool::VTABLE_OFFSET",
+        "stratum::bot::dumper::tamarin_structs::heap_hashtable::VTABLE_OFFSET",
+        "stratum::bot::dumper::tamarin_structs::playertoplevel::VTABLE_OFFSET",
+        "stratum::bot::dumper::tamarin_structs::scope_chain::VTABLE_OFFSET",
+        "stratum::bot::dumper::tamarin_structs::script_object::VTABLE_OFFSET",
+        "stratum::bot::dumper::tamarin_structs::scriptplayer::VTABLE_OFFSET",
+        "stratum::bot::dumper::tamarin_structs::vector_unpinned::VTABLE_OFFSET"
+      ]
+    },
+    {
+      "qualified_symbol": "stratum::bot::dumper::tamarin_structs::PLAYERTOPLEVEL_SLOT_RVA",
+      "module_path": "stratum::bot::dumper::tamarin_structs",
+      "symbol": "PLAYERTOPLEVEL_SLOT_RVA",
+      "value": 18976752,
+      "hex": "0x1218FF0",
+      "category": "slot_rva",
+      "source_line": 69,
+      "comment": "/ IDA-verified (2026-05-11) static slot holding the cached `avmplus::PlayerToplevel *`. / Slot is `AIRRuntime[+0x20]`. The factory `runtime_get_or_create_PlayerToplevel_via_factory_A` / returns the Toplevel, which is cached here by the bootstrap.",
+      "status": "pinned_reference",
+      "build_scope": "2026-05-11",
+      "validation_requirements": [
+        "RVA within module bounds",
+        "target page readable",
+        "pointer canonicality",
+        "independent cross-check"
+      ],
+      "conflicts": []
+    },
+    {
+      "qualified_symbol": "stratum::bot::dumper::tamarin_structs::PLAYERTOPLEVEL_VTABLE_RVA",
+      "module_path": "stratum::bot::dumper::tamarin_structs",
+      "symbol": "PLAYERTOPLEVEL_VTABLE_RVA",
+      "value": 15518328,
+      "hex": "0xECCA78",
+      "category": "vtable_rva",
+      "source_line": 100,
+      "comment": "/ PlayerToplevel vtable RVA. IDA-verified (2026-05-11) via MSVC x64 RTTI / COL at `AIR + 0x1087CC8`. Used to identify the live PlayerToplevel object.",
+      "status": "pinned_reference",
+      "build_scope": "2026-05-11",
+      "validation_requirements": [
+        "RVA within module bounds",
+        "first vtable entries point into executable module regions",
+        "historical vtable RVA is supporting evidence only"
+      ],
+      "conflicts": []
+    },
+    {
+      "qualified_symbol": "stratum::bot::dumper::tamarin_structs::playertoplevel::AVMCORE_BACKREF_OFFSET",
+      "module_path": "stratum::bot::dumper::tamarin_structs::playertoplevel",
+      "symbol": "AVMCORE_BACKREF_OFFSET",
+      "value": 32,
+      "hex": "0x20",
+      "category": "field_offset",
+      "source_line": 3542,
+      "comment": "/ AvmCore back-pointer (via GC write-barrier). Set by `Toplevel` sub-ctor.",
+      "status": "reference_only",
+      "build_scope": "",
+      "validation_requirements": [
+        "object span readable",
+        "object relationship validation"
+      ],
+      "conflicts": []
+    },
+    {
+      "qualified_symbol": "stratum::bot::dumper::tamarin_structs::playertoplevel::CLASS_ARRAY_COUNT",
+      "module_path": "stratum::bot::dumper::tamarin_structs::playertoplevel",
+      "symbol": "CLASS_ARRAY_COUNT",
+      "value": 10,
+      "hex": "0xA",
+      "category": "constant",
+      "source_line": 3553,
+      "comment": "",
+      "status": "reference_only",
+      "build_scope": "",
+      "validation_requirements": [],
+      "conflicts": []
+    },
+    {
+      "qualified_symbol": "stratum::bot::dumper::tamarin_structs::playertoplevel::CLASS_ARRAY_OFFSET",
+      "module_path": "stratum::bot::dumper::tamarin_structs::playertoplevel",
+      "symbol": "CLASS_ARRAY_OFFSET",
+      "value": 216,
+      "hex": "0xD8",
+      "category": "field_offset",
+      "source_line": 3552,
+      "comment": "/ 10-entry Class array (per-Domain Class table).",
+      "status": "reference_only",
+      "build_scope": "",
+      "validation_requirements": [
+        "object span readable",
+        "object relationship validation"
+      ],
+      "conflicts": []
+    },
+    {
+      "qualified_symbol": "stratum::bot::dumper::tamarin_structs::playertoplevel::CODE_CONTEXT_OFFSET",
+      "module_path": "stratum::bot::dumper::tamarin_structs::playertoplevel",
+      "symbol": "CODE_CONTEXT_OFFSET",
+      "value": 288,
+      "hex": "0x120",
+      "category": "field_offset",
+      "source_line": 3560,
+      "comment": "/ CodeContext pointer (32 bytes, same object as CODECONTEXT_SLOT_RVA). / `PlayerToplevel_get_code_context(self)` is just `return self[+0x120]`.",
+      "status": "reference_only",
+      "build_scope": "",
+      "validation_requirements": [
+        "object span readable",
+        "object relationship validation"
+      ],
+      "conflicts": []
+    },
+    {
+      "qualified_symbol": "stratum::bot::dumper::tamarin_structs::playertoplevel::COMPONENT_FACTORY_OFFSET",
+      "module_path": "stratum::bot::dumper::tamarin_structs::playertoplevel",
+      "symbol": "COMPONENT_FACTORY_OFFSET",
+      "value": 200,
+      "hex": "0xC8",
+      "category": "field_offset",
+      "source_line": 3548,
+      "comment": "/ ComponentFactory pointer (set by `PlayerToplevel::create` 4th arg).",
+      "status": "reference_only",
+      "build_scope": "",
+      "validation_requirements": [
+        "object span readable",
+        "object relationship validation"
+      ],
+      "conflicts": []
+    },
+    {
+      "qualified_symbol": "stratum::bot::dumper::tamarin_structs::playertoplevel::HASH_CONTAINER_OFFSET",
+      "module_path": "stratum::bot::dumper::tamarin_structs::playertoplevel",
+      "symbol": "HASH_CONTAINER_OFFSET",
+      "value": 272,
+      "hex": "0x110",
+      "category": "field_offset",
+      "source_line": 3557,
+      "comment": "/ 128-entry HashContainer used for per-Toplevel state.",
+      "status": "reference_only",
+      "build_scope": "",
+      "validation_requirements": [
+        "object span readable",
+        "object relationship validation"
+      ],
+      "conflicts": []
+    },
+    {
+      "qualified_symbol": "stratum::bot::dumper::tamarin_structs::playertoplevel::METHOD_ENV_OFFSET",
+      "module_path": "stratum::bot::dumper::tamarin_structs::playertoplevel",
+      "symbol": "METHOD_ENV_OFFSET",
+      "value": 208,
+      "hex": "0xD0",
+      "category": "field_offset",
+      "source_line": 3550,
+      "comment": "/ MethodEnv-like pointer constructed during create.",
+      "status": "reference_only",
+      "build_scope": "",
+      "validation_requirements": [
+        "object span readable",
+        "object relationship validation"
+      ],
+      "conflicts": []
+    },
+    {
+      "qualified_symbol": "stratum::bot::dumper::tamarin_structs::playertoplevel::POOL_OBJECT_OFFSET",
+      "module_path": "stratum::bot::dumper::tamarin_structs::playertoplevel",
+      "symbol": "POOL_OBJECT_OFFSET",
+      "value": 256,
+      "hex": "0x100",
+      "category": "field_offset",
+      "source_line": 3555,
+      "comment": "/ PoolObject pointer (set by `PlayerToplevel::create` 2nd arg).",
+      "status": "reference_only",
+      "build_scope": "",
+      "validation_requirements": [
+        "object span readable",
+        "object relationship validation"
+      ],
+      "conflicts": []
+    },
+    {
+      "qualified_symbol": "stratum::bot::dumper::tamarin_structs::playertoplevel::VTABLE_OFFSET",
+      "module_path": "stratum::bot::dumper::tamarin_structs::playertoplevel",
+      "symbol": "VTABLE_OFFSET",
+      "value": 0,
+      "hex": "0x0",
+      "category": "vtable_rva",
+      "source_line": 3540,
+      "comment": "/ Vtable pointer. Matches PLAYERTOPLEVEL_VTABLE_RVA.",
+      "status": "pin_required",
+      "build_scope": "",
+      "validation_requirements": [
+        "RVA within module bounds",
+        "first vtable entries point into executable module regions",
+        "historical vtable RVA is supporting evidence only"
+      ],
+      "conflicts": [
+        "stratum::bot::dumper::tamarin_structs::avmglue_class_manifest::VTABLE_OFFSET",
+        "stratum::bot::dumper::tamarin_structs::classclosure::VTABLE_OFFSET",
+        "stratum::bot::dumper::tamarin_structs::component_factory::VTABLE_OFFSET",
+        "stratum::bot::dumper::tamarin_structs::constantpool::VTABLE_OFFSET",
+        "stratum::bot::dumper::tamarin_structs::heap_hashtable::VTABLE_OFFSET",
+        "stratum::bot::dumper::tamarin_structs::playeravmcore::VTABLE_OFFSET",
+        "stratum::bot::dumper::tamarin_structs::scope_chain::VTABLE_OFFSET",
+        "stratum::bot::dumper::tamarin_structs::script_object::VTABLE_OFFSET",
+        "stratum::bot::dumper::tamarin_structs::scriptplayer::VTABLE_OFFSET",
+        "stratum::bot::dumper::tamarin_structs::vector_unpinned::VTABLE_OFFSET"
+      ]
+    },
+    {
+      "qualified_symbol": "stratum::bot::dumper::tamarin_structs::playertoplevel::WELL_KNOWN_CLASSES_COUNT",
+      "module_path": "stratum::bot::dumper::tamarin_structs::playertoplevel",
+      "symbol": "WELL_KNOWN_CLASSES_COUNT",
+      "value": 8,
+      "hex": "0x8",
+      "category": "constant",
+      "source_line": 3546,
+      "comment": "",
+      "status": "reference_only",
+      "build_scope": "",
+      "validation_requirements": [],
+      "conflicts": []
+    },
+    {
+      "qualified_symbol": "stratum::bot::dumper::tamarin_structs::playertoplevel::WELL_KNOWN_CLASSES_START",
+      "module_path": "stratum::bot::dumper::tamarin_structs::playertoplevel",
+      "symbol": "WELL_KNOWN_CLASSES_START",
+      "value": 48,
+      "hex": "0x30",
+      "category": "constant",
+      "source_line": 3545,
+      "comment": "/ First of 8 well-known class slots (Object/Function/Class/Number/Boolean/String/Array/Math). / Each slot is 8 bytes; 8 slots span 0x30..0x90.",
+      "status": "reference_only",
+      "build_scope": "",
+      "validation_requirements": [],
+      "conflicts": []
+    },
+    {
+      "qualified_symbol": "stratum::bot::dumper::tamarin_structs::poolobject::DEFAULT_NAMESPACE_SET_OFFSET",
+      "module_path": "stratum::bot::dumper::tamarin_structs::poolobject",
+      "symbol": "DEFAULT_NAMESPACE_SET_OFFSET",
+      "value": 176,
+      "hex": "0xB0",
+      "category": "field_offset",
+      "source_line": 3682,
+      "comment": "/ Default namespace (or main NamespaceSet) at `+0xB0` \u2014 iterated by / `NamespaceSet_iterate_resolveTraits` when resolving qnames.",
+      "status": "reference_only",
+      "build_scope": "",
+      "validation_requirements": [
+        "object span readable",
+        "object relationship validation"
+      ],
+      "conflicts": []
+    },
+    {
+      "qualified_symbol": "stratum::bot::dumper::tamarin_structs::poolobject::GLOBAL_TRAITS_HASHTABLE_OFFSET",
+      "module_path": "stratum::bot::dumper::tamarin_structs::poolobject",
+      "symbol": "GLOBAL_TRAITS_HASHTABLE_OFFSET",
+      "value": 264,
+      "hex": "0x108",
+      "category": "field_offset",
+      "source_line": 3684,
+      "comment": "/ Global Traits Hashtable at `+0x108` \u2014 fallback when namespace iteration misses.",
+      "status": "reference_only",
+      "build_scope": "",
+      "validation_requirements": [
+        "object span readable",
+        "object relationship validation"
+      ],
+      "conflicts": []
+    },
+    {
+      "qualified_symbol": "stratum::bot::dumper::tamarin_structs::poolobject::LOOKUP_CACHE_HASHTABLE_OFFSET",
+      "module_path": "stratum::bot::dumper::tamarin_structs::poolobject",
+      "symbol": "LOOKUP_CACHE_HASHTABLE_OFFSET",
+      "value": 272,
+      "hex": "0x110",
+      "category": "field_offset",
+      "source_line": 3686,
+      "comment": "/ Lookup cache Hashtable at `+0x110` \u2014 caches resolved (multiname \u2192 traits).",
+      "status": "reference_only",
+      "build_scope": "",
+      "validation_requirements": [
+        "object span readable",
+        "object relationship validation"
+      ],
+      "conflicts": []
+    },
+    {
+      "qualified_symbol": "stratum::bot::dumper::tamarin_structs::poolobject::NAMED_TRAITS_HASHTABLE_OFFSET",
+      "module_path": "stratum::bot::dumper::tamarin_structs::poolobject",
+      "symbol": "NAMED_TRAITS_HASHTABLE_OFFSET",
+      "value": 392,
+      "hex": "0x188",
+      "category": "field_offset",
+      "source_line": 3697,
+      "comment": "/ **namedTraits** Hashtable at `+0x188` (392) \u2014 the canonical class-by-name registry. / Reached as `Toplevel_resolveTraits_thunk(pool[+0x188], qname)`.",
+      "status": "reference_only",
+      "build_scope": "",
+      "validation_requirements": [
+        "object span readable",
+        "object relationship validation"
+      ],
+      "conflicts": []
+    },
+    {
+      "qualified_symbol": "stratum::bot::dumper::tamarin_structs::poolobject::SECURITY_ANCHOR_A_OFFSET",
+      "module_path": "stratum::bot::dumper::tamarin_structs::poolobject",
+      "symbol": "SECURITY_ANCHOR_A_OFFSET",
+      "value": 336,
+      "hex": "0x150",
+      "category": "field_offset",
+      "source_line": 3688,
+      "comment": "/ Security-hash-protected pointer at `+0x150` (object with hash at +0x08).",
+      "status": "reference_only",
+      "build_scope": "",
+      "validation_requirements": [
+        "object span readable",
+        "object relationship validation"
+      ],
+      "conflicts": []
+    },
+    {
+      "qualified_symbol": "stratum::bot::dumper::tamarin_structs::poolobject::SECURITY_ANCHOR_B_OFFSET",
+      "module_path": "stratum::bot::dumper::tamarin_structs::poolobject",
+      "symbol": "SECURITY_ANCHOR_B_OFFSET",
+      "value": 352,
+      "hex": "0x160",
+      "category": "field_offset",
+      "source_line": 3692,
+      "comment": "/ Second security anchor at `+0x160`.",
+      "status": "reference_only",
+      "build_scope": "",
+      "validation_requirements": [
+        "object span readable",
+        "object relationship validation"
+      ],
+      "conflicts": []
+    },
+    {
+      "qualified_symbol": "stratum::bot::dumper::tamarin_structs::poolobject::SECURITY_HASH_A_OFFSET",
+      "module_path": "stratum::bot::dumper::tamarin_structs::poolobject",
+      "symbol": "SECURITY_HASH_A_OFFSET",
+      "value": 344,
+      "hex": "0x158",
+      "category": "field_offset",
+      "source_line": 3690,
+      "comment": "/ uint32 count XORed with `dword_18120B710` to validate `+0x150`.",
+      "status": "reference_only",
+      "build_scope": "",
+      "validation_requirements": [
+        "/ uint32 count xored with `dword_18120b710` to validate `+0x150`.",
+        "object span readable",
+        "object relationship validation"
+      ],
+      "conflicts": []
+    },
+    {
+      "qualified_symbol": "stratum::bot::dumper::tamarin_structs::poolobject::SECURITY_HASH_B_OFFSET",
+      "module_path": "stratum::bot::dumper::tamarin_structs::poolobject",
+      "symbol": "SECURITY_HASH_B_OFFSET",
+      "value": 360,
+      "hex": "0x168",
+      "category": "field_offset",
+      "source_line": 3694,
+      "comment": "/ uint32 count XORed with global hash, validates `+0x160`.",
+      "status": "reference_only",
+      "build_scope": "",
+      "validation_requirements": [
+        "/ uint32 count xored with global hash, validates `+0x160`.",
+        "object span readable",
+        "object relationship validation"
+      ],
+      "conflicts": []
+    },
+    {
+      "qualified_symbol": "stratum::bot::dumper::tamarin_structs::avmglue_class_manifest::WRAPPED_SCOPE_CHAIN_OFFSET",
+      "module_path": "stratum::bot::dumper::tamarin_structs::avmglue_class_manifest",
+      "symbol": "WRAPPED_SCOPE_CHAIN_OFFSET",
+      "value": 16,
+      "hex": "0x10",
+      "category": "field_offset",
+      "source_line": 3711,
+      "comment": "/ Wrapped ScopeChain at `+0x10` (an internal cached structure created via / `ScopeChain_ctor` and `Toplevel_instantiateAllClassesFromPool`).",
+      "status": "reference_only",
+      "build_scope": "",
+      "validation_requirements": [
+        "object span readable",
+        "object relationship validation"
+      ],
+      "conflicts": []
+    },
+    {
+      "qualified_symbol": "stratum::bot::dumper::tamarin_structs::scope_chain::FIRST_SCOPE_OFFSET",
+      "module_path": "stratum::bot::dumper::tamarin_structs::scope_chain",
+      "symbol": "FIRST_SCOPE_OFFSET",
+      "value": 16,
+      "hex": "0x10",
+      "category": "field_offset",
+      "source_line": 3725,
+      "comment": "/ First scope object (initially = first elem of input scope array).",
+      "status": "reference_only",
+      "build_scope": "",
+      "validation_requirements": [
+        "object span readable",
+        "object relationship validation"
+      ],
+      "conflicts": []
+    },
+    {
+      "qualified_symbol": "stratum::bot::dumper::tamarin_structs::scope_chain::GC_ALLOCATOR_OFFSET",
+      "module_path": "stratum::bot::dumper::tamarin_structs::scope_chain",
+      "symbol": "GC_ALLOCATOR_OFFSET",
+      "value": 40,
+      "hex": "0x28",
+      "category": "field_offset",
+      "source_line": 3731,
+      "comment": "/ GC allocator (cached from pool's gc).",
+      "status": "reference_only",
+      "build_scope": "",
+      "validation_requirements": [
+        "object span readable",
+        "object relationship validation"
+      ],
+      "conflicts": [
+        "stratum::bot::dumper::tamarin_structs::avmcore::GC_ALLOCATOR_OFFSET"
+      ]
+    },
+    {
+      "qualified_symbol": "stratum::bot::dumper::tamarin_structs::scope_chain::INPUT_SCOPE_ARRAY_OFFSET",
+      "module_path": "stratum::bot::dumper::tamarin_structs::scope_chain",
+      "symbol": "INPUT_SCOPE_ARRAY_OFFSET",
+      "value": 24,
+      "hex": "0x18",
+      "category": "field_offset",
+      "source_line": 3727,
+      "comment": "/ Input scope array pointer (caller's existing scope list).",
+      "status": "reference_only",
+      "build_scope": "",
+      "validation_requirements": [
+        "object span readable",
+        "object relationship validation"
+      ],
+      "conflicts": []
+    },
+    {
+      "qualified_symbol": "stratum::bot::dumper::tamarin_structs::scope_chain::POOL_OFFSET",
+      "module_path": "stratum::bot::dumper::tamarin_structs::scope_chain",
+      "symbol": "POOL_OFFSET",
+      "value": 8,
+      "hex": "0x8",
+      "category": "field_offset",
+      "source_line": 3723,
+      "comment": "/ Pool/AbcEnv pointer.",
+      "status": "reference_only",
+      "build_scope": "",
+      "validation_requirements": [
+        "object span readable",
+        "object relationship validation"
+      ],
+      "conflicts": []
+    },
+    {
+      "qualified_symbol": "stratum::bot::dumper::tamarin_structs::scope_chain::SCOPE_FRAME_ARRAY_OFFSET",
+      "module_path": "stratum::bot::dumper::tamarin_structs::scope_chain",
+      "symbol": "SCOPE_FRAME_ARRAY_OFFSET",
+      "value": 48,
+      "hex": "0x30",
+      "category": "field_offset",
+      "source_line": 3733,
+      "comment": "/ Allocated scope-frame array (size from `pool[+0x90]`).",
+      "status": "reference_only",
+      "build_scope": "",
+      "validation_requirements": [
+        "object span readable",
+        "object relationship validation"
+      ],
+      "conflicts": []
+    },
+    {
+      "qualified_symbol": "stratum::bot::dumper::tamarin_structs::SCRIPTPLAYER_SLOT_RVA",
+      "module_path": "stratum::bot::dumper::tamarin_structs",
+      "symbol": "SCRIPTPLAYER_SLOT_RVA",
+      "value": 18976840,
+      "hex": "0x1219048",
+      "category": "slot_rva",
+      "source_line": 79,
+      "comment": "/ IDA-verified (2026-05-11) static slot holding the inner `coreplayer::ScriptPlayer *`. / Slot is `AIRRuntime[+0x78]`. The ScriptPlayer holds the per-script Toplevel cache / at `+0x9B0` and the active PoolObject cache at `+0x9B8`.",
+      "status": "pinned_reference",
+      "build_scope": "2026-05-11",
+      "validation_requirements": [
+        "RVA within module bounds",
+        "target page readable",
+        "pointer canonicality",
+        "independent cross-check"
+      ],
+      "conflicts": []
+    },
+    {
+      "qualified_symbol": "stratum::bot::dumper::tamarin_structs::scriptplayer::ACTIVE_POOL_CACHE_OFFSET",
+      "module_path": "stratum::bot::dumper::tamarin_structs::scriptplayer",
+      "symbol": "ACTIVE_POOL_CACHE_OFFSET",
+      "value": 2488,
+      "hex": "0x9B8",
+      "category": "field_offset",
+      "source_line": 3582,
+      "comment": "/ Active PoolObject cache (populated from PlayerAvmCore[+0xAE8] via `sub_180362720`).",
+      "status": "reference_only",
+      "build_scope": "",
+      "validation_requirements": [
+        "object span readable",
+        "object relationship validation"
+      ],
+      "conflicts": []
+    },
+    {
+      "qualified_symbol": "stratum::bot::dumper::tamarin_structs::scriptplayer::ACTIVE_TOPLEVEL_OFFSET",
+      "module_path": "stratum::bot::dumper::tamarin_structs::scriptplayer",
+      "symbol": "ACTIVE_TOPLEVEL_OFFSET",
+      "value": 2480,
+      "hex": "0x9B0",
+      "category": "field_offset",
+      "source_line": 3580,
+      "comment": "/ Active Toplevel slot (per-script Toplevel cache; written by / `PlayerAvmCore_getOrCreate_AS3_Toplevel`).",
+      "status": "reference_only",
+      "build_scope": "",
+      "validation_requirements": [
+        "object span readable",
+        "object relationship validation"
+      ],
+      "conflicts": []
+    },
+    {
+      "qualified_symbol": "stratum::bot::dumper::tamarin_structs::scriptplayer::BEHAVIOR_LIST_OFFSET",
+      "module_path": "stratum::bot::dumper::tamarin_structs::scriptplayer",
+      "symbol": "BEHAVIOR_LIST_OFFSET",
+      "value": 272,
+      "hex": "0x110",
+      "category": "field_offset",
+      "source_line": 3575,
+      "comment": "/ BehaviorList sub-object (constructed via `sub_1806377A4`).",
+      "status": "reference_only",
+      "build_scope": "",
+      "validation_requirements": [
+        "object span readable",
+        "object relationship validation"
+      ],
+      "conflicts": []
+    },
+    {
+      "qualified_symbol": "stratum::bot::dumper::tamarin_structs::scriptplayer::HOST_BACKREF_OFFSET",
+      "module_path": "stratum::bot::dumper::tamarin_structs::scriptplayer",
+      "symbol": "HOST_BACKREF_OFFSET",
+      "value": 104,
+      "hex": "0x68",
+      "category": "field_offset",
+      "source_line": 3571,
+      "comment": "/ Host back-reference (for the inner ScriptPlayer).",
+      "status": "reference_only",
+      "build_scope": "",
+      "validation_requirements": [
+        "object span readable",
+        "object relationship validation"
+      ],
+      "conflicts": [
+        "stratum::bot::dumper::tamarin_structs::playeravmcore::HOST_BACKREF_OFFSET"
+      ]
+    },
+    {
+      "qualified_symbol": "stratum::bot::dumper::tamarin_structs::scriptplayer::SUBALLOCATOR_HANDLE_OFFSET",
+      "module_path": "stratum::bot::dumper::tamarin_structs::scriptplayer",
+      "symbol": "SUBALLOCATOR_HANDLE_OFFSET",
+      "value": 800,
+      "hex": "0x320",
+      "category": "field_offset",
+      "source_line": 3577,
+      "comment": "/ 16-byte sub-allocator handle.",
+      "status": "reference_only",
+      "build_scope": "",
+      "validation_requirements": [
+        "object span readable",
+        "object relationship validation"
+      ],
+      "conflicts": []
+    },
+    {
+      "qualified_symbol": "stratum::bot::dumper::tamarin_structs::scriptplayer::SWF_PLAYER_OFFSET",
+      "module_path": "stratum::bot::dumper::tamarin_structs::scriptplayer",
+      "symbol": "SWF_PLAYER_OFFSET",
+      "value": 240,
+      "hex": "0xF0",
+      "category": "field_offset",
+      "source_line": 3573,
+      "comment": "/ SwfPlayer pointer (has DomainEnv at `+0x50`).",
+      "status": "reference_only",
+      "build_scope": "",
+      "validation_requirements": [
+        "object span readable",
+        "object relationship validation"
+      ],
+      "conflicts": []
+    },
+    {
+      "qualified_symbol": "stratum::bot::dumper::tamarin_structs::scriptplayer::VTABLE_OFFSET",
+      "module_path": "stratum::bot::dumper::tamarin_structs::scriptplayer",
+      "symbol": "VTABLE_OFFSET",
+      "value": 0,
+      "hex": "0x0",
+      "category": "vtable_rva",
+      "source_line": 3569,
+      "comment": "/ Vtable pointer. Combined ctor pattern: first `BehaviorListScriptThread::vftable` / then overridden with `coreplayer::ScriptPlayer::vftable`.",
+      "status": "pin_required",
+      "build_scope": "",
+      "validation_requirements": [
+        "RVA within module bounds",
+        "first vtable entries point into executable module regions",
+        "historical vtable RVA is supporting evidence only"
+      ],
+      "conflicts": [
+        "stratum::bot::dumper::tamarin_structs::avmglue_class_manifest::VTABLE_OFFSET",
+        "stratum::bot::dumper::tamarin_structs::classclosure::VTABLE_OFFSET",
+        "stratum::bot::dumper::tamarin_structs::component_factory::VTABLE_OFFSET",
+        "stratum::bot::dumper::tamarin_structs::constantpool::VTABLE_OFFSET",
+        "stratum::bot::dumper::tamarin_structs::heap_hashtable::VTABLE_OFFSET",
+        "stratum::bot::dumper::tamarin_structs::playeravmcore::VTABLE_OFFSET",
+        "stratum::bot::dumper::tamarin_structs::playertoplevel::VTABLE_OFFSET",
+        "stratum::bot::dumper::tamarin_structs::scope_chain::VTABLE_OFFSET",
+        "stratum::bot::dumper::tamarin_structs::script_object::VTABLE_OFFSET",
+        "stratum::bot::dumper::tamarin_structs::vector_unpinned::VTABLE_OFFSET"
+      ]
+    },
+    {
+      "qualified_symbol": "stratum::bot::dumper::tamarin_structs::avmcore::INTERN_STRINGS_TABLE_OFFSET",
+      "module_path": "stratum::bot::dumper::tamarin_structs::avmcore",
+      "symbol": "INTERN_STRINGS_TABLE_OFFSET",
+      "value": 416,
+      "hex": "0x1A0",
+      "category": "field_offset",
+      "source_line": 3486,
+      "comment": "/ Interned strings hash bucket array (Stringp-keyed hashtable, plain qword array / indexed by hash mod some capacity). Verified at `+0x1A0` (416).",
+      "status": "pinned_reference",
+      "build_scope": "",
+      "validation_requirements": [
+        "object span readable",
+        "object relationship validation"
+      ],
+      "conflicts": []
+    },
+    {
+      "qualified_symbol": "stratum::bot::dumper::tamarin_structs::avmcore::INTERN_STRING_COUNT_OFFSET",
+      "module_path": "stratum::bot::dumper::tamarin_structs::avmcore",
+      "symbol": "INTERN_STRING_COUNT_OFFSET",
+      "value": 128,
+      "hex": "0x80",
+      "category": "field_offset",
+      "source_line": 3479,
+      "comment": "/ Interned string count (uint32). Incremented by `AvmCore_internString`.",
+      "status": "reference_only",
+      "build_scope": "",
+      "validation_requirements": [
+        "object span readable",
+        "object relationship validation"
+      ],
+      "conflicts": []
+    },
+    {
+      "qualified_symbol": "stratum::bot::dumper::tamarin_structs::avmcore::INTERN_STRING_TOMBSTONE_OFFSET",
+      "module_path": "stratum::bot::dumper::tamarin_structs::avmcore",
+      "symbol": "INTERN_STRING_TOMBSTONE_OFFSET",
+      "value": 132,
+      "hex": "0x84",
+      "category": "field_offset",
+      "source_line": 3481,
+      "comment": "/ Interned string tombstone count (uint32) \u2014 entries marked deleted but not yet reclaimed.",
+      "status": "reference_only",
+      "build_scope": "",
+      "validation_requirements": [
+        "object span readable",
+        "object relationship validation"
+      ],
+      "conflicts": []
+    },
+    {
+      "qualified_symbol": "stratum::bot::dumper::tamarin_structs::force::NAME_STRING_OFFSET",
+      "module_path": "stratum::bot::dumper::tamarin_structs::force",
+      "symbol": "NAME_STRING_OFFSET",
+      "value": 40,
+      "hex": "0x28",
+      "category": "field_offset",
+      "source_line": 1721,
+      "comment": "/ `\u00a7_-C2Z\u00a7` String \u2014 name (8B[0]).",
+      "status": "reference_only",
+      "build_scope": "",
+      "validation_requirements": [
+        "object span readable",
+        "object relationship validation"
+      ],
+      "conflicts": [
+        "stratum::bot::dumper::tamarin_structs::moving_platform::NAME_STRING_OFFSET",
+        "stratum::bot::dumper::tamarin_structs::multiname::NAME_STRING_OFFSET",
+        "stratum::bot::dumper::tamarin_structs::multiname_v2::NAME_STRING_OFFSET",
+        "stratum::bot::dumper::tamarin_structs::powertype::NAME_STRING_OFFSET"
+      ]
+    },
+    {
+      "qualified_symbol": "stratum::bot::dumper::tamarin_structs::moving_platform::NAME_STRING_OFFSET",
+      "module_path": "stratum::bot::dumper::tamarin_structs::moving_platform",
+      "symbol": "NAME_STRING_OFFSET",
+      "value": 192,
+      "hex": "0xC0",
+      "category": "field_offset",
+      "source_line": 2059,
+      "comment": "/ `\u00a7_-NT\u00a7` String (8B[2]). Platform string ID (parsed into `x5Q`).",
+      "status": "reference_only",
+      "build_scope": "",
+      "validation_requirements": [
+        "object span readable",
+        "object relationship validation"
+      ],
+      "conflicts": [
+        "stratum::bot::dumper::tamarin_structs::force::NAME_STRING_OFFSET",
+        "stratum::bot::dumper::tamarin_structs::multiname::NAME_STRING_OFFSET",
+        "stratum::bot::dumper::tamarin_structs::multiname_v2::NAME_STRING_OFFSET",
+        "stratum::bot::dumper::tamarin_structs::powertype::NAME_STRING_OFFSET"
+      ]
+    },
+    {
+      "qualified_symbol": "stratum::bot::dumper::tamarin_structs::powertype::NAME_STRING_OFFSET",
+      "module_path": "stratum::bot::dumper::tamarin_structs::powertype",
+      "symbol": "NAME_STRING_OFFSET",
+      "value": 832,
+      "hex": "0x340",
+      "category": "field_offset",
+      "source_line": 1571,
+      "comment": "/ `\u00a7_-z2a\u00a7` String (8B[2]). Power name/identifier.",
+      "status": "reference_only",
+      "build_scope": "",
+      "validation_requirements": [
+        "object span readable",
+        "object relationship validation"
+      ],
+      "conflicts": [
+        "stratum::bot::dumper::tamarin_structs::force::NAME_STRING_OFFSET",
+        "stratum::bot::dumper::tamarin_structs::moving_platform::NAME_STRING_OFFSET",
+        "stratum::bot::dumper::tamarin_structs::multiname::NAME_STRING_OFFSET",
+        "stratum::bot::dumper::tamarin_structs::multiname_v2::NAME_STRING_OFFSET"
+      ]
+    },
+    {
+      "qualified_symbol": "stratum::bot::dumper::tamarin_structs::string::BUFFER_OFFSET",
+      "module_path": "stratum::bot::dumper::tamarin_structs::string",
+      "symbol": "BUFFER_OFFSET",
+      "value": 16,
+      "hex": "0x10",
+      "category": "field_offset",
+      "source_line": 3834,
+      "comment": "/ / IMPORTANT: this Adobe AIR build does NOT use the classic open-source Tamarin / layout. The previous values (BUFFER=0x08, LENGTH=0x10, INLINE_DATA=0x14) / were taken from Tamarin headers but were wrong for this binary. Corrected below. / / **Legacy aliases kept for back-compat** \u2014 flagged DEPRECATED.",
+      "status": "reference_only",
+      "build_scope": "",
+      "validation_requirements": [
+        "object span readable",
+        "object relationship validation"
+      ],
+      "conflicts": []
+    },
+    {
+      "qualified_symbol": "stratum::bot::dumper::tamarin_structs::string::DATA_OFFSET",
+      "module_path": "stratum::bot::dumper::tamarin_structs::string",
+      "symbol": "DATA_OFFSET",
+      "value": 16,
+      "hex": "0x10",
+      "category": "field_offset",
+      "source_line": 3839,
+      "comment": "/ Pointer to character data \u2014 buffer base when inline, or chunk base when / external (with `+0x18` offset into chunk). Verified at `+0x10`.",
+      "status": "pinned_reference",
+      "build_scope": "",
+      "validation_requirements": [
+        "object span readable",
+        "object relationship validation"
+      ],
+      "conflicts": []
+    },
+    {
+      "qualified_symbol": "stratum::bot::dumper::tamarin_structs::string::EXTERNAL_CHUNK_OFFSET",
+      "module_path": "stratum::bot::dumper::tamarin_structs::string",
+      "symbol": "EXTERNAL_CHUNK_OFFSET",
+      "value": 24,
+      "hex": "0x18",
+      "category": "field_offset",
+      "source_line": 3842,
+      "comment": "/ External-chunk reference struct pointer (`Stringp[+0x18][+0x10]` = char-offset / into the chunk when flag bit 2 is set). Verified at `+0x18`.",
+      "status": "pinned_reference",
+      "build_scope": "",
+      "validation_requirements": [
+        "object span readable",
+        "object relationship validation"
+      ],
+      "conflicts": []
+    },
+    {
+      "qualified_symbol": "stratum::bot::dumper::tamarin_structs::string::FLAGS_OFFSET",
+      "module_path": "stratum::bot::dumper::tamarin_structs::string",
+      "symbol": "FLAGS_OFFSET",
+      "value": 36,
+      "hex": "0x24",
+      "category": "field_offset",
+      "source_line": 3847,
+      "comment": "/ Flag byte: bit 0 = 2-byte chars (UTF-16), bit 2 = external-chunk indirection. / Verified at `+0x24`.",
+      "status": "pinned_reference",
+      "build_scope": "",
+      "validation_requirements": [
+        "object span readable",
+        "object relationship validation"
+      ],
+      "conflicts": [
+        "stratum::bot::dumper::tamarin_structs::hashtable_bucket::FLAGS_OFFSET",
+        "stratum::bot::dumper::tamarin_structs::nav_node::FLAGS_OFFSET",
+        "stratum::bot::dumper::tamarin_structs::traits_v2::FLAGS_OFFSET"
+      ]
+    },
+    {
+      "qualified_symbol": "stratum::bot::dumper::tamarin_structs::string::INLINE_DATA_OFFSET",
+      "module_path": "stratum::bot::dumper::tamarin_structs::string",
+      "symbol": "INLINE_DATA_OFFSET",
+      "value": 20,
+      "hex": "0x14",
+      "category": "field_offset",
+      "source_line": 3836,
+      "comment": "",
+      "status": "reference_only",
+      "build_scope": "",
+      "validation_requirements": [
+        "object span readable",
+        "object relationship validation"
+      ],
+      "conflicts": []
+    },
+    {
+      "qualified_symbol": "stratum::bot::dumper::tamarin_structs::string::LENGTH_OFFSET",
+      "module_path": "stratum::bot::dumper::tamarin_structs::string",
+      "symbol": "LENGTH_OFFSET",
+      "value": 32,
+      "hex": "0x20",
+      "category": "field_offset",
+      "source_line": 3844,
+      "comment": "/ String length in characters (uint32). Verified at `+0x20`.",
+      "status": "pinned_reference",
+      "build_scope": "",
+      "validation_requirements": [
+        "object span readable",
+        "object relationship validation"
+      ],
+      "conflicts": []
+    },
+    {
+      "qualified_symbol": "stratum::bot::dumper::tamarin_structs::TRAITS_REGISTRY_OFFSET_FROM_ANCHOR",
+      "module_path": "stratum::bot::dumper::tamarin_structs",
+      "symbol": "TRAITS_REGISTRY_OFFSET_FROM_ANCHOR",
+      "value": 392,
+      "hex": "0x188",
+      "category": "field_offset",
+      "source_line": 3672,
+      "comment": "/ Root registry root for traits lookup. Reached via chain / `Toplevel[+0x20] \u2192 AvmCore[+0x08] \u2192 X[+0x08] \u2192 root[+0x188]`. / `Toplevel_resolveTraits` runs the lookup against this root for the qname's namespace set.",
+      "status": "reference_only",
+      "build_scope": "",
+      "validation_requirements": [
+        "object span readable",
+        "object relationship validation"
+      ],
+      "conflicts": []
+    },
+    {
+      "qualified_symbol": "stratum::bot::dumper::tamarin_structs::classclosure::CLS_TRAITS_OFFSET",
+      "module_path": "stratum::bot::dumper::tamarin_structs::classclosure",
+      "symbol": "CLS_TRAITS_OFFSET",
+      "value": 8,
+      "hex": "0x8",
+      "category": "field_offset",
+      "source_line": 3447,
+      "comment": "/ Pointer to Traits (\"cls\" in Tamarin terminology). \u2605 CE-verified.",
+      "status": "pinned_reference",
+      "build_scope": "",
+      "validation_requirements": [
+        "object span readable",
+        "object relationship validation"
+      ],
+      "conflicts": []
+    },
+    {
+      "qualified_symbol": "stratum::bot::dumper::tamarin_structs::namespace::TRAITS_HASHTABLE_OFFSET",
+      "module_path": "stratum::bot::dumper::tamarin_structs::namespace",
+      "symbol": "TRAITS_HASHTABLE_OFFSET",
+      "value": 24,
+      "hex": "0x18",
+      "category": "field_offset",
+      "source_line": 3664,
+      "comment": "/ Traits Hashtable at +0x18 (24) \u2014 holds qname \u2192 Traits binding for classes / registered in this namespace. IDA-verified (2026-05-11).",
+      "status": "pinned_reference",
+      "build_scope": "2026-05-11",
+      "validation_requirements": [
+        "object span readable",
+        "object relationship validation"
+      ],
+      "conflicts": [
+        "stratum::bot::dumper::tamarin_structs::namespace_v2::TRAITS_HASHTABLE_OFFSET"
+      ]
+    },
+    {
+      "qualified_symbol": "stratum::bot::dumper::tamarin_structs::scope_chain::TRAITS_ARRAY_OFFSET",
+      "module_path": "stratum::bot::dumper::tamarin_structs::scope_chain",
+      "symbol": "TRAITS_ARRAY_OFFSET",
+      "value": 32,
+      "hex": "0x20",
+      "category": "field_offset",
+      "source_line": 3729,
+      "comment": "/ Allocated traits array (size from `pool[+0x168]`).",
+      "status": "reference_only",
+      "build_scope": "",
+      "validation_requirements": [
+        "object span readable",
+        "object relationship validation"
+      ],
+      "conflicts": []
+    },
+    {
+      "qualified_symbol": "stratum::bot::dumper::tamarin_structs::script_object::DYNAMIC_PROPS_HT_OFFSET_IN_TRAITS",
+      "module_path": "stratum::bot::dumper::tamarin_structs::script_object",
+      "symbol": "DYNAMIC_PROPS_HT_OFFSET_IN_TRAITS",
+      "value": 244,
+      "hex": "0xF4",
+      "category": "field_offset",
+      "source_line": 3971,
+      "comment": "/ Dynamic-properties Hashtable slot offset is **per-class** \u2014 look up / at `traits[+0xF4]` to know where in the instance this Hashtable lives. / This module just declares the indirection; concrete offsets are dynamic.",
+      "status": "reference_only",
+      "build_scope": "",
+      "validation_requirements": [
+        "object span readable",
+        "object relationship validation"
+      ],
+      "conflicts": []
+    },
+    {
+      "qualified_symbol": "stratum::bot::dumper::tamarin_structs::traits::ATOM_COUNT_OFFSET",
+      "module_path": "stratum::bot::dumper::tamarin_structs::traits",
+      "symbol": "ATOM_COUNT_OFFSET",
+      "value": 0,
+      "hex": "0x0",
+      "category": "field_offset",
+      "source_line": 3800,
+      "comment": "",
+      "status": "pin_required",
+      "build_scope": "",
+      "validation_requirements": [
+        "object span readable",
+        "object relationship validation"
+      ],
+      "conflicts": []
+    },
+    {
+      "qualified_symbol": "stratum::bot::dumper::tamarin_structs::traits::DOUBLE_COUNT_OFFSET",
+      "module_path": "stratum::bot::dumper::tamarin_structs::traits",
+      "symbol": "DOUBLE_COUNT_OFFSET",
+      "value": 0,
+      "hex": "0x0",
+      "category": "field_offset",
+      "source_line": 3801,
+      "comment": "",
+      "status": "pin_required",
+      "build_scope": "",
+      "validation_requirements": [
+        "object span readable",
+        "object relationship validation"
+      ],
+      "conflicts": []
+    },
+    {
+      "qualified_symbol": "stratum::bot::dumper::tamarin_structs::traits::METHOD_COUNT_OFFSET",
+      "module_path": "stratum::bot::dumper::tamarin_structs::traits",
+      "symbol": "METHOD_COUNT_OFFSET",
+      "value": 0,
+      "hex": "0x0",
+      "category": "field_offset",
+      "source_line": 3795,
+      "comment": "/ Number of methods. PIN_REQUIRED.",
+      "status": "pin_required",
+      "build_scope": "",
+      "validation_requirements": [
+        "/ number of methods. pin_required.",
+        "object span readable",
+        "object relationship validation"
+      ],
+      "conflicts": []
+    },
+    {
+      "qualified_symbol": "stratum::bot::dumper::tamarin_structs::traits::METHOD_LIST_OFFSET",
+      "module_path": "stratum::bot::dumper::tamarin_structs::traits",
+      "symbol": "METHOD_LIST_OFFSET",
+      "value": 0,
+      "hex": "0x0",
+      "category": "field_offset",
+      "source_line": 3793,
+      "comment": "/ Pointer to method list array. PIN_REQUIRED.",
+      "status": "pin_required",
+      "build_scope": "",
+      "validation_requirements": [
+        "/ pointer to method list array. pin_required.",
+        "object span readable",
+        "object relationship validation"
+      ],
+      "conflicts": []
+    },
+    {
+      "qualified_symbol": "stratum::bot::dumper::tamarin_structs::traits::NAME_MULTINAME_OFFSET",
+      "module_path": "stratum::bot::dumper::tamarin_structs::traits",
+      "symbol": "NAME_MULTINAME_OFFSET",
+      "value": 0,
+      "hex": "0x0",
+      "category": "field_offset",
+      "source_line": 3787,
+      "comment": "/ Multiname pointer for the class's qname. PIN_REQUIRED.",
+      "status": "pin_required",
+      "build_scope": "",
+      "validation_requirements": [
+        "/ multiname pointer for the class's qname. pin_required.",
+        "object span readable",
+        "object relationship validation"
+      ],
+      "conflicts": [
+        "stratum::bot::dumper::tamarin_structs::methodinfo::NAME_MULTINAME_OFFSET",
+        "stratum::bot::dumper::tamarin_structs::slot::NAME_MULTINAME_OFFSET"
+      ]
+    },
+    {
+      "qualified_symbol": "stratum::bot::dumper::tamarin_structs::traits::SLOT_COUNT_OFFSET",
+      "module_path": "stratum::bot::dumper::tamarin_structs::traits",
+      "symbol": "SLOT_COUNT_OFFSET",
+      "value": 0,
+      "hex": "0x0",
+      "category": "slot_rva",
+      "source_line": 3791,
+      "comment": "/ Number of slots in the slot list. PIN_REQUIRED.",
+      "status": "pin_required",
+      "build_scope": "",
+      "validation_requirements": [
+        "/ number of slots in the slot list. pin_required.",
+        "RVA within module bounds",
+        "target page readable",
+        "pointer canonicality",
+        "independent cross-check"
+      ],
+      "conflicts": []
+    },
+    {
+      "qualified_symbol": "stratum::bot::dumper::tamarin_structs::traits::SLOT_LIST_OFFSET",
+      "module_path": "stratum::bot::dumper::tamarin_structs::traits",
+      "symbol": "SLOT_LIST_OFFSET",
+      "value": 0,
+      "hex": "0x0",
+      "category": "slot_rva",
+      "source_line": 3789,
+      "comment": "/ Pointer to slot list array. PIN_REQUIRED.",
+      "status": "pin_required",
+      "build_scope": "",
+      "validation_requirements": [
+        "/ pointer to slot list array. pin_required.",
+        "RVA within module bounds",
+        "target page readable",
+        "pointer canonicality",
+        "independent cross-check"
+      ],
+      "conflicts": []
+    },
+    {
+      "qualified_symbol": "stratum::bot::dumper::tamarin_structs::traits::SUPER_TRAITS_OFFSET",
+      "module_path": "stratum::bot::dumper::tamarin_structs::traits",
+      "symbol": "SUPER_TRAITS_OFFSET",
+      "value": 0,
+      "hex": "0x0",
+      "category": "field_offset",
+      "source_line": 3797,
+      "comment": "/ Super Traits pointer (NULL for Object). PIN_REQUIRED.",
+      "status": "pin_required",
+      "build_scope": "",
+      "validation_requirements": [
+        "/ super traits pointer (null for object). pin_required.",
+        "object span readable",
+        "object relationship validation"
+      ],
+      "conflicts": [
+        "stratum::bot::dumper::tamarin_structs::traits_v2::SUPER_TRAITS_OFFSET"
+      ]
+    },
+    {
+      "qualified_symbol": "stratum::bot::dumper::tamarin_structs::traits::U32_COUNT_OFFSET",
+      "module_path": "stratum::bot::dumper::tamarin_structs::traits",
+      "symbol": "U32_COUNT_OFFSET",
+      "value": 0,
+      "hex": "0x0",
+      "category": "field_offset",
+      "source_line": 3799,
+      "comment": "/ Per-class pool counts (u32 / atom / NUM). PIN_REQUIRED.",
+      "status": "pin_required",
+      "build_scope": "",
+      "validation_requirements": [
+        "/ per-class pool counts (u32 / atom / num). pin_required.",
+        "object span readable",
+        "object relationship validation"
+      ],
+      "conflicts": []
+    },
+    {
+      "qualified_symbol": "stratum::bot::dumper::tamarin_structs::traits_v2::CLASS_CLOSURE_OFFSET",
+      "module_path": "stratum::bot::dumper::tamarin_structs::traits_v2",
+      "symbol": "CLASS_CLOSURE_OFFSET",
+      "value": 40,
+      "hex": "0x28",
+      "category": "field_offset",
+      "source_line": 3884,
+      "comment": "/ ClassClosure / instance-ctor (used by `Traits_resolveSlotForMultiname` / via `sub_180134004(avmcore, traits[+0x28], multiname)`).",
+      "status": "reference_only",
+      "build_scope": "",
+      "validation_requirements": [
+        "object span readable",
+        "object relationship validation"
+      ],
+      "conflicts": []
+    },
+    {
+      "qualified_symbol": "stratum::bot::dumper::tamarin_structs::traits_v2::COMBINED_SLOT_INDEX_OFFSET",
+      "module_path": "stratum::bot::dumper::tamarin_structs::traits_v2",
+      "symbol": "COMBINED_SLOT_INDEX_OFFSET",
+      "value": 200,
+      "hex": "0xC8",
+      "category": "slot_rva",
+      "source_line": 3890,
+      "comment": "/ Cached combined slot index (includes inherited). Built lazily by / `Traits_get_or_build_combined_slot_index`.",
+      "status": "reference_only",
+      "build_scope": "",
+      "validation_requirements": [
+        "RVA within module bounds",
+        "target page readable",
+        "pointer canonicality",
+        "independent cross-check"
+      ],
+      "conflicts": []
+    },
+    {
+      "qualified_symbol": "stratum::bot::dumper::tamarin_structs::traits_v2::FLAGS_OFFSET",
+      "module_path": "stratum::bot::dumper::tamarin_structs::traits_v2",
+      "symbol": "FLAGS_OFFSET",
+      "value": 256,
+      "hex": "0x100",
+      "category": "field_offset",
+      "source_line": 3892,
+      "comment": "/ Flags (uint32). Bit 0x02 = \"finalized\" / \"has combined index\", others TBD.",
+      "status": "reference_only",
+      "build_scope": "",
+      "validation_requirements": [
+        "object span readable",
+        "object relationship validation"
+      ],
+      "conflicts": [
+        "stratum::bot::dumper::tamarin_structs::hashtable_bucket::FLAGS_OFFSET",
+        "stratum::bot::dumper::tamarin_structs::nav_node::FLAGS_OFFSET",
+        "stratum::bot::dumper::tamarin_structs::string::FLAGS_OFFSET"
+      ]
+    },
+    {
+      "qualified_symbol": "stratum::bot::dumper::tamarin_structs::traits_v2::SLOT_ARRAY_OFFSET",
+      "module_path": "stratum::bot::dumper::tamarin_structs::traits_v2",
+      "symbol": "SLOT_ARRAY_OFFSET",
+      "value": 120,
+      "hex": "0x78",
+      "category": "slot_rva",
+      "source_line": 3887,
+      "comment": "/ Method/slot entry array (atom-indexed). Used as / `traits[+0x78 + 8*(atom>>3)]` for slot lookup.",
+      "status": "reference_only",
+      "build_scope": "",
+      "validation_requirements": [
+        "RVA within module bounds",
+        "target page readable",
+        "pointer canonicality",
+        "independent cross-check"
+      ],
+      "conflicts": []
+    },
+    {
+      "qualified_symbol": "stratum::bot::dumper::tamarin_structs::traits_v2::SLOT_INDEX_HASHTABLE_OFFSET",
+      "module_path": "stratum::bot::dumper::tamarin_structs::traits_v2",
+      "symbol": "SLOT_INDEX_HASHTABLE_OFFSET",
+      "value": 32,
+      "hex": "0x20",
+      "category": "slot_rva",
+      "source_line": 3881,
+      "comment": "/ Slot index Hashtable (this-class-only slots, keyed by Multiname). / Walked along the super-chain by `Traits_findSlotByName_walk_super`.",
+      "status": "reference_only",
+      "build_scope": "",
+      "validation_requirements": [
+        "RVA within module bounds",
+        "target page readable",
+        "pointer canonicality",
+        "independent cross-check"
+      ],
+      "conflicts": []
+    },
+    {
+      "qualified_symbol": "stratum::bot::dumper::tamarin_structs::traits_v2::SUPER_TRAITS_OFFSET",
+      "module_path": "stratum::bot::dumper::tamarin_structs::traits_v2",
+      "symbol": "SUPER_TRAITS_OFFSET",
+      "value": 24,
+      "hex": "0x18",
+      "category": "field_offset",
+      "source_line": 3878,
+      "comment": "/ Super traits pointer (walks the class-inheritance chain).",
+      "status": "reference_only",
+      "build_scope": "",
+      "validation_requirements": [
+        "object span readable",
+        "object relationship validation"
+      ],
+      "conflicts": [
+        "stratum::bot::dumper::tamarin_structs::traits::SUPER_TRAITS_OFFSET"
+      ]
+    },
+    {
+      "qualified_symbol": "stratum::bot::dumper::tamarin_structs::traits_v3::KIND_BYTE_OFFSET",
+      "module_path": "stratum::bot::dumper::tamarin_structs::traits_v3",
+      "symbol": "KIND_BYTE_OFFSET",
+      "value": 253,
+      "hex": "0xFD",
+      "category": "field_offset",
+      "source_line": 4032,
+      "comment": "/ `kind` byte at +0xFD: known values include 3 = \"script\", 7 = \"interface\".",
+      "status": "reference_only",
+      "build_scope": "",
+      "validation_requirements": [
+        "object span readable",
+        "object relationship validation"
+      ],
+      "conflicts": []
+    },
+    {
+      "qualified_symbol": "stratum::bot::dumper::tamarin_structs::traits_v3::LOAD_FACTOR_POW2_OFFSET",
+      "module_path": "stratum::bot::dumper::tamarin_structs::traits_v3",
+      "symbol": "LOAD_FACTOR_POW2_OFFSET",
+      "value": 254,
+      "hex": "0xFE",
+      "category": "field_offset",
+      "source_line": 4035,
+      "comment": "/ `load_factor_pow2` exponent byte at +0xFE \u2014 computed lazily; bucket capacity / of the TraitsBindings is `1 << this`. Set to 0 means \"compute on first access\".",
+      "status": "reference_only",
+      "build_scope": "",
+      "validation_requirements": [
+        "object span readable",
+        "object relationship validation"
+      ],
+      "conflicts": []
+    },
+    {
+      "qualified_symbol": "stratum::bot::dumper::tamarin_structs::traits_v3::QNAME_OFFSET",
+      "module_path": "stratum::bot::dumper::tamarin_structs::traits_v3",
+      "symbol": "QNAME_OFFSET",
+      "value": 136,
+      "hex": "0x88",
+      "category": "field_offset",
+      "source_line": 4024,
+      "comment": "/ \"Multiname / qname / class name\" pointer at +0x88 (used in script-class / path of build).",
+      "status": "reference_only",
+      "build_scope": "",
+      "validation_requirements": [
+        "object span readable",
+        "object relationship validation"
+      ],
+      "conflicts": []
+    },
+    {
+      "qualified_symbol": "stratum::bot::dumper::tamarin_structs::traits_v3::SCRIPT_INDEX_OFFSET",
+      "module_path": "stratum::bot::dumper::tamarin_structs::traits_v3",
+      "symbol": "SCRIPT_INDEX_OFFSET",
+      "value": 176,
+      "hex": "0xB0",
+      "category": "field_offset",
+      "source_line": 4028,
+      "comment": "/ Script index or method-pool ref at +0xB0 (176).",
+      "status": "reference_only",
+      "build_scope": "",
+      "validation_requirements": [
+        "object span readable",
+        "object relationship validation"
+      ],
+      "conflicts": []
+    },
+    {
+      "qualified_symbol": "stratum::bot::dumper::tamarin_structs::traits_v3::SLOT_COUNT_U16_OFFSET",
+      "module_path": "stratum::bot::dumper::tamarin_structs::traits_v3",
+      "symbol": "SLOT_COUNT_U16_OFFSET",
+      "value": 240,
+      "hex": "0xF0",
+      "category": "slot_rva",
+      "source_line": 4030,
+      "comment": "/ `slot_count` (uint16) at +0xF0. Used as `4 * count`.",
+      "status": "reference_only",
+      "build_scope": "",
+      "validation_requirements": [
+        "RVA within module bounds",
+        "target page readable",
+        "pointer canonicality",
+        "independent cross-check"
+      ],
+      "conflicts": []
+    },
+    {
+      "qualified_symbol": "stratum::bot::dumper::tamarin_structs::traits_v3::SLOT_INIT_OFFSET",
+      "module_path": "stratum::bot::dumper::tamarin_structs::traits_v3",
+      "symbol": "SLOT_INIT_OFFSET",
+      "value": 152,
+      "hex": "0x98",
+      "category": "slot_rva",
+      "source_line": 4026,
+      "comment": "/ Initial slot value at +0x98 \u2014 used in TraitsBindings merging.",
+      "status": "reference_only",
+      "build_scope": "",
+      "validation_requirements": [
+        "RVA within module bounds",
+        "target page readable",
+        "pointer canonicality",
+        "independent cross-check"
+      ],
+      "conflicts": []
+    },
+    {
+      "qualified_symbol": "stratum::bot::dumper::tamarin_structs::traits_v3::SUPER_ALT_OFFSET",
+      "module_path": "stratum::bot::dumper::tamarin_structs::traits_v3",
+      "symbol": "SUPER_ALT_OFFSET",
+      "value": 16,
+      "hex": "0x10",
+      "category": "field_offset",
+      "source_line": 4021,
+      "comment": "/ Super-traits pointer \u2014 used by `Traits_buildTraitsBindings` for inheritance / walk. May be the same as `traits_v2::SUPER_TRAITS_OFFSET` (+0x18); both / access patterns observed.",
+      "status": "reference_only",
+      "build_scope": "",
+      "validation_requirements": [
+        "object span readable",
+        "object relationship validation"
+      ],
+      "conflicts": []
+    },
+    {
+      "qualified_symbol": "stratum::bot::dumper::tamarin_structs::GS_PLAYER_VECTOR_OFFSET",
+      "module_path": "stratum::bot::dumper::tamarin_structs",
+      "symbol": "GS_PLAYER_VECTOR_OFFSET",
+      "value": 1400,
+      "hex": "0x578",
+      "category": "field_offset",
+      "source_line": 1432,
+      "comment": "/ GS \u2192 Player Vector (\u00a7_-F1B\u00a7, Vector.<\u00a7_-S5s\u00a7>). All active players in match. / Live-verified: length=2 with both Player addresses. NOT platforms!",
+      "status": "pinned_reference",
+      "build_scope": "",
+      "validation_requirements": [
+        "object span readable",
+        "object relationship validation"
+      ],
+      "conflicts": []
+    },
+    {
+      "qualified_symbol": "stratum::bot::dumper::tamarin_structs::ai_controller::NAV_PATH_VECTOR_OFFSET",
+      "module_path": "stratum::bot::dumper::tamarin_structs::ai_controller",
+      "symbol": "NAV_PATH_VECTOR_OFFSET",
+      "value": 304,
+      "hex": "0x130",
+      "category": "field_offset",
+      "source_line": 3287,
+      "comment": "/ `\u00a7_-b5C\u00a7` Vector.<NavNode> (8B[4]). Pathfinding waypoint list.",
+      "status": "reference_only",
+      "build_scope": "",
+      "validation_requirements": [
+        "object span readable",
+        "object relationship validation"
+      ],
+      "conflicts": []
+    },
+    {
+      "qualified_symbol": "stratum::bot::dumper::tamarin_structs::anim_root::FRAMES_VECTOR_FIELD",
+      "module_path": "stratum::bot::dumper::tamarin_structs::anim_root",
+      "symbol": "FRAMES_VECTOR_FIELD",
+      "value": 0,
+      "hex": "0x0",
+      "category": "constant",
+      "source_line": 2942,
+      "comment": "/ `\u00a7_-r1Y\u00a7` Vector<Frame>. **\u2605 Master Frame Vector**.",
+      "status": "pin_required",
+      "build_scope": "",
+      "validation_requirements": [],
+      "conflicts": []
+    },
+    {
+      "qualified_symbol": "stratum::bot::dumper::tamarin_structs::class_sizes::VECTOR3D_OBJECT",
+      "module_path": "stratum::bot::dumper::tamarin_structs::class_sizes",
+      "symbol": "VECTOR3D_OBJECT",
+      "value": 64,
+      "hex": "0x40",
+      "category": "constant",
+      "source_line": 1765,
+      "comment": "",
+      "status": "reference_only",
+      "build_scope": "",
+      "validation_requirements": [],
+      "conflicts": []
+    },
+    {
+      "qualified_symbol": "stratum::bot::dumper::tamarin_structs::collision_rect::NORMAL_VECTOR_OFFSET",
+      "module_path": "stratum::bot::dumper::tamarin_structs::collision_rect",
+      "symbol": "NORMAL_VECTOR_OFFSET",
+      "value": 192,
+      "hex": "0xC0",
+      "category": "field_offset",
+      "source_line": 2189,
+      "comment": "/ `\u00a7_-c4I\u00a7` Point (8B[1]). **Normal vector** \u2014 pre-normalized; `c4I.y < 0` / means \"floor-like normal (points up)\".",
+      "status": "reference_only",
+      "build_scope": "",
+      "validation_requirements": [
+        "object span readable",
+        "object relationship validation"
+      ],
+      "conflicts": []
+    },
+    {
+      "qualified_symbol": "stratum::bot::dumper::tamarin_structs::companion_state_machine::PATH_VECTOR_FIELD",
+      "module_path": "stratum::bot::dumper::tamarin_structs::companion_state_machine",
+      "symbol": "PATH_VECTOR_FIELD",
+      "value": 0,
+      "hex": "0x0",
+      "category": "constant",
+      "source_line": 2535,
+      "comment": "/ `\u00a7_-b5C\u00a7` Vector<NavNode>. Queued path (same slug as AI controller +0x130).",
+      "status": "pin_required",
+      "build_scope": "",
+      "validation_requirements": [],
+      "conflicts": []
+    },
+    {
+      "qualified_symbol": "stratum::bot::dumper::tamarin_structs::gamesession::GFX_WRAPPERS_VECTOR_OFFSET",
+      "module_path": "stratum::bot::dumper::tamarin_structs::gamesession",
+      "symbol": "GFX_WRAPPERS_VECTOR_OFFSET",
+      "value": 1712,
+      "hex": "0x6B0",
+      "category": "field_offset",
+      "source_line": 824,
+      "comment": "/ `\u00a7_-N6O\u00a7` Vector of graphics wrappers (8B[134], Vector.<\u00a7_-G6u\u00a7>). / All \u00a7_-G6u\u00a7 instances created with non-`param4=true` push themselves / onto this on construction (\u00a7_-G6u\u00a7.as:88).",
+      "status": "reference_only",
+      "build_scope": "",
+      "validation_requirements": [
+        "object span readable",
+        "object relationship validation"
+      ],
+      "conflicts": []
+    },
+    {
+      "qualified_symbol": "stratum::bot::dumper::tamarin_structs::gamesession::PLAYERS_VECTOR_OFFSET",
+      "module_path": "stratum::bot::dumper::tamarin_structs::gamesession",
+      "symbol": "PLAYERS_VECTOR_OFFSET",
+      "value": 1392,
+      "hex": "0x570",
+      "category": "field_offset",
+      "source_line": 816,
+      "comment": "/ `\u00a7_-c5o\u00a7` Players Vector. **The canonical players-list pointer.** / Type `Vector.<\u00a7_-a3a\u00a7>` allocated at `\u00a7_-6N\u00a7.as:6810` with / `\u00a7_-c5o\u00a7 = new Vector.<\u00a7_-a3a\u00a7>()`. Each Player joins by appending. / Matches the prediction at concept-static-player-pointer-chain.",
+      "status": "reference_only",
+      "build_scope": "",
+      "validation_requirements": [
+        "object span readable",
+        "object relationship validation"
+      ],
+      "conflicts": []
+    },
+    {
+      "qualified_symbol": "stratum::bot::dumper::tamarin_structs::herotype::ALT_COSTUMES_VECTOR_OFFSET",
+      "module_path": "stratum::bot::dumper::tamarin_structs::herotype",
+      "symbol": "ALT_COSTUMES_VECTOR_OFFSET",
+      "value": 312,
+      "hex": "0x138",
+      "category": "field_offset",
+      "source_line": 1658,
+      "comment": "/ `\u00a7_-F3p\u00a7` (8B[26], Vector.<CostumeType>). Alt-costumes Vector.",
+      "status": "reference_only",
+      "build_scope": "",
+      "validation_requirements": [
+        "object span readable",
+        "object relationship validation"
+      ],
+      "conflicts": []
+    },
+    {
+      "qualified_symbol": "stratum::bot::dumper::tamarin_structs::herotype::COSTUMES_VECTOR_OFFSET",
+      "module_path": "stratum::bot::dumper::tamarin_structs::herotype",
+      "symbol": "COSTUMES_VECTOR_OFFSET",
+      "value": 304,
+      "hex": "0x130",
+      "category": "field_offset",
+      "source_line": 1656,
+      "comment": "/ `\u00a7_-s3Z\u00a7` (8B[25], Vector.<CostumeType>). Default costumes list.",
+      "status": "reference_only",
+      "build_scope": "",
+      "validation_requirements": [
+        "object span readable",
+        "object relationship validation"
+      ],
+      "conflicts": []
+    },
+    {
+      "qualified_symbol": "stratum::bot::dumper::tamarin_structs::input_device_keyboard::KEY_CODES_VECTOR_OFFSET",
+      "module_path": "stratum::bot::dumper::tamarin_structs::input_device_keyboard",
+      "symbol": "KEY_CODES_VECTOR_OFFSET",
+      "value": 128,
+      "hex": "0x80",
+      "category": "field_offset",
+      "source_line": 3343,
+      "comment": "/ `\u00a7_-42W\u00a7` Vector.<uint> (8B[6]). Probably key codes.",
+      "status": "reference_only",
+      "build_scope": "",
+      "validation_requirements": [
+        "object span readable",
+        "object relationship validation"
+      ],
+      "conflicts": []
+    },
+    {
+      "qualified_symbol": "stratum::bot::dumper::tamarin_structs::input_device_keyboard::KEY_NAMES_VECTOR_OFFSET",
+      "module_path": "stratum::bot::dumper::tamarin_structs::input_device_keyboard",
+      "symbol": "KEY_NAMES_VECTOR_OFFSET",
+      "value": 120,
+      "hex": "0x78",
+      "category": "field_offset",
+      "source_line": 3341,
+      "comment": "/ `\u00a7_-A3b\u00a7` Vector.<String> (8B[5]). Probably key names.",
+      "status": "reference_only",
+      "build_scope": "",
+      "validation_requirements": [
+        "object span readable",
+        "object relationship validation"
+      ],
+      "conflicts": []
+    },
+    {
+      "qualified_symbol": "stratum::bot::dumper::tamarin_structs::inputchannelstore::DATA_VECTOR_OFFSET",
+      "module_path": "stratum::bot::dumper::tamarin_structs::inputchannelstore",
+      "symbol": "DATA_VECTOR_OFFSET",
+      "value": 40,
+      "hex": "0x28",
+      "category": "field_offset",
+      "source_line": 791,
+      "comment": "/ `\u00a7_-EM\u00a7` Vector.<Number> data storage. Length is always 128. Each slot / is a 64-bit IEEE-754 double holding the actual channel value (X / position, Y position, velocities, attacks, etc.).",
+      "status": "reference_only",
+      "build_scope": "",
+      "validation_requirements": [
+        "object span readable",
+        "object relationship validation"
+      ],
+      "conflicts": []
+    },
+    {
+      "qualified_symbol": "stratum::bot::dumper::tamarin_structs::inputchannelstore::PERMUTATION_VECTOR_OFFSET",
+      "module_path": "stratum::bot::dumper::tamarin_structs::inputchannelstore",
+      "symbol": "PERMUTATION_VECTOR_OFFSET",
+      "value": 32,
+      "hex": "0x20",
+      "category": "field_offset",
+      "source_line": 787,
+      "comment": "/ `\u00a7_-66d\u00a7` Vector.<uint> permutation. Maps caller-supplied channel ID / (0..127) to the actual storage slot in `DATA_VECTOR_OFFSET`. Length is / caller-supplied at construction (Brawlhalla passes 128).",
+      "status": "reference_only",
+      "build_scope": "",
+      "validation_requirements": [
+        "object span readable",
+        "object relationship validation"
+      ],
+      "conflicts": []
+    },
+    {
+      "qualified_symbol": "stratum::bot::dumper::tamarin_structs::item_manager::ITEMS_VECTOR_OFFSET",
+      "module_path": "stratum::bot::dumper::tamarin_structs::item_manager",
+      "symbol": "ITEMS_VECTOR_OFFSET",
+      "value": 72,
+      "hex": "0x48",
+      "category": "field_offset",
+      "source_line": 1501,
+      "comment": "/ `\u00a7_-M5f\u00a7` Vector.<\u00a7_-j4B\u00a7> \u2014 all items currently on stage.",
+      "status": "reference_only",
+      "build_scope": "",
+      "validation_requirements": [
+        "object span readable",
+        "object relationship validation"
+      ],
+      "conflicts": []
+    },
+    {
+      "qualified_symbol": "stratum::bot::dumper::tamarin_structs::moving_platform::ENABLED_PER_SEG_VECTOR_OFFSET",
+      "module_path": "stratum::bot::dumper::tamarin_structs::moving_platform",
+      "symbol": "ENABLED_PER_SEG_VECTOR_OFFSET",
+      "value": 184,
+      "hex": "0xB8",
+      "category": "field_offset",
+      "source_line": 2057,
+      "comment": "/ `\u00a7_-T6x\u00a7` Vector.<Boolean> (8B[1]). Per-segment \"enabled\" flags.",
+      "status": "reference_only",
+      "build_scope": "",
+      "validation_requirements": [
+        "object span readable",
+        "object relationship validation"
+      ],
+      "conflicts": []
+    },
+    {
+      "qualified_symbol": "stratum::bot::dumper::tamarin_structs::moving_platform::NAV_NODES_VECTOR_OFFSET",
+      "module_path": "stratum::bot::dumper::tamarin_structs::moving_platform",
+      "symbol": "NAV_NODES_VECTOR_OFFSET",
+      "value": 224,
+      "hex": "0xE0",
+      "category": "field_offset",
+      "source_line": 2068,
+      "comment": "/ `\u00a7_-b4O\u00a7` Vector.<NavNode> (8B[6]). **NavNodes attached to this platform** / \u2014 re-positioned each frame via `\u00a7_-m39\u00a7`.",
+      "status": "reference_only",
+      "build_scope": "",
+      "validation_requirements": [
+        "object span readable",
+        "object relationship validation"
+      ],
+      "conflicts": []
+    },
+    {
+      "qualified_symbol": "stratum::bot::dumper::tamarin_structs::moving_platform::ROTATIONS_VECTOR_OFFSET",
+      "module_path": "stratum::bot::dumper::tamarin_structs::moving_platform",
+      "symbol": "ROTATIONS_VECTOR_OFFSET",
+      "value": 176,
+      "hex": "0xB0",
+      "category": "field_offset",
+      "source_line": 2055,
+      "comment": "/ `\u00a7_-x4A\u00a7` Vector.<Number> (8B[0]). Rotation angles per path-segment.",
+      "status": "reference_only",
+      "build_scope": "",
+      "validation_requirements": [
+        "object span readable",
+        "object relationship validation"
+      ],
+      "conflicts": []
+    },
+    {
+      "qualified_symbol": "stratum::bot::dumper::tamarin_structs::nav_node::NEIGHBORS_VECTOR_OFFSET",
+      "module_path": "stratum::bot::dumper::tamarin_structs::nav_node",
+      "symbol": "NEIGHBORS_VECTOR_OFFSET",
+      "value": 184,
+      "hex": "0xB8",
+      "category": "field_offset",
+      "source_line": 2006,
+      "comment": "/ `\u00a7_-i1o\u00a7` Vector.<uint> (8B[1]). **Neighbor-edge list** \u2014 low 16 bits / of each entry is neighbor node ID; bits 16..21 are direction flags / packed by `\u00a7_-L54\u00a7()`.",
+      "status": "reference_only",
+      "build_scope": "",
+      "validation_requirements": [
+        "object span readable",
+        "object relationship validation"
+      ],
+      "conflicts": []
+    },
+    {
+      "qualified_symbol": "stratum::bot::dumper::tamarin_structs::powertype::HIT_FRAMES_VECTOR_OFFSET",
+      "module_path": "stratum::bot::dumper::tamarin_structs::powertype",
+      "symbol": "HIT_FRAMES_VECTOR_OFFSET",
+      "value": 816,
+      "hex": "0x330",
+      "category": "field_offset",
+      "source_line": 1569,
+      "comment": "/ First 8B-pool slot: Vector.<int> hit-frame indices (when the hitbox / activates during the move animation).",
+      "status": "reference_only",
+      "build_scope": "",
+      "validation_requirements": [
+        "object span readable",
+        "object relationship validation"
+      ],
+      "conflicts": []
+    },
+    {
+      "qualified_symbol": "stratum::bot::dumper::tamarin_structs::vector_unpinned::CAPACITY_OFFSET_HINT",
+      "module_path": "stratum::bot::dumper::tamarin_structs::vector_unpinned",
+      "symbol": "CAPACITY_OFFSET_HINT",
+      "value": 36,
+      "hex": "0x24",
+      "category": "field_offset",
+      "source_line": 3438,
+      "comment": "/ Best-guess capacity offset (uint32). VERIFY EMPIRICALLY.",
+      "status": "reference_only",
+      "build_scope": "",
+      "validation_requirements": [
+        "/ best-guess capacity offset (uint32). verify empirically.",
+        "object span readable",
+        "object relationship validation"
+      ],
+      "conflicts": []
+    },
+    {
+      "qualified_symbol": "stratum::bot::dumper::tamarin_structs::vector_unpinned::DATA_PTR_OFFSET_HINT",
+      "module_path": "stratum::bot::dumper::tamarin_structs::vector_unpinned",
+      "symbol": "DATA_PTR_OFFSET_HINT",
+      "value": 24,
+      "hex": "0x18",
+      "category": "field_offset",
+      "source_line": 3434,
+      "comment": "/ Best-guess data pointer offset (T* m_data). VERIFY EMPIRICALLY.",
+      "status": "reference_only",
+      "build_scope": "",
+      "validation_requirements": [
+        "/ best-guess data pointer offset (t* m_data). verify empirically.",
+        "object span readable",
+        "object relationship validation"
+      ],
+      "conflicts": []
+    },
+    {
+      "qualified_symbol": "stratum::bot::dumper::tamarin_structs::vector_unpinned::LENGTH_OFFSET_HINT",
+      "module_path": "stratum::bot::dumper::tamarin_structs::vector_unpinned",
+      "symbol": "LENGTH_OFFSET_HINT",
+      "value": 32,
+      "hex": "0x20",
+      "category": "field_offset",
+      "source_line": 3436,
+      "comment": "/ Best-guess length offset (uint32). VERIFY EMPIRICALLY.",
+      "status": "reference_only",
+      "build_scope": "",
+      "validation_requirements": [
+        "/ best-guess length offset (uint32). verify empirically.",
+        "object span readable",
+        "object relationship validation"
+      ],
+      "conflicts": []
+    },
+    {
+      "qualified_symbol": "stratum::bot::dumper::tamarin_structs::vector_unpinned::PINNED",
+      "module_path": "stratum::bot::dumper::tamarin_structs::vector_unpinned",
+      "symbol": "PINNED",
+      "value": 0,
+      "hex": "0x0",
+      "category": "constant",
+      "source_line": 3440,
+      "comment": "/ Sentinel: this module's constants are unverified.",
+      "status": "pinned_reference",
+      "build_scope": "",
+      "validation_requirements": [],
+      "conflicts": []
+    },
+    {
+      "qualified_symbol": "stratum::bot::dumper::tamarin_structs::PLAYER_VTABLE_RVA",
+      "module_path": "stratum::bot::dumper::tamarin_structs",
+      "symbol": "PLAYER_VTABLE_RVA",
+      "value": 13908960,
+      "hex": "0xD43BE0",
+      "category": "vtable_rva",
+      "source_line": 92,
+      "comment": "/ Player class (\u00a7_-X4G\u00a7) vtable RVA inside AIR.dll. / IDA-verified 2026-06-17 (Aurus patch 10.08): live Players still use 0xD43BE0. / (0xD63E58 is a template/phantom Player, not live.)",
+      "status": "pinned_reference",
+      "build_scope": "AIR.dll | 2026-06-17",
+      "validation_requirements": [
+        "RVA within module bounds",
+        "first vtable entries point into executable module regions",
+        "historical vtable RVA is supporting evidence only"
+      ],
+      "conflicts": []
+    },
+    {
+      "qualified_symbol": "stratum::bot::dumper::tamarin_structs::avmglue_class_manifest::VTABLE_OFFSET",
+      "module_path": "stratum::bot::dumper::tamarin_structs::avmglue_class_manifest",
+      "symbol": "VTABLE_OFFSET",
+      "value": 0,
+      "hex": "0x0",
+      "category": "vtable_rva",
+      "source_line": 3706,
+      "comment": "/ Vtable pointer.",
+      "status": "pin_required",
+      "build_scope": "",
+      "validation_requirements": [
+        "RVA within module bounds",
+        "first vtable entries point into executable module regions",
+        "historical vtable RVA is supporting evidence only"
+      ],
+      "conflicts": [
+        "stratum::bot::dumper::tamarin_structs::classclosure::VTABLE_OFFSET",
+        "stratum::bot::dumper::tamarin_structs::component_factory::VTABLE_OFFSET",
+        "stratum::bot::dumper::tamarin_structs::constantpool::VTABLE_OFFSET",
+        "stratum::bot::dumper::tamarin_structs::heap_hashtable::VTABLE_OFFSET",
+        "stratum::bot::dumper::tamarin_structs::playeravmcore::VTABLE_OFFSET",
+        "stratum::bot::dumper::tamarin_structs::playertoplevel::VTABLE_OFFSET",
+        "stratum::bot::dumper::tamarin_structs::scope_chain::VTABLE_OFFSET",
+        "stratum::bot::dumper::tamarin_structs::script_object::VTABLE_OFFSET",
+        "stratum::bot::dumper::tamarin_structs::scriptplayer::VTABLE_OFFSET",
+        "stratum::bot::dumper::tamarin_structs::vector_unpinned::VTABLE_OFFSET"
+      ]
+    },
+    {
+      "qualified_symbol": "stratum::bot::dumper::tamarin_structs::component_factory::VTABLE_OFFSET",
+      "module_path": "stratum::bot::dumper::tamarin_structs::component_factory",
+      "symbol": "VTABLE_OFFSET",
+      "value": 0,
+      "hex": "0x0",
+      "category": "vtable_rva",
+      "source_line": 3756,
+      "comment": "",
+      "status": "pin_required",
+      "build_scope": "",
+      "validation_requirements": [
+        "RVA within module bounds",
+        "first vtable entries point into executable module regions",
+        "historical vtable RVA is supporting evidence only"
+      ],
+      "conflicts": [
+        "stratum::bot::dumper::tamarin_structs::avmglue_class_manifest::VTABLE_OFFSET",
+        "stratum::bot::dumper::tamarin_structs::classclosure::VTABLE_OFFSET",
+        "stratum::bot::dumper::tamarin_structs::constantpool::VTABLE_OFFSET",
+        "stratum::bot::dumper::tamarin_structs::heap_hashtable::VTABLE_OFFSET",
+        "stratum::bot::dumper::tamarin_structs::playeravmcore::VTABLE_OFFSET",
+        "stratum::bot::dumper::tamarin_structs::playertoplevel::VTABLE_OFFSET",
+        "stratum::bot::dumper::tamarin_structs::scope_chain::VTABLE_OFFSET",
+        "stratum::bot::dumper::tamarin_structs::script_object::VTABLE_OFFSET",
+        "stratum::bot::dumper::tamarin_structs::scriptplayer::VTABLE_OFFSET",
+        "stratum::bot::dumper::tamarin_structs::vector_unpinned::VTABLE_OFFSET"
+      ]
+    },
+    {
+      "qualified_symbol": "stratum::bot::dumper::tamarin_structs::constantpool::VTABLE_OFFSET",
+      "module_path": "stratum::bot::dumper::tamarin_structs::constantpool",
+      "symbol": "VTABLE_OFFSET",
+      "value": 0,
+      "hex": "0x0",
+      "category": "vtable_rva",
+      "source_line": 3741,
+      "comment": "/ Vtable pointer.",
+      "status": "pin_required",
+      "build_scope": "",
+      "validation_requirements": [
+        "RVA within module bounds",
+        "first vtable entries point into executable module regions",
+        "historical vtable RVA is supporting evidence only"
+      ],
+      "conflicts": [
+        "stratum::bot::dumper::tamarin_structs::avmglue_class_manifest::VTABLE_OFFSET",
+        "stratum::bot::dumper::tamarin_structs::classclosure::VTABLE_OFFSET",
+        "stratum::bot::dumper::tamarin_structs::component_factory::VTABLE_OFFSET",
+        "stratum::bot::dumper::tamarin_structs::heap_hashtable::VTABLE_OFFSET",
+        "stratum::bot::dumper::tamarin_structs::playeravmcore::VTABLE_OFFSET",
+        "stratum::bot::dumper::tamarin_structs::playertoplevel::VTABLE_OFFSET",
+        "stratum::bot::dumper::tamarin_structs::scope_chain::VTABLE_OFFSET",
+        "stratum::bot::dumper::tamarin_structs::script_object::VTABLE_OFFSET",
+        "stratum::bot::dumper::tamarin_structs::scriptplayer::VTABLE_OFFSET",
+        "stratum::bot::dumper::tamarin_structs::vector_unpinned::VTABLE_OFFSET"
+      ]
+    },
+    {
+      "qualified_symbol": "stratum::bot::dumper::tamarin_structs::heap_hashtable::VTABLE_OFFSET",
+      "module_path": "stratum::bot::dumper::tamarin_structs::heap_hashtable",
+      "symbol": "VTABLE_OFFSET",
+      "value": 0,
+      "hex": "0x0",
+      "category": "vtable_rva",
+      "source_line": 3948,
+      "comment": "",
+      "status": "pin_required",
+      "build_scope": "",
+      "validation_requirements": [
+        "RVA within module bounds",
+        "first vtable entries point into executable module regions",
+        "historical vtable RVA is supporting evidence only"
+      ],
+      "conflicts": [
+        "stratum::bot::dumper::tamarin_structs::avmglue_class_manifest::VTABLE_OFFSET",
+        "stratum::bot::dumper::tamarin_structs::classclosure::VTABLE_OFFSET",
+        "stratum::bot::dumper::tamarin_structs::component_factory::VTABLE_OFFSET",
+        "stratum::bot::dumper::tamarin_structs::constantpool::VTABLE_OFFSET",
+        "stratum::bot::dumper::tamarin_structs::playeravmcore::VTABLE_OFFSET",
+        "stratum::bot::dumper::tamarin_structs::playertoplevel::VTABLE_OFFSET",
+        "stratum::bot::dumper::tamarin_structs::scope_chain::VTABLE_OFFSET",
+        "stratum::bot::dumper::tamarin_structs::script_object::VTABLE_OFFSET",
+        "stratum::bot::dumper::tamarin_structs::scriptplayer::VTABLE_OFFSET",
+        "stratum::bot::dumper::tamarin_structs::vector_unpinned::VTABLE_OFFSET"
+      ]
+    },
+    {
+      "qualified_symbol": "stratum::bot::dumper::tamarin_structs::scope_chain::VTABLE_OFFSET",
+      "module_path": "stratum::bot::dumper::tamarin_structs::scope_chain",
+      "symbol": "VTABLE_OFFSET",
+      "value": 0,
+      "hex": "0x0",
+      "category": "vtable_rva",
+      "source_line": 3721,
+      "comment": "/ Vtable pointer.",
+      "status": "pin_required",
+      "build_scope": "",
+      "validation_requirements": [
+        "RVA within module bounds",
+        "first vtable entries point into executable module regions",
+        "historical vtable RVA is supporting evidence only"
+      ],
+      "conflicts": [
+        "stratum::bot::dumper::tamarin_structs::avmglue_class_manifest::VTABLE_OFFSET",
+        "stratum::bot::dumper::tamarin_structs::classclosure::VTABLE_OFFSET",
+        "stratum::bot::dumper::tamarin_structs::component_factory::VTABLE_OFFSET",
+        "stratum::bot::dumper::tamarin_structs::constantpool::VTABLE_OFFSET",
+        "stratum::bot::dumper::tamarin_structs::heap_hashtable::VTABLE_OFFSET",
+        "stratum::bot::dumper::tamarin_structs::playeravmcore::VTABLE_OFFSET",
+        "stratum::bot::dumper::tamarin_structs::playertoplevel::VTABLE_OFFSET",
+        "stratum::bot::dumper::tamarin_structs::script_object::VTABLE_OFFSET",
+        "stratum::bot::dumper::tamarin_structs::scriptplayer::VTABLE_OFFSET",
+        "stratum::bot::dumper::tamarin_structs::vector_unpinned::VTABLE_OFFSET"
+      ]
+    },
+    {
+      "qualified_symbol": "stratum::bot::dumper::tamarin_structs::script_object::VTABLE_OFFSET",
+      "module_path": "stratum::bot::dumper::tamarin_structs::script_object",
+      "symbol": "VTABLE_OFFSET",
+      "value": 0,
+      "hex": "0x0",
+      "category": "vtable_rva",
+      "source_line": 3965,
+      "comment": "/ Vtable pointer (the class's instance vtable).",
+      "status": "pin_required",
+      "build_scope": "",
+      "validation_requirements": [
+        "RVA within module bounds",
+        "first vtable entries point into executable module regions",
+        "historical vtable RVA is supporting evidence only"
+      ],
+      "conflicts": [
+        "stratum::bot::dumper::tamarin_structs::avmglue_class_manifest::VTABLE_OFFSET",
+        "stratum::bot::dumper::tamarin_structs::classclosure::VTABLE_OFFSET",
+        "stratum::bot::dumper::tamarin_structs::component_factory::VTABLE_OFFSET",
+        "stratum::bot::dumper::tamarin_structs::constantpool::VTABLE_OFFSET",
+        "stratum::bot::dumper::tamarin_structs::heap_hashtable::VTABLE_OFFSET",
+        "stratum::bot::dumper::tamarin_structs::playeravmcore::VTABLE_OFFSET",
+        "stratum::bot::dumper::tamarin_structs::playertoplevel::VTABLE_OFFSET",
+        "stratum::bot::dumper::tamarin_structs::scope_chain::VTABLE_OFFSET",
+        "stratum::bot::dumper::tamarin_structs::scriptplayer::VTABLE_OFFSET",
+        "stratum::bot::dumper::tamarin_structs::vector_unpinned::VTABLE_OFFSET"
+      ]
+    },
+    {
+      "qualified_symbol": "stratum::bot::dumper::tamarin_structs::vector_unpinned::VTABLE_OFFSET",
+      "module_path": "stratum::bot::dumper::tamarin_structs::vector_unpinned",
+      "symbol": "VTABLE_OFFSET",
+      "value": 0,
+      "hex": "0x0",
+      "category": "vtable_rva",
+      "source_line": 3432,
+      "comment": "/ Vtable pointer.",
+      "status": "pin_required",
+      "build_scope": "",
+      "validation_requirements": [
+        "RVA within module bounds",
+        "first vtable entries point into executable module regions",
+        "historical vtable RVA is supporting evidence only"
+      ],
+      "conflicts": [
+        "stratum::bot::dumper::tamarin_structs::avmglue_class_manifest::VTABLE_OFFSET",
+        "stratum::bot::dumper::tamarin_structs::classclosure::VTABLE_OFFSET",
+        "stratum::bot::dumper::tamarin_structs::component_factory::VTABLE_OFFSET",
+        "stratum::bot::dumper::tamarin_structs::constantpool::VTABLE_OFFSET",
+        "stratum::bot::dumper::tamarin_structs::heap_hashtable::VTABLE_OFFSET",
+        "stratum::bot::dumper::tamarin_structs::playeravmcore::VTABLE_OFFSET",
+        "stratum::bot::dumper::tamarin_structs::playertoplevel::VTABLE_OFFSET",
+        "stratum::bot::dumper::tamarin_structs::scope_chain::VTABLE_OFFSET",
+        "stratum::bot::dumper::tamarin_structs::script_object::VTABLE_OFFSET",
+        "stratum::bot::dumper::tamarin_structs::scriptplayer::VTABLE_OFFSET"
+      ]
+    }
+  ],
+  "summary": {
+    "total": 192,
+    "pin_required": 35,
+    "usable_nonzero": 156,
+    "per_scope": {
+      "avmcore": 7,
+      "classclosure": 7,
+      "codecontext": 1,
+      "constantpool": 4,
+      "domain": 26,
+      "hashtable_bucket": 4,
+      "heap_hashtable": 4,
+      "multiname": 8,
+      "namespace": 9,
+      "namespace_v2": 6,
+      "playeravmcore": 10,
+      "playertoplevel": 13,
+      "poolobject": 8,
+      "scope_chain": 6,
+      "scriptplayer": 8,
+      "string": 12,
+      "traits": 14,
+      "traits_v2": 6,
+      "traits_v3": 7,
+      "vector": 24,
+      "vtable": 8
+    }
+  },
+  "warnings": [
+    "historical reference data; every anchor must be re-validated against the live build",
+    "no PIN_REQUIRED zero anchor may be used as a runtime offset",
+    "multiname_traits_hashtable / multiname_traits_quad are candidate conceptual structures (historical Tamarin semantics); no catalog anchors exist and live repin is required (Phase 3C.1)"
+  ]
+}

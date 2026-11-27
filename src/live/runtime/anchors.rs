@@ -60,10 +60,25 @@ impl AnchorSet {
         }
     }
 
-    /// Load the committed subset JSON.
+    /// The committed AIR/Tamarin runtime anchor subset, compiled into the binary so
+    /// live commands work from a standalone executable with no repository around it.
+    pub const EMBEDDED_SUBSET: &'static str =
+        include_str!("../../../data/runtime_structure_anchor_subset.json");
+
+    /// Load the embedded subset (the default for every live command).
+    pub fn load_default() -> Result<Self, LiveError> {
+        Self::from_json_text(Self::EMBEDDED_SUBSET)
+    }
+
+    /// Load a subset JSON from disk.
+    #[allow(dead_code)]
     pub fn load(path: &std::path::Path) -> Result<Self, LiveError> {
         let text = std::fs::read_to_string(path).map_err(LiveError::Io)?;
-        let v: serde_json::Value = serde_json::from_str(&text).map_err(LiveError::Json)?;
+        Self::from_json_text(&text)
+    }
+
+    fn from_json_text(text: &str) -> Result<Self, LiveError> {
+        let v: serde_json::Value = serde_json::from_str(text).map_err(LiveError::Json)?;
         let mut records = Vec::new();
         if let Some(arr) = v.get("anchors").and_then(|a| a.as_array()) {
             for a in arr {
@@ -254,5 +269,13 @@ mod tests {
             scope_of("stratum::bot::dumper::tamarin_structs::poolobject::X").unwrap(),
             "poolobject"
         );
+    }
+
+    #[test]
+    fn embedded_subset_loads_without_any_file_on_disk() {
+        let set = AnchorSet::load_default().unwrap();
+        assert!(!set.is_empty());
+        assert_eq!(set.by_qualified.len(), 192);
+        assert_eq!(set.scopes.len(), 27);
     }
 }
